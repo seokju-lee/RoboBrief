@@ -26,12 +26,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           MAX_AI_CALLS: ${{ vars.MAX_AI_CALLS || '12' }}
+          MAX_TTS_CALLS: ${{ vars.MAX_TTS_CALLS || '3' }}
+          GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts' }}
         run: python -u backend/update.py
       - name: Preserve cache and pending queue
         run: |
           git config user.name 'RoboBrief bot'
           git config user.email 'robobrief-bot@users.noreply.github.com'
           git add docs/feed.json
+          if [ -d docs/audio ]; then git add docs/audio; fi
           if ! git diff --cached --quiet; then
             git commit -m 'Update robotics feed'
             git pull --rebase

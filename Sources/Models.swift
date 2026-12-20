@@ -50,15 +50,34 @@ struct Analysis: Codable, Hashable {
     let limitations: String
     let basis: String
     let videoAnalyzed: Bool
+    let shortsVersion: Int?
+    let figures: [FigureReference]?
+    let audioPath: String?
 }
 struct Segment: Codable, Hashable {
     let heading: String
     let narration: String
     let evidence: String
     let videoStart: Int
+    let caption: String?
+    let visualSteps: [String]?
+}
+
+struct FigureReference: Codable, Hashable {
+    let page: Int
+    let x: Double
+    let y: Double
+    let width: Double
+    let height: Double
+    let label: String
 }
 
 enum FeedAddress {
+    static func audio(feed: String, path: String?) -> URL? {
+        guard let base = https(feed), let path,
+              path.range(of: "^audio/[0-9]{4}\\.[0-9]{4,5}\\.m4a$", options: .regularExpression) != nil else { return nil }
+        return base.deletingLastPathComponent().appendingPathComponent(path)
+    }
     static var initial: String { Bundle.main.object(forInfoDictionaryKey: "DefaultFeedURL") as? String ?? "" }
     static func https(_ string: String?) -> URL? {
         guard let string, let u = URL(string: string), u.scheme == "https", u.host != nil, u.user == nil, u.password == nil else { return nil }

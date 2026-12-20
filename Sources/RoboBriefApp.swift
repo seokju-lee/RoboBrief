@@ -161,7 +161,7 @@ struct PaperDetails: View {
     @ObservedObject var store: FeedStore
     @Environment(\.dismiss) private var dismiss
     @StateObject private var narrator = Narration()
-    @AppStorage("speechRate") private var speechRate = 0.49
+    @AppStorage("speechRate") private var speechRate = 0.52
     var body: some View {
         List {
             Section {
@@ -202,7 +202,7 @@ struct PaperDetails: View {
         }
         .navigationTitle("논문 정보").navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { Button { store.toggle(paper) } label: { Image(systemName: store.saved.contains(paper.id) ? "bookmark.fill" : "bookmark") }.accessibilityLabel("저장") } }
-        .onAppear { narrator.configure(paper.analysis?.segments ?? [], rate:Float(speechRate)) }
+        .onAppear { narrator.configure(paper.analysis?.segments ?? [], rate:Float(speechRate), audioURL:FeedAddress.audio(feed:store.loadedURL,path:paper.analysis?.audioPath)) }
         .onDisappear { narrator.stop() }
     }
     @ViewBuilder private func link(_ name: String, _ address: String?, _ symbol: String) -> some View {
@@ -214,7 +214,8 @@ struct SettingsView: View {
     @ObservedObject var store: FeedStore
     @AppStorage("feedURL") private var feedURL = FeedAddress.initial
     @AppStorage("autoNarration") private var autoNarration = true
-    @AppStorage("speechRate") private var speechRate = 0.49
+    @AppStorage("speechRate") private var speechRate = 0.52
+    @AppStorage("expressiveVoice") private var expressiveVoice = true
     var body: some View {
         Form {
             Section("피드") {
@@ -237,12 +238,13 @@ struct SettingsView: View {
                     Text("음성 속도")
                     HStack { Text("느리게").font(.caption); Slider(value:$speechRate,in:0.35...0.58); Text("빠르게").font(.caption) }
                 }
-                Text("한국어 시스템 음성을 사용합니다. YouTube는 원본 플레이어와 해설을 분리합니다.").font(.footnote).foregroundStyle(.secondary)
+                Toggle("Gemini AI 보이스 우선 사용",isOn:$expressiveVoice)
+                Text("AI 음성이 없으면 설치된 고품질 한국어 시스템 음성으로 재생합니다. YouTube 원본은 별도 모드입니다.").font(.footnote).foregroundStyle(.secondary)
             }
             Section("운영") {
                 LabeledContent("출처",value:"arXiv cs.RO")
                 LabeledContent("분석",value:"Gemini Free Tier")
-                LabeledContent("앱 버전",value:"0.2.0")
+                LabeledContent("앱 버전",value:"0.3.0")
                 Text("Gemini API 키는 GitHub Actions Secrets에만 저장합니다. 앱이나 공개 피드에는 키가 포함되지 않습니다.").font(.footnote).foregroundStyle(.secondary)
             }
         }.navigationTitle("설정")
