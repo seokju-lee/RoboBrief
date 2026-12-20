@@ -185,9 +185,39 @@ def save(feed):
 
 def main():
     old=json.loads(FEED.read_text()) if FEED.exists() else {'schemaVersion':1,'papers':[]}
-    by_id={p['id']:p for p in old['papers']}; raw,_=fetch(RSS)
-    fresh=parse_rss(raw)
-    if not fresh: raise RuntimeError('No RSS entries parsed; existing feed preserved')
+    by_id={p['id']:p for p in old['papers']}
+    fresh=[]
+    try:
+        raw,_=fetch(RSS)
+        fresh=parse_rss(raw)
+        print('RSS records:',len(fresh))
+    except Exception as e:
+        print('RSS unavailable:',type(e).__name__)
+    if not fresh:
+        print('RSS empty or unavailable; trying recent arXiv API records.')
+        try:
+            time.sleep(3.1)
+            raw,_=fetch('https://export.arxiv.org/api/query?search_query=cat:cs.RO&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending')
+            root=ET.fromstring(raw)
+            for entry in root.iter():
+                if local(entry.tag)!='entry': continue
+                m=ARXIV_ID.search(get(entry,'id'))
+                if not m: continue
+                v=m.group(1)
+                ident=re.sub(r'v[0-9]+$','',v)
+                cats=[c.get('term','') for c in entry if local(c.tag)=='category']
+                if 'cs.RO' not in cats: continue
+                fresh.append(dict(id=ident,version=v,title=clean(get(entry,'title')),
+                    abstract=clean(get(entry,'summary')),
+                    authors=', '.join(get(a,'name') for a in entry if local(a.tag)=='author'),
+                    announced=get(entry,'published'),categories=cats,announceType='api',
+                    arxivURL='https://arxiv.org/abs/'+v,pdfURL='https://arxiv.org/pdf/'+v,
+                    projectURL=None,media=None,analysis=None,status='pending'))
+            print('API fallback records:',len(fresh))
+        except Exception as e:
+            print('API fallback failed:',type(e).__name__)
+    if not fresh:
+        print('No new records available; preserving existing feed and processing pending queue.')
     for p in fresh:
         if p['id'] not in by_id:
             if p['announceType'] not in ('replace','replacement'): by_id[p['id']]=p
