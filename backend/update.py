@@ -14,6 +14,8 @@ from short_video import make_video, correct_terms, SpeechLimit
 from voice_router import VoiceRouter
 from animation import SCHEMA as ANIMATION_SCHEMA, PROMPT as ANIMATION_PROMPT, validate_plan
 import tempfile
+from editorial import unique_media, plan_edits, absolute_edits
+from story_design import verified_metric
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / 'docs' / 'feed.json'
@@ -111,7 +113,14 @@ def html_links(data, base):
         v=a.get('href') or a.get('src') or a.get('data-src') or a.get('data-video') or a.get('data-video-src') or a.get('content')
         if not v: continue
         u=urljoin(base,v); label=clean(a.get_text(' ',strip=True))
-        if a.name in ('video','source','iframe'): label+=' video'
+        if a.name in ('video','source','iframe') or MEDIA_EXT.search(u):
+            nearby=[]
+            for parent in list(a.parents)[:4]:
+                if parent.name in ('body','html'):break
+                heading=parent.find(['figcaption','h2','h3','h4','h5','caption'])
+                if heading:nearby.append(clean(heading.get_text(' ',strip=True)))
+                if parent.name=='figure':break
+            label=' '.join([label,a.get('title',''),a.get('aria-label',''),*nearby])[:350]
         out.append((u,label))
     return out
 
@@ -125,6 +134,9 @@ def pdf_links(data):
                 out.append((u.rstrip('.,;:)'),' '))
     return out
 
+def page_media(raw,final):
+    return unique_media([dict(m,label=label) for url,label in html_links(raw,final) if (m:=media_candidate(url,final))])
+
 def discover(paper, pdf):
     links=[]
     if pdf:
@@ -133,8 +145,8 @@ def discover(paper, pdf):
     try:
         raw, final=fetch(paper['arxivURL']); links+=html_links(raw,final)
     except Exception: pass
-    ranked=sorted(set(links),key=lambda x:project_score(*x),reverse=True)
-    direct=next((m for u,_ in ranked if (m:=media_candidate(u,paper['arxivURL']))),None)
+    ranked=sorted(set(links),key=lambda x:(-project_score(*x),x[0]))
+    direct=[dict(m,label=label) for u,label in ranked if (m:=media_candidate(u,paper['arxivURL']))]
     candidates=[]
     for u,label in ranked:
         if project_score(u,label)<8 or media_candidate(u,paper['arxivURL']) or u in candidates: continue
@@ -142,14 +154,11 @@ def discover(paper, pdf):
     project=candidates[0] if candidates else None
     for u in candidates[:4]:
         try:
-            raw, final=fetch(u); time.sleep(.6)
-            media=[m for link,_ in html_links(raw,final) if (m:=media_candidate(link,final))]
-            if media:
-                # Native video can be played directly, then official YouTube fallback.
-                media.sort(key=lambda m:m['kind']!='direct')
-                return final, media[0]
-        except Exception: continue
-    return project,direct
+            raw,final=fetch(u);time.sleep(.6)
+            media=page_media(raw,final)
+            if media:return final,unique_media(media+direct)
+        except Exception:continue
+    return project,unique_media(direct)
 
 SCHEMA={'type':'object','properties':{
     'titleKO':{'type':'string'}, 'summary':{'type':'string'},
@@ -211,7 +220,16 @@ def plan_animation(client,paper,pdf):
         code=getattr(e,'code',None) or getattr(e,'status_code',None)
         if str(code) in ('429','403','402') or 'RESOURCE_EXHAUSTED' in str(e):raise QuotaStop(str(code))
         raise
-    return validate_plan(json.loads(r.output_text),len(cuts))
+    plans=validate_plan(json.loads(r.output_text),len(cuts))
+    evidence=paper.get('abstract','')
+    if pdf:
+        try:
+            with fitz.open(stream=pdf,filetype='pdf') as doc:evidence+='\n'+'\n'.join(page.get_text() for page in doc)
+        except Exception:pass
+    for plan in plans:
+        card=verified_metric(plan.pop('metricCandidate',None),evidence)
+        if card:plan['metric']=card
+    return plans
 
 
 def save(feed):
@@ -280,7 +298,9 @@ def main():
         except Exception: pass
         if not p.get('discovered'):
             print('Finding project video:',p['id'],flush=True)
-            p['projectURL'],p['media']=discover(p,pdf)
+            p['projectURL'],p['mediaClips']=discover(p,pdf)
+            p['media']=next((m for m in p['mediaClips'] if m['kind']=='direct'),next(iter(p['mediaClips']),None))
+            p['mediaDiscoveryVersion']=2
             p['discovered']=True
         media_enabled=not p.get('retryWithoutVideo',False)
         calls+=1
@@ -301,39 +321,32 @@ def main():
         save(feed)
         print('Processed:',p['id'],p['status'])
         time.sleep(5)
-    # Recheck known project sites that previously yielded no playable media.
+    # Upgrade previously discovered single clips, preserving old metadata on failure.
     for p in current:
-        if time.monotonic()>=render_deadline-20*60: break
-        if not p.get('projectURL') or p.get('media') or p.get('projectMediaRechecked'): continue
-        p['projectMediaRechecked']=True
+        if time.monotonic()>=render_deadline-20*60:break
+        if p.get('mediaDiscoveryVersion')==2 or not p.get('projectURL'):continue
         try:
-            raw,final=fetch(p['projectURL'])
-            media=[m for link,_ in html_links(raw,final) if (m:=media_candidate(link,final))]
-            if media:
-                media.sort(key=lambda m:m['kind']!='direct')
-                p['media']=media[0]
-                print('Original project media found:',p['id'],p['media']['kind'],flush=True)
-        except Exception as e: print('Project media recheck unavailable:',p['id'],type(e).__name__,flush=True)
+            raw,final=fetch(p['projectURL']);found=page_media(raw,final)
+            p['mediaClips']=unique_media(found+([p['media']] if p.get('media') else []))
+            p['media']=next((m for m in p['mediaClips'] if m['kind']=='direct'),next(iter(p['mediaClips']),None))
+            p['mediaDiscoveryVersion']=2
+            if p.get('analysis') and found:p['analysis'].pop('editorialVersion',None)
+            print('Project source library:',p['id'],len(p['mediaClips']),flush=True)
+        except Exception as e:print('Project media refresh unavailable:',p['id'],type(e).__name__,flush=True)
         save(feed)
     # Render only when genuine generative voice is available. Separate movie quota.
     max_movies=batch_limit('MAX_VIDEOS')
     voice_router=VoiceRouter(batch_limit('MAX_TTS_CALLS'))
     attempted=0
     animation_quota=False
-    # An optional rights manifest permits approved direct footage only, not YouTube downloads.
-    permissions={}
-    manifest=ROOT/'backend'/'media_permissions.json'
-    if manifest.exists():
-        try: permissions=json.loads(manifest.read_text())
-        except Exception: print('Invalid media permissions manifest',flush=True)
-    for p in sorted(current,key=lambda q:(q.get('videoAttempts',0),bool((q.get('analysis') or {}).get('videoPath')),not bool(q.get('media')),not bool((q.get('analysis') or {}).get('figures')),q['id'])):
+    for p in sorted(current,key=lambda q:(q.get('videoAttempts',0),bool((q.get('analysis') or {}).get('videoPath')),not bool(q.get('mediaClips') or q.get('media')),not bool((q.get('analysis') or {}).get('figures')),q['id'])):
         a=p.get('analysis') or {}
-        if attempted>=max_movies or time.monotonic()>=render_deadline: break
-        if p['status']!='ready' or a.get('shortsVersion')!=3 or str(a.get('videoPath','')).endswith('-v8.mp4') or a.get('videoArchived'): continue
+        if attempted>=max_movies or time.monotonic()>=render_deadline-16*60: break
+        if p['status']!='ready' or a.get('shortsVersion')!=3 or (str(a.get('videoPath','')).endswith('-v11.mp4') and a.get('editorialVersion')==2 and a.get('animationVersion')==3 and (not a.get('renderStats',{}).get('fallback') or a.get('blenderRetries',0)>=2)) or a.get('videoArchived'): continue
         try:
             print('Producing vertical video:',p['id'],flush=True)
             # Migration is visual-only. Never regenerate the narration script for a ready paper.
-            if a.get('animationVersion')!=1:
+            if a.get('animationVersion')!=3:
                 if calls>=LIMIT or animation_quota: continue
                 plan_pdf=None
                 try:
@@ -352,9 +365,42 @@ def main():
                     print('Animation plan rejected:',p['id'],type(e).__name__,str(e)[:180],flush=True)
                     p['videoAttempts']=p.get('videoAttempts',0)+1;p['videoError']='AnimationPlan';save(feed);continue
                 for scene,plan in zip(a['segments'],plans):
-                    scene['animation']=plan;scene['visualPreference']=plan['preference']
-                a['animationVersion']=1;a['animationBasis']='PDF' if plan_pdf else 'Abstract only'
+                    scene['animation']=plan;scene['visualPreference']='animation' if plan.get('metric') or plan.get('spatial') or (plan.get('scene3d') and plan['preference']=='animation') else plan['preference']
+                    scene['visualKind']='metric' if plan.get('metric') else 'spatial' if plan.get('spatial') or (plan.get('scene3d') and plan['preference']=='animation') else 'diagram'
+                a['animationVersion']=3;a['animationBasis']='PDF' if plan_pdf else 'Abstract only'
+                # Old edit plans may overlap a newly protected method/metric scene.
+                a['editorialEdits']=[e for e in a.get('editorialEdits',[]) if type(e.get('scene')) is int and 0<=e['scene']<len(a['segments']) and a['segments'][e['scene']].get('visualKind') not in ('metric','spatial')]
+                if a.get('sceneStarts') and a.get('movieDuration'):
+                    a['researchTimeline']=absolute_edits(a['editorialEdits'],a['sceneStarts'],a['movieDuration'])
                 save(feed)
+            if a.get('editorialVersion')!=2:
+                if not p.get('mediaClips') and p.get('media'):p['mediaClips']=[p['media']]
+                if any(m.get('kind')=='direct' and re.search(r'\.(mp4|m4v|mov)(?:$|[?#])',m.get('url',''),re.I) for m in p.get('mediaClips',[])):
+                    if calls>=LIMIT or animation_quota or time.monotonic()>=render_deadline-120:continue
+                    try:
+                        calls+=1
+                        print('Planning varied research footage:',p['id'],flush=True)
+                        edits,observed=plan_edits(client,MODEL,p,fetch,deadline=min(render_deadline-120,time.monotonic()+180))
+                        a['editorialEdits']=edits
+                        a['productionMode']='research' if edits else 'animation'
+                        print('Verified source inserts:',p['id'],len(edits),flush=True)
+                    except Exception as e:
+                        print('Editorial planning unavailable:',p['id'],type(e).__name__,flush=True)
+                        if str(getattr(e,'code',None) or getattr(e,'status_code',None)) in ('429','403','402') or 'RESOURCE_EXHAUSTED' in str(e):animation_quota=True
+                        # Keep previous output or render animation only; retry planning later.
+                        if a.get('videoPath') and str(a['videoPath']).endswith('-v11.mp4'):continue
+                        a['editorialEdits']=[]
+                        a['productionMode']='animation'
+                        observed=False
+                    if observed:a['editorialVersion']=2
+                    elif str(a.get('videoPath','')).endswith('-v11.mp4'):
+                        save(feed);continue
+                else:
+                    a['editorialEdits']=[];a['editorialVersion']=2;a['productionMode']='animation'
+                save(feed)
+            if str(a.get('videoPath','')).endswith('-v11.mp4') and a.get('sceneStarts') and a.get('movieDuration') and not a.get('renderStats',{}).get('fallback'):
+                a['researchTimeline']=absolute_edits(a.get('editorialEdits',[]),a['sceneStarts'],a['movieDuration'])
+                save(feed);continue
             attempted+=1
             pdf=None; allow_figures=False; figure_credit=""
             # Only CC BY / CC BY-SA / CC0 permit public adapted figure distribution here.
@@ -372,18 +418,15 @@ def main():
                     pdf,_=fetch(p['pdfURL'],30_000_000)
                     if not pdf.startswith(b'%PDF'): pdf=None
             except Exception: pdf=None;allow_figures=False
-            with tempfile.TemporaryDirectory() as work:
-                clip=None; media=p.get('media') or {}; permitted=permissions.get(p['id'],{})
-                if media.get('kind')=='direct' and permitted.get('url')==media.get('url') and permitted.get('reuseGranted') is True and permitted.get('credit'):
-                    try:
-                        raw,_=fetch(media['url'],80_000_000)
-                        clip=Path(work)/'source.mp4';clip.write_bytes(raw)
-                    except Exception: clip=None
-                old_path=a.get('videoPath','')
-                new_path=make_video(p,ROOT,os.environ['GEMINI_API_KEY'],pdf,allow_figures,clip,speech=voice_router,clip_credit=permitted.get('credit',''),figure_credit=figure_credit)
-                a['videoPath']=new_path
-                if old_path!=new_path and re.fullmatch(r'videos/\d{4}\.\d{4,5}-v[4567]\.mp4',old_path):
-                    (ROOT/'docs'/old_path).unlink(missing_ok=True)
+            old_path=a.get('videoPath','')
+            new_path=make_video(p,ROOT,os.environ['GEMINI_API_KEY'],pdf,allow_figures,speech=voice_router,figure_credit=figure_credit)
+            a['videoPath']=new_path
+            if a.get('renderStats',{}).get('fallback'):
+                a['blenderRetries']=a.get('blenderRetries',0)+1
+            else:a.pop('blenderRetries',None)
+            print('3D render summary:',p['id'],a.get('renderStats',{}),flush=True)
+            if old_path!=new_path and re.fullmatch(r'videos/\d{4}\.\d{4,5}-v(?:[456789]|10)\.mp4',old_path):
+                (ROOT/'docs'/old_path).unlink(missing_ok=True)
             p.pop('videoError',None);save(feed);print('Video ready:',p['id'],flush=True)
         except SpeechLimit as e:
             print('AI voice unavailable:',str(e),flush=True);save(feed);break
@@ -397,7 +440,7 @@ def main():
     remaining=800_000_000
     for p in videos:
         path=p['analysis']['videoPath']
-        if not re.fullmatch(r'videos/\d{4}\.\d{4,5}-v[45678]\.mp4',path): continue
+        if not re.fullmatch(r'videos/\d{4}\.\d{4,5}-v(?:[456789]|10|11)\.mp4',path): continue
         file=ROOT/'docs'/path
         if not file.exists():
             p['analysis'].pop('videoPath'); continue

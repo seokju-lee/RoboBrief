@@ -15,13 +15,26 @@ struct ResearchVisualOverlay: View {
     @State private var observation: NSKeyValueObservation?
     @State private var sourceReady = false
     @State private var crops: [String: UIImage] = [:]
-    @State private var lastSegment = -1
     @State private var seekingSource = false
     @State private var wantsRunning = false
-    private var originalURL: URL? {
-        guard paper.media?.kind == "direct" else { return nil }
-        return FeedAddress.https(paper.media?.url)
+    @State private var loadedURL: URL?
+    // Only reviewed, finite, time-bounded source inserts are played. No looping.
+    private var cut: ResearchCut? {
+        let cuts = paper.analysis?.researchTimeline ?? []
+        return cuts.first { c in
+            c.start.isFinite && c.end.isFinite && c.sourceStart.isFinite && c.sourceStart >= 0 &&
+            c.start >= 0 && c.end > c.start && c.end-c.start <= 5.01 &&
+            elapsed >= c.start && elapsed < c.end && FeedAddress.https(c.url) != nil
+        }
     }
+    private var preparedCut: ResearchCut? {
+        if let cut { return cut }
+        return (paper.analysis?.researchTimeline ?? []).first { c in
+            c.start > elapsed && c.start-elapsed <= 3 && c.end > c.start &&
+            c.sourceStart.isFinite && c.sourceStart >= 0 && FeedAddress.https(c.url) != nil
+        }
+    }
+    private var originalURL: URL? { FeedAddress.https(preparedCut?.url) }
     private var segments: [Segment] { paper.analysis?.segments ?? [] }
     private var starts: [Double] {
         if let actual = paper.analysis?.sceneStarts, actual.count == segments.count,
@@ -40,19 +53,13 @@ struct ResearchVisualOverlay: View {
     }
     private var sceneIndex: Int { starts.lastIndex(where: { $0 <= elapsed }) ?? 0 }
     private var scene: Segment? { segments.indices.contains(sceneIndex) ? segments[sceneIndex] : nil }
-    private var sourceStart: Int? {
-        guard paper.analysis?.videoAnalyzed == true, let t = scene?.videoStart, t >= 0 else { return nil }
-        return t
+    private var newMovie: Bool {
+        ["-v7.mp4", "-v8.mp4", "-v9.mp4", "-v10.mp4", "-v11.mp4"].contains { paper.analysis?.videoPath?.hasSuffix($0) == true }
     }
-    private var newMovie: Bool { paper.analysis?.videoPath?.hasSuffix("-v7.mp4") == true || paper.analysis?.videoPath?.hasSuffix("-v8.mp4") == true }
     private var researchCut: Bool { !newMovie || scene?.visualPreference == "research" }
     private var showOriginal: Bool {
-        guard researchCut else { return false }
-        // If timestamps are unavailable, show an explicitly labelled reference
-        // clip only on the first selected research cut, not over every animation.
-        if !newMovie || sourceStart != nil { return true }
-        if segments.contains(where: { $0.visualPreference == "research" && $0.videoStart >= 0 }) { return false }
-        return sceneIndex == segments.firstIndex(where: { $0.visualPreference == "research" })
+        guard let cut, let p=source, sourceReady, !seekingSource, loadedURL == FeedAddress.https(cut.url) else { return false }
+        return abs(p.currentTime().seconds-(cut.sourceStart+max(0,elapsed-cut.start))) < 0.8
     }
     private var figure: FigureReference? {
         guard researchCut else { return nil }
@@ -71,13 +78,13 @@ struct ResearchVisualOverlay: View {
     var body: some View {
         // All v5/v6/v7 exports use a 540 x 960 canvas and a central research panel.
         let scale = min(availableSize.width / 540, availableSize.height / 960)
-        let hasSource = showOriginal && sourceReady && source != nil
+        let hasSource = showOriginal && source != nil && sourceHasTime
         let f = figure
         ZStack {
             if hasSource || f != nil {
                 VStack(spacing: 5 * scale) {
                     ZStack {
-                        Color(red: 0.047, green: 0.071, blue: 0.122)
+                        Color(red: 0.039, green: 0.039, blue: 0.047)
                         if hasSource, let source {
                             MovieSurface(player: source)
                         } else if let f, let image = crops[f.label] {
@@ -87,13 +94,13 @@ struct ResearchVisualOverlay: View {
                     }
                     .frame(width: 500 * scale, height: 425 * scale)
                     .clipped()
-                    Text(hasSource ? (sourceStart == nil ? "프로젝트 원본 참고 영상 · 해설과 별도 장면" : "프로젝트 원본 영상 · 해설 시간에 맞춰 재생") : "논문 원본 참고 \(f?.label ?? "Figure") · arXiv:\(paper.id)")
+                    Text(hasSource ? "프로젝트 원본 영상 · 출처: 연구 프로젝트" : "논문 원본 참고 \(f?.label ?? "Figure") · arXiv:\(paper.id)")
                         .font(.system(size: max(9, 16 * scale), weight: .medium))
                         .foregroundStyle(.white.opacity(0.82)).lineLimit(2).multilineTextAlignment(.center)
                         .frame(width: 500 * scale, height: 45 * scale)
                 }
                 .frame(width: 540 * scale, height: 500 * scale)
-                .background(Color(red: 0.047, green: 0.071, blue: 0.122))
+                .background(Color(red: 0.039, green: 0.039, blue: 0.047))
                 .position(x: availableSize.width / 2, y: (availableSize.height - 960 * scale) / 2 + 510 * scale)
             }
         }
@@ -102,6 +109,7 @@ struct ResearchVisualOverlay: View {
         .task(id: paper.pdfURL) { await loadFigures() }
         .onAppear { loadSource() }
         .onChange(of: originalURL) { _, _ in loadSource() }
+        .onChange(of: cut) { _, _ in sync() }
         .onChange(of: elapsed) { _, _ in sync() }
         .onChange(of: running) { _, _ in sync() }
         .onChange(of: length) { _, _ in sync() }
@@ -112,7 +120,7 @@ struct ResearchVisualOverlay: View {
         guard let originalURL else { return }
         let p = AVPlayer(url: originalURL)
         p.isMuted = true; p.actionAtItemEnd = .pause
-        source = p
+        source = p; loadedURL = originalURL
         observation = p.currentItem?.observe(\.status, options: [.initial, .new]) { item, _ in
             Task { @MainActor in
                 guard source?.currentItem === item else { return }
@@ -124,26 +132,28 @@ struct ResearchVisualOverlay: View {
     private func stopSource() {
         observation?.invalidate(); observation = nil
         source?.pause(); source = nil; sourceReady = false
-        lastSegment = -1; seekingSource = false
+        loadedURL=nil; seekingSource = false; wantsRunning=false
+    }
+    private var sourceHasTime: Bool {
+        guard let cut, let p = source, let d = p.currentItem?.duration.seconds, d.isFinite, d > 0 else { return false }
+        return cut.sourceStart + max(0,elapsed-cut.start) < d-0.08
     }
     private func sync(force: Bool = false) {
         guard sourceReady, let p = source else { return }
-        wantsRunning = running && showOriginal
+        guard let target=preparedCut, loadedURL == FeedAddress.https(target.url), length > 0,
+              let d=p.currentItem?.duration.seconds, d.isFinite else { wantsRunning=false; p.pause(); return }
+        let wanted = target.sourceStart + max(0,elapsed-target.start)
+        guard wanted < d-0.08 else { wantsRunning=false; p.pause(); return }
+        wantsRunning = running && cut != nil
         if !wantsRunning { p.pause() }
-        guard showOriginal else { return }
-        guard !seekingSource, length > 0 else { return }
-        let d = p.currentItem?.duration.seconds ?? 0
-        let start = starts.indices.contains(sceneIndex) ? starts[sceneIndex] : 0
-        var wanted = sourceStart.map { Double($0) + max(0,elapsed-start) } ?? elapsed
-        if d.isFinite && d > 0.2 {
-            wanted = wanted.truncatingRemainder(dividingBy: max(0.2,d-0.1))
-        }
+        guard !seekingSource else { return }
         let actual = p.currentTime().seconds
-        if force || sceneIndex != lastSegment || !actual.isFinite || abs(actual-wanted) > 0.9 {
-            lastSegment = sceneIndex; seekingSource = true
-            p.seek(to: CMTime(seconds: max(0,wanted), preferredTimescale: 600),
-                   toleranceBefore: CMTime(seconds: 0.15, preferredTimescale: 600),
-                   toleranceAfter: CMTime(seconds: 0.15, preferredTimescale: 600)) { _ in
+        if force || !actual.isFinite || abs(actual-wanted) > 0.55 {
+            seekingSource = true
+            p.pause()
+            p.seek(to: CMTime(seconds: wanted, preferredTimescale: 600),
+                   toleranceBefore: CMTime(seconds: 0.08, preferredTimescale: 600),
+                   toleranceAfter: CMTime(seconds: 0.08, preferredTimescale: 600)) { _ in
                 Task { @MainActor in
                     guard source === p else { return }
                     seekingSource = false

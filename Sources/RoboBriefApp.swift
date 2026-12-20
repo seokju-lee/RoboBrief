@@ -150,7 +150,11 @@ struct PaperDetails: View {
                 link("arXiv 논문", paper.arxivURL, "doc.text")
                 link("PDF 원문", paper.pdfURL, "doc.richtext")
                 link("프로젝트 페이지", paper.projectURL, "globe")
-                link("원본 영상", paper.media?.url, "play.rectangle")
+                if let clips = paper.mediaClips, !clips.isEmpty {
+                    ForEach(Array(clips.enumerated()), id: \.offset) { index, clip in
+                        link("원본 영상 \(index+1)" + ((clip.label?.isEmpty == false) ? " · " + String((clip.label ?? "").prefix(60)) : ""), clip.url, "play.rectangle")
+                    }
+                } else { link("원본 영상", paper.media?.url, "play.rectangle") }
                 link("Figure 라이선스", paper.analysis?.figureLicense, "doc.text")
             }
             Section("영문 초록") { Text(paper.abstract).font(.subheadline).textSelection(.enabled) }

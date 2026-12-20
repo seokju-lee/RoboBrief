@@ -18,6 +18,7 @@ struct Paper: Codable, Identifiable, Hashable {
     let pdfURL: String
     let projectURL: String?
     let media: PaperMedia?
+    let mediaClips: [PaperMedia]?
     let analysis: Analysis?
     let status: String
     var displayTitle: String { if let name = analysis?.titleKO, !name.isEmpty { return name }; return title }
@@ -41,6 +42,7 @@ struct PaperMedia: Codable, Hashable {
     let url: String
     let youtubeID: String?
     let sourceURL: String?
+    let label: String?
 }
 struct Analysis: Codable, Hashable {
     let titleKO: String
@@ -55,6 +57,7 @@ struct Analysis: Codable, Hashable {
     let audioPath: String?
     let videoPath: String?
     let sceneStarts: [Double]?
+    let researchTimeline: [ResearchCut]?
     let figureLicense: String?
 }
 struct Segment: Codable, Hashable {
@@ -65,6 +68,14 @@ struct Segment: Codable, Hashable {
     let caption: String?
     let visualSteps: [String]?
     let visualPreference: String?
+}
+
+struct ResearchCut: Codable, Hashable {
+    let start: Double
+    let end: Double
+    let sourceStart: Double
+    let url: String
+    let label: String?
 }
 
 struct FigureReference: Codable, Hashable {
@@ -79,7 +90,7 @@ struct FigureReference: Codable, Hashable {
 enum FeedAddress {
     static func movie(feed: String, path: String?) -> URL? {
         guard let base = https(feed), let path,
-              path.range(of: "^videos/[0-9]{4}\\.[0-9]{4,5}-v[45678]\\.mp4$", options: .regularExpression) != nil else { return nil }
+              path.range(of: "^videos/[0-9]{4}\\.[0-9]{4,5}-v(?:[456789]|10)\\.mp4$", options: .regularExpression) != nil else { return nil }
         return base.deletingLastPathComponent().appendingPathComponent(path)
     }
     static func audio(feed: String, path: String?) -> URL? {

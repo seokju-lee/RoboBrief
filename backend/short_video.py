@@ -2,6 +2,7 @@
 All movie assets are original illustrations or explicitly reusable media.
 """
 from __future__ import annotations
+from editorial import absolute_edits
 import base64, io, json, math, os, re, subprocess, tempfile, time, wave, unicodedata
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -11,6 +12,8 @@ import requests
 import pymupdf
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter, ImageChops
 from animation import draw_panel
+from story_design import spatial_panel, metric_panel
+from blender_render import render_panel
 
 W,H,FPS=540,960,24
 BG=(12,18,31); WHITE=(246,249,255); MUTE=(164,185,207); CYAN=(80,223,235); GOLD=(255,193,102)
@@ -220,7 +223,13 @@ def joint(d,a,b):
 def visual(d,scene,t,dur,index):
     """Paper-specific conceptual graphics; not simulated or measured results."""
     plan=scene.get('animation')
-    if plan and plan.get('objects'):
+    if plan and plan.get('metric'):
+        metric_panel(d,plan['metric'],min(1,t/max(dur,.01)),font,wrap)
+        centered(d,'논문 보고 수치',720,17,MUTE,False,470,1)
+    elif plan and plan.get('spatial'):
+        spatial_panel(d,plan['spatial'],min(1,t/max(dur,.01)),font,wrap)
+        centered(d,'2D 투영 개념도 · 실제 실험 아님',720,17,MUTE,False,470,1)
+    elif plan and plan.get('objects'):
         draw_panel(d,plan,min(1,t/max(dur,.01)),font,wrap,arrow)
         centered(d,'논문 기반 개념 애니메이션 · 실제 실험 아님',705,17,MUTE,False,470,1)
     else:
@@ -245,11 +254,9 @@ def figure_image(pdf,scene,refs):
 
 @lru_cache(maxsize=1)
 def movie_background():
-    im=Image.new('RGB',(W,H),(7,13,24));light=Image.new('RGB',(W,H));d=ImageDraw.Draw(light)
-    d.ellipse((-150,-240,440,420),fill=(9,34,47));d.ellipse((300,400,850,1150),fill=(18,13,35))
-    return ImageChops.add(im,light.filter(ImageFilter.GaussianBlur(130)))
+    return Image.new('RGB',(W,H),(10,10,12))
 
-def frame(scene,t,dur,index,fig=None,figlabel=None,footage=None,source='',total_progress=0,title=''):
+def frame(scene,t,dur,index,fig=None,figlabel=None,footage=None,source='',total_progress=0,title='',blender_frame=None):
     im=movie_background().copy(); d=ImageDraw.Draw(im)
     d.rounded_rectangle((30,29,34,56),radius=2,fill=CYAN)
     d.text((43,30),'ROBOBRIEF',font=font(19,True),fill=CYAN)
@@ -275,30 +282,50 @@ def frame(scene,t,dur,index,fig=None,figlabel=None,footage=None,source='',total_
         pic=ImageOps.contain(pic,size,Image.Resampling.LANCZOS); x=(W-pic.width)//2;y=275+(425-pic.height)//2
         if fig is not None and footage is None: d.rounded_rectangle((x-5,y-5,x+pic.width+5,y+pic.height+5),radius=5,fill=WHITE)
         im.paste(pic,(x,y)); centered(d,source or figlabel or '원본 연구 자료',705,17,MUTE,False,480,2)
+    elif blender_frame is not None:
+        pic=ImageOps.contain(blender_frame,(500,425),Image.Resampling.LANCZOS)
+        im.paste(pic,((W-pic.width)//2,275+(425-pic.height)//2))
+        label=(scene.get('animation',{}).get('spatial') or {}).get('label','')
+        if label: centered(d,label,681,18,WHITE,True,470,1)
+        centered(d,'3D 설명용 애니메이션 · 실제 실험 아님',720,17,MUTE,False,470,1)
     else: visual(d,scene,t,dur,index)
     # captions stay inside the video, short and readable
     cap=caption_at(captions(scene['narration']),t,dur)
-    d.rounded_rectangle((25,765,515,889),radius=18,fill=(12,22,36),outline=(40,65,84),width=1)
-    d.rounded_rectangle((43,790,47,861),radius=2,fill=CYAN)
-    centered(d,cap,790,29,WHITE,True,420,2)
+    centered(d,cap,790,31,WHITE,True,470,3)
     # Interactive progress lives in the native player; do not bake a fake scrubber into the video.
     return im
 
-def render_scene(scene,wav,out,index,fig=None,figlabel=None,source='',clip=None,offset=0,total=1,title=''):
+def render_scene(scene,wav,out,index,fig=None,figlabel=None,source='',clip=None,offset=0,total=1,title='',render_stats=None):
     dur=duration(wav); frames=max(1,math.ceil(dur*FPS)); actual=frames/FPS
     decoder=None; encoder=None
+    sequence=None
+    if not clip and fig is None:
+        plan=scene.get('animation') or {}
+        if not plan.get('metric') and (plan.get('scene3d') or plan.get('spatial')):
+            try:
+                sequence=render_panel(plan,dur,out.parent/(out.stem+'-3d'))
+                if sequence is not None and render_stats is not None:render_stats['blender']+=1
+            except Exception as e:
+                print('3D render fallback:',type(e).__name__,str(e)[-500:],flush=True)
+                if render_stats is not None:render_stats['fallback']+=1
+    cached_index=-1;cached_frame=None
     try:
         if clip:
             start=max(0,scene.get('videoStart',0)); length=duration(clip); start=min(start,max(0,length-.5))
-            decoder=subprocess.Popen(['ffmpeg','-v','error','-ss',str(start),'-stream_loop','-1','-i',str(clip),'-t',str(actual),'-vf','fps=24,scale=500:420:force_original_aspect_ratio=decrease,pad=500:420:(ow-iw)/2:(oh-ih)/2','-an','-f','rawvideo','-pix_fmt','rgb24','pipe:1'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
-        encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','pipe:0','-i',str(wav),'-map','0:v','-map','1:a','-af','highpass=f=70,loudnorm=I=-16:LRA=9:TP=-1.5,apad','-t',str(actual),'-c:v','libx264','-preset','veryfast','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-ac','1','-b:a','96k','-movflags','+faststart',str(out)],stdin=subprocess.PIPE)
+            decoder=subprocess.Popen(['ffmpeg','-v','error','-ss',str(start),'-i',str(clip),'-t',str(actual),'-vf','fps=24,scale=500:420:force_original_aspect_ratio=decrease,pad=500:420:(ow-iw)/2:(oh-ih)/2','-an','-f','rawvideo','-pix_fmt','rgb24','pipe:1'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+        encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','pipe:0','-an','-t',str(actual),'-c:v','libx264','-preset','veryfast','-crf','23','-pix_fmt','yuv420p','-movflags','+faststart',str(out)],stdin=subprocess.PIPE)
         last=None
         for i in range(frames):
             if decoder:
                 data=decoder.stdout.read(500*420*3)
-                if len(data)==500*420*3:last=Image.frombytes('RGB',(500,420),data)
+                last=Image.frombytes('RGB',(500,420),data) if len(data)==500*420*3 else None
             t=i/FPS
-            im=frame(scene,t,dur,index,fig,figlabel,last,source,min(1,(offset+t)/max(total,.01)),title=title)
+            if sequence:
+                k=min(len(sequence)-1,round(i/max(1,frames-1)*(len(sequence)-1)))
+                if k!=cached_index:
+                    with Image.open(sequence[k]) as image:cached_frame=image.convert('RGB')
+                    cached_index=k
+            im=frame(scene,t,dur,index,fig,figlabel,last,source,min(1,(offset+t)/max(total,.01)),title=title,blender_frame=cached_frame)
             encoder.stdin.write(im.tobytes())
         encoder.stdin.close()
         if encoder.wait(timeout=60): raise RuntimeError('FFmpeg scene encode failed')
@@ -309,7 +336,7 @@ def render_scene(scene,wav,out,index,fig=None,figlabel=None,source='',clip=None,
 
 def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=make_speech,clip_credit="",figure_credit="",verify=transcribe):
     if not re.fullmatch(r'\d{4}\.\d{4,5}',paper['id']):raise ValueError('Unsupported paper ID')
-    a=paper['analysis']; scenes=[{**x,'narration':correct_terms(x['narration']),'caption':correct_terms(x.get('caption','')),'visualSteps':[correct_terms(v) for v in x.get('visualSteps',[])]} for x in a['segments']]; target=Path(root)/'docs'/'videos'/(paper['id']+'-v8.mp4');target.parent.mkdir(parents=True,exist_ok=True)
+    a=paper['analysis']; scenes=[{**x,'narration':correct_terms(x['narration']),'caption':correct_terms(x.get('caption','')),'visualSteps':[correct_terms(v) for v in x.get('visualSteps',[])]} for x in a['segments']]; target=Path(root)/'docs'/'videos'/(paper['id']+'-v11.mp4');target.parent.mkdir(parents=True,exist_ok=True)
     if not 3<=len(scenes)<=7:raise ValueError('Invalid scene count')
     style='Natural, curious Korean science presenter speaking to a peer. Open with a compelling question, vary pacing and emphasis, explain the technical distinction precisely, and finish naturally. Never sound like an announcer.'
     script='\n\n'.join(scene['narration'] for scene in scenes)
@@ -318,7 +345,7 @@ def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=mak
         # Reuse the voice track of a v5 movie when upgrading its visuals.
         old=a.get('videoPath',''); oldfile=Path(root)/'docs'/old
         reused=False
-        if old in (f"videos/{paper['id']}-v5.mp4",f"videos/{paper['id']}-v6.mp4",f"videos/{paper['id']}-v7.mp4") and oldfile.is_file():
+        if old in (f"videos/{paper['id']}-v5.mp4",f"videos/{paper['id']}-v6.mp4",f"videos/{paper['id']}-v7.mp4",f"videos/{paper['id']}-v8.mp4",f"videos/{paper['id']}-v9.mp4",f"videos/{paper['id']}-v10.mp4",f"videos/{paper['id']}-v11.mp4") and oldfile.is_file():
             try:
                 run(['ffmpeg','-v','error','-y','-i',str(oldfile),'-vn','-ac','1','-ar','24000','-c:a','pcm_s16le',str(master)],60)
                 reused=8<=duration(master)<=150
@@ -350,7 +377,7 @@ def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=mak
                     print('Speech retry unavailable; retaining original audio:',type(e).__name__,flush=True);break
         wavs,lengths=split_narration(master,scenes,td)
         total=sum(lengths)
-        clips=[];offset=0;timeline=[]
+        clips=[];offset=0;timeline=[];render_stats={'blender':0,'fallback':0}
         for i,scene in enumerate(scenes):
             prefer_research=scene.get('visualPreference','research')=='research'
             fig,label=figure_image(pdf,scene,a.get('figures',[])) if figure_allowed and prefer_research else (None,None)
@@ -358,12 +385,19 @@ def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=mak
             source=('원본 영상 · '+clip_credit) if real else (f'{label} · arXiv:{paper["id"]} · '+figure_credit if fig else '')
             timeline.append(round(offset,4))
             dest=td/f'{i}.mp4';print(f'Rendering cut {i+1}/{len(scenes)}',flush=True)
-            offset+=render_scene(scene,wavs[i],dest,i,fig,label,source,real,offset,total,title=paper.get("title") or a.get("titleKO", ""));clips.append(dest)
+            offset+=render_scene(scene,wavs[i],dest,i,fig,label,source,real,offset,total,title=paper.get("title") or a.get("titleKO", ""),render_stats=render_stats);clips.append(dest)
         lst=td/'concat.txt';lst.write_text(''.join(f"file '{p.name}'\n" for p in clips));tmp=target.with_suffix('.tmp.mp4')
         try:
-            run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(lst),'-i',str(master),'-map','0:v:0','-map','1:a:0','-c:v','copy','-af','highpass=f=70,loudnorm=I=-16:LRA=9:TP=-1.5,apad','-c:a','aac','-ar','48000','-ac','1','-b:a','96k','-shortest','-movflags','+faststart',str(tmp)],90)
+            try:
+                run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(lst),'-i',str(master),'-map','0:v:0','-map','1:a:0','-c:v','copy','-af','highpass=f=70,loudnorm=I=-16:LRA=9:TP=-1.5,apad','-c:a','aac','-ar','48000','-ac','1','-b:a','96k','-shortest','-movflags','+faststart',str(tmp)],90)
+            except subprocess.CalledProcessError:
+                print('Loudness normalization failed; retrying original narration audio',flush=True)
+                run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(lst),'-i',str(master),'-map','0:v:0','-map','1:a:0','-c:v','copy','-af','highpass=f=70,apad','-c:a','aac','-ar','48000','-ac','1','-b:a','96k','-shortest','-movflags','+faststart',str(tmp)],90)
             if tmp.stat().st_size>20_000_000:raise ValueError('Movie exceeds 20 MB')
             tmp.replace(target)
         finally:tmp.unlink(missing_ok=True)
+    a['renderStats']=render_stats
     a['sceneStarts']=timeline
+    a['movieDuration']=round(offset,4)
+    a['researchTimeline']=absolute_edits(a.get('editorialEdits',[]),timeline,offset)
     return 'videos/'+target.name
