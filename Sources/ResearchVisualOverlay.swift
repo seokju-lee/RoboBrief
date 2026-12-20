@@ -44,7 +44,18 @@ struct ResearchVisualOverlay: View {
         guard paper.analysis?.videoAnalyzed == true, let t = scene?.videoStart, t >= 0 else { return nil }
         return t
     }
+    private var newMovie: Bool { paper.analysis?.videoPath?.hasSuffix("-v7.mp4") == true || paper.analysis?.videoPath?.hasSuffix("-v8.mp4") == true }
+    private var researchCut: Bool { !newMovie || scene?.visualPreference == "research" }
+    private var showOriginal: Bool {
+        guard researchCut else { return false }
+        // If timestamps are unavailable, show an explicitly labelled reference
+        // clip only on the first selected research cut, not over every animation.
+        if !newMovie || sourceStart != nil { return true }
+        if segments.contains(where: { $0.visualPreference == "research" && $0.videoStart >= 0 }) { return false }
+        return sceneIndex == segments.firstIndex(where: { $0.visualPreference == "research" })
+    }
     private var figure: FigureReference? {
+        guard researchCut else { return nil }
         let refs = paper.analysis?.figures ?? []
         let evidence = scene?.evidence ?? ""
         if let exact = refs.first(where: { ref in
@@ -52,14 +63,15 @@ struct ResearchVisualOverlay: View {
             let pattern = "(?i)\\b" + NSRegularExpression.escapedPattern(for: ref.label) + "\\b"
             return crops[ref.label] != nil && normalized.range(of: pattern, options: .regularExpression) != nil
         }) { return exact }
+        if newMovie { return nil }
         let available = refs.filter { crops[$0.label] != nil }
         guard !available.isEmpty else { return nil }
         return available[sceneIndex % available.count]
     }
     var body: some View {
-        // All v5/v6 exports use a 540 x 960 canvas and a central research panel.
+        // All v5/v6/v7 exports use a 540 x 960 canvas and a central research panel.
         let scale = min(availableSize.width / 540, availableSize.height / 960)
-        let hasSource = sourceReady && source != nil
+        let hasSource = showOriginal && sourceReady && source != nil
         let f = figure
         ZStack {
             if hasSource || f != nil {
@@ -116,8 +128,9 @@ struct ResearchVisualOverlay: View {
     }
     private func sync(force: Bool = false) {
         guard sourceReady, let p = source else { return }
-        wantsRunning = running
-        if !running { p.pause() }
+        wantsRunning = running && showOriginal
+        if !wantsRunning { p.pause() }
+        guard showOriginal else { return }
         guard !seekingSource, length > 0 else { return }
         let d = p.currentItem?.duration.seconds ?? 0
         let start = starts.indices.contains(sceneIndex) ? starts[sceneIndex] : 0
@@ -137,7 +150,7 @@ struct ResearchVisualOverlay: View {
                     if wantsRunning { p.play() } else { p.pause() }
                 }
             }
-        } else if running && p.rate == 0 { p.play() }
+        } else if wantsRunning && p.rate == 0 { p.play() }
     }
     @MainActor private func loadFigures() async {
         crops = [:]

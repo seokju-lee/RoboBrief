@@ -64,6 +64,7 @@ struct Segment: Codable, Hashable {
     let videoStart: Int
     let caption: String?
     let visualSteps: [String]?
+    let visualPreference: String?
 }
 
 struct FigureReference: Codable, Hashable {
@@ -78,7 +79,7 @@ struct FigureReference: Codable, Hashable {
 enum FeedAddress {
     static func movie(feed: String, path: String?) -> URL? {
         guard let base = https(feed), let path,
-              path.range(of: "^videos/[0-9]{4}\\.[0-9]{4,5}-v[456]\\.mp4$", options: .regularExpression) != nil else { return nil }
+              path.range(of: "^videos/[0-9]{4}\\.[0-9]{4,5}-v[45678]\\.mp4$", options: .regularExpression) != nil else { return nil }
         return base.deletingLastPathComponent().appendingPathComponent(path)
     }
     static func audio(feed: String, path: String?) -> URL? {

@@ -9,7 +9,8 @@ from functools import lru_cache
 from urllib.parse import urlparse
 import requests
 import pymupdf
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter, ImageChops
+from animation import draw_panel
 
 W,H,FPS=540,960,24
 BG=(12,18,31); WHITE=(246,249,255); MUTE=(164,185,207); CYAN=(80,223,235); GOLD=(255,193,102)
@@ -218,45 +219,14 @@ def joint(d,a,b):
 
 def visual(d,scene,t,dur,index):
     """Paper-specific conceptual graphics; not simulated or measured results."""
-    labels=[str(v).strip()[:60] for v in scene.get('visualSteps',[]) if str(v).strip()][:3]
-    if not labels: labels=[scene.get('caption') or scene.get('heading') or '연구 핵심']
-    accent=[CYAN,GOLD,(154,180,255),(115,225,170)][index%4]
-    n=len(labels); phase=min(1,t/max(dur,.01)); active=min(n-1,int(phase*n))
-    mode=scene.get('visualType','flow')
-    if n==1:
-        d.rounded_rectangle((44,330,496,570),radius=36,fill=(22,35,52),outline=accent,width=3)
-        centered(d,labels[0],407,32,WHITE,True,400,4)
-    elif mode in ('contact','perception'):
-        for i,label in enumerate(labels[:2]):
-            x=39+i*263; y=335
-            d.rounded_rectangle((x,y,x+199,y+164),radius=24,fill=(22,35,52),outline=accent if i==active else MUTE,width=3)
-            f=font(23,True)
-            for k,line in enumerate(wrap(d,label,f,177)[:4]):d.text((x+99,y+32+k*31),line,font=f,fill=WHITE,anchor='mt')
-        arrow(d,(240,415),(299,415),accent,4)
-        q=(t*1.4)%1; x=241+55*q;d.ellipse((x-4,410,x+4,418),fill=accent)
-        if n==3:
-            arrow(d,(270,505),(270,555),accent,4)
-            d.rounded_rectangle((88,560,452,656),radius=20,fill=(22,35,52),outline=accent,width=2)
-            centered(d,labels[2],582,25,WHITE,True,330,2)
-    elif mode=='locomotion':
-        # Abstract stages; no fictitious robot trajectory or physical quantities.
-        for i,label in enumerate(labels):
-            x=60+i*(420/max(1,n-1));y=465+(-55 if i%2 else 55)
-            d.ellipse((x-17,y-17,x+17,y+17),fill=accent if i<=active else MUTE)
-            if i<n-1:
-                x2=60+(i+1)*(420/max(1,n-1));y2=465+(-55 if (i+1)%2 else 55)
-                arrow(d,(x+14,y),(x2-17,y2),accent if i<=active else MUTE,4)
-        d.rounded_rectangle((45,295,495,390),radius=22,fill=(22,35,52),outline=accent,width=3)
-        centered(d,labels[active],320,26,WHITE,True,410,2)
-        centered(d,'  ·  '.join(labels),603,21,MUTE,False,460,3)
+    plan=scene.get('animation')
+    if plan and plan.get('objects'):
+        draw_panel(d,plan,min(1,t/max(dur,.01)),font,wrap,arrow)
+        centered(d,'논문 기반 개념 애니메이션 · 실제 실험 아님',705,17,MUTE,False,470,1)
     else:
-        for i,label in enumerate(labels):
-            y=286+i*126
-            d.rounded_rectangle((44,y,496,y+92),radius=20,fill=(22,35,52),outline=accent if i==active else MUTE,width=3)
-            d.rounded_rectangle((44,y,51,y+92),radius=4,fill=accent if i==active else MUTE)
-            centered(d,label,y+21,25,WHITE,True,410,2)
-            if i<n-1: arrow(d,(270,y+94),(270,y+120),accent if i==active else MUTE,4)
-    centered(d,'논문 기반 개념 설명 · 실험 영상 아님',705,17,MUTE,False,470,1)
+        # No fabricated robot motion when the storyboard is absent.
+        centered(d,scene.get('caption') or scene.get('heading') or '논문 핵심 내용',390,32,WHITE,True,440,4)
+        centered(d,'원본 시각 자료 미확보',705,17,MUTE,False,470,1)
 
 def figure_image(pdf,scene,refs):
     if not pdf: return None,None
@@ -273,13 +243,17 @@ def figure_image(pdf,scene,refs):
         pix=p.get_pixmap(matrix=pymupdf.Matrix(2,2),clip=clip,alpha=False)
         return Image.frombytes('RGB',(pix.width,pix.height),pix.samples),label
 
+@lru_cache(maxsize=1)
+def movie_background():
+    im=Image.new('RGB',(W,H),(7,13,24));light=Image.new('RGB',(W,H));d=ImageDraw.Draw(light)
+    d.ellipse((-150,-240,440,420),fill=(9,34,47));d.ellipse((300,400,850,1150),fill=(18,13,35))
+    return ImageChops.add(im,light.filter(ImageFilter.GaussianBlur(130)))
+
 def frame(scene,t,dur,index,fig=None,figlabel=None,footage=None,source='',total_progress=0,title=''):
-    im=Image.new('RGB',(W,H),BG); d=ImageDraw.Draw(im)
-    # moving light accent, single video timeline with no chapter markers
-    for n in range(5):
-        x=int((t*30+n*137)%640)-50; d.line((x,0,x-200,H),fill=(15,24,39),width=1)
-    d.text((30,40),'ROBOBRIEF',font=font(19,True),fill=CYAN)
-    d.text((510,42),'cs.RO',font=font(17),fill=MUTE,anchor='ra')
+    im=movie_background().copy(); d=ImageDraw.Draw(im)
+    d.rounded_rectangle((30,29,34,56),radius=2,fill=CYAN)
+    d.text((43,30),'ROBOBRIEF',font=font(19,True),fill=CYAN)
+    d.text((510,32),'cs.RO',font=font(17),fill=MUTE,anchor='ra')
     headline=scene.get('caption') or ''
     if not headline.strip() or re.fullmatch(r'(?i)(hook|intro|problem|method|result|conclusion|overview|문제|방법|결론|한계|도입)',headline.strip()):
         headline=captions(scene['narration'])[0]
@@ -291,7 +265,7 @@ def frame(scene,t,dur,index,fig=None,figlabel=None,footage=None,source='',total_
         for j,line in enumerate(title_lines):
             d.text((W/2,72+j*(title_size+5)),line,font=font(title_size,True),fill=WHITE,anchor='mt')
         d.line((35,191,505,191),fill=(49,70,90),width=1)
-        centered(d,headline,204,25,CYAN,True,485,2)
+        centered(d,headline,204,25,WHITE,True,485,2)
     else:
         centered(d,headline,109,36,WHITE,True,485,3)
     if footage is not None or fig is not None:
@@ -304,8 +278,9 @@ def frame(scene,t,dur,index,fig=None,figlabel=None,footage=None,source='',total_
     else: visual(d,scene,t,dur,index)
     # captions stay inside the video, short and readable
     cap=caption_at(captions(scene['narration']),t,dur)
-    d.rounded_rectangle((25,770,515,885),radius=22,fill=(5,9,16))
-    centered(d,cap,793,29,WHITE,True,450,2)
+    d.rounded_rectangle((25,765,515,889),radius=18,fill=(12,22,36),outline=(40,65,84),width=1)
+    d.rounded_rectangle((43,790,47,861),radius=2,fill=CYAN)
+    centered(d,cap,790,29,WHITE,True,420,2)
     # Interactive progress lives in the native player; do not bake a fake scrubber into the video.
     return im
 
@@ -334,7 +309,7 @@ def render_scene(scene,wav,out,index,fig=None,figlabel=None,source='',clip=None,
 
 def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=make_speech,clip_credit="",figure_credit="",verify=transcribe):
     if not re.fullmatch(r'\d{4}\.\d{4,5}',paper['id']):raise ValueError('Unsupported paper ID')
-    a=paper['analysis']; scenes=[{**x,'narration':correct_terms(x['narration']),'caption':correct_terms(x.get('caption','')),'visualSteps':[correct_terms(v) for v in x.get('visualSteps',[])]} for x in a['segments']]; target=Path(root)/'docs'/'videos'/(paper['id']+'-v6.mp4');target.parent.mkdir(parents=True,exist_ok=True)
+    a=paper['analysis']; scenes=[{**x,'narration':correct_terms(x['narration']),'caption':correct_terms(x.get('caption','')),'visualSteps':[correct_terms(v) for v in x.get('visualSteps',[])]} for x in a['segments']]; target=Path(root)/'docs'/'videos'/(paper['id']+'-v8.mp4');target.parent.mkdir(parents=True,exist_ok=True)
     if not 3<=len(scenes)<=7:raise ValueError('Invalid scene count')
     style='Natural, curious Korean science presenter speaking to a peer. Open with a compelling question, vary pacing and emphasis, explain the technical distinction precisely, and finish naturally. Never sound like an announcer.'
     script='\n\n'.join(scene['narration'] for scene in scenes)
@@ -343,7 +318,7 @@ def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=mak
         # Reuse the voice track of a v5 movie when upgrading its visuals.
         old=a.get('videoPath',''); oldfile=Path(root)/'docs'/old
         reused=False
-        if old==f"videos/{paper['id']}-v5.mp4" and oldfile.is_file():
+        if old in (f"videos/{paper['id']}-v5.mp4",f"videos/{paper['id']}-v6.mp4",f"videos/{paper['id']}-v7.mp4") and oldfile.is_file():
             try:
                 run(['ffmpeg','-v','error','-y','-i',str(oldfile),'-vn','-ac','1','-ar','24000','-c:a','pcm_s16le',str(master)],60)
                 reused=8<=duration(master)<=150
@@ -377,8 +352,9 @@ def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=mak
         total=sum(lengths)
         clips=[];offset=0;timeline=[]
         for i,scene in enumerate(scenes):
-            fig,label=figure_image(pdf,scene,a.get('figures',[])) if figure_allowed else (None,None)
-            real=clip if clip and a.get('videoAnalyzed') and scene.get('videoStart',-1)>=0 else None
+            prefer_research=scene.get('visualPreference','research')=='research'
+            fig,label=figure_image(pdf,scene,a.get('figures',[])) if figure_allowed and prefer_research else (None,None)
+            real=clip if prefer_research and clip and a.get('videoAnalyzed') and scene.get('videoStart',-1)>=0 else None
             source=('원본 영상 · '+clip_credit) if real else (f'{label} · arXiv:{paper["id"]} · '+figure_credit if fig else '')
             timeline.append(round(offset,4))
             dest=td/f'{i}.mp4';print(f'Rendering cut {i+1}/{len(scenes)}',flush=True)

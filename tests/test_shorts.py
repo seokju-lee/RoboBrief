@@ -47,16 +47,20 @@ class ShortsTest(unittest.TestCase):
                 f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\0\0'*216000)
             return 9
         scenes=[dict(narration='힘을 감지하는 로봇은 무엇이 달라질까요?',caption='힘을 감지하는 로봇',visualType=m,visualSteps=['관측','제어'],evidence='Abstract') for m in ('contact','flow','locomotion')]
+        from test_animation import sample
+        from animation import validate_plan
+        plans=validate_plan(sample(),2)
+        for i,scene in enumerate(scenes):scene['animation']=plans[i%2]
         paper={'id':'0000.00001','title':'ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation','analysis':{'segments':scenes,'figures':[]}}
         with tempfile.TemporaryDirectory() as td:
             path=v.make_video(paper,td,'mock-key',speech=speech,verify=lambda wavs,key:[' '.join(x['narration'] for x in scenes)])
-            self.assertTrue(path.endswith('-v6.mp4'))
+            self.assertTrue(path.endswith('-v8.mp4'))
             meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(Path(td)/'docs'/path)]))
             self.assertEqual(meta['streams'][0]['codec_name'],'h264');self.assertEqual((meta['streams'][0]['width'],meta['streams'][0]['height']),(540,960));self.assertEqual(meta['streams'][1]['codec_name'],'aac')
             self.assertAlmostEqual(float(meta['format']['duration']),9,delta=.2)
             self.assertEqual(len(paper['analysis']['sceneStarts']),3)
             old=Path(td)/'docs'/path
-            legacy=old.with_name('0000.00001-v5.mp4');old.rename(legacy)
+            legacy=old.with_name('0000.00001-v6.mp4');old.rename(legacy)
             paper['analysis']['videoPath']='videos/'+legacy.name
             fail=Mock(side_effect=AssertionError('Existing audio should be reused'))
             rebuilt=v.make_video(paper,td,'mock-key',speech=fail,verify=fail)

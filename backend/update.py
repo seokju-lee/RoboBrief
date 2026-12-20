@@ -12,6 +12,7 @@ import pymupdf as fitz
 from shorts import figure_refs
 from short_video import make_video, correct_terms, SpeechLimit
 from voice_router import VoiceRouter
+from animation import SCHEMA as ANIMATION_SCHEMA, PROMPT as ANIMATION_PROMPT, validate_plan
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -197,6 +198,22 @@ def gemini(client,paper,pdf,media_enabled):
     except Exception: a['figures']=[]
     return a
 
+def plan_animation(client,paper,pdf):
+    a=paper['analysis']
+    cuts=[{k:scene.get(k) for k in ('narration','caption','evidence')} for scene in a['segments']]
+    context={'title':paper['title'],'abstract':paper['abstract'][:18000],'cuts':cuts}
+    inputs=[{'type':'text','text':ANIMATION_PROMPT+'\n'+json.dumps(context,ensure_ascii=False)}]
+    if pdf: inputs.append({'type':'document','mime_type':'application/pdf','data':base64.b64encode(pdf).decode()})
+    try:
+        r=client.interactions.create(model=MODEL,input=inputs,store=False,timeout=90,
+             response_format={'type':'text','mime_type':'application/json','schema':ANIMATION_SCHEMA})
+    except Exception as e:
+        code=getattr(e,'code',None) or getattr(e,'status_code',None)
+        if str(code) in ('429','403','402') or 'RESOURCE_EXHAUSTED' in str(e):raise QuotaStop(str(code))
+        raise
+    return validate_plan(json.loads(r.output_text),len(cuts))
+
+
 def save(feed):
     FEED.parent.mkdir(parents=True,exist_ok=True)
     tmp=FEED.with_suffix('.tmp'); tmp.write_text(json.dumps(feed,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); tmp.replace(FEED)
@@ -302,6 +319,7 @@ def main():
     max_movies=batch_limit('MAX_VIDEOS')
     voice_router=VoiceRouter(batch_limit('MAX_TTS_CALLS'))
     attempted=0
+    animation_quota=False
     # An optional rights manifest permits approved direct footage only, not YouTube downloads.
     permissions={}
     manifest=ROOT/'backend'/'media_permissions.json'
@@ -311,10 +329,33 @@ def main():
     for p in sorted(current,key=lambda q:(q.get('videoAttempts',0),bool((q.get('analysis') or {}).get('videoPath')),not bool(q.get('media')),not bool((q.get('analysis') or {}).get('figures')),q['id'])):
         a=p.get('analysis') or {}
         if attempted>=max_movies or time.monotonic()>=render_deadline: break
-        if p['status']!='ready' or a.get('shortsVersion')!=3 or str(a.get('videoPath','')).endswith('-v6.mp4') or a.get('videoArchived'): continue
-        attempted+=1
+        if p['status']!='ready' or a.get('shortsVersion')!=3 or str(a.get('videoPath','')).endswith('-v8.mp4') or a.get('videoArchived'): continue
         try:
             print('Producing vertical video:',p['id'],flush=True)
+            # Migration is visual-only. Never regenerate the narration script for a ready paper.
+            if a.get('animationVersion')!=1:
+                if calls>=LIMIT or animation_quota: continue
+                plan_pdf=None
+                try:
+                    raw,_=fetch(p['pdfURL'],30_000_000)
+                    if raw.startswith(b'%PDF'):plan_pdf=raw
+                except Exception:pass
+                calls+=1
+                time.sleep(3.1)
+                print('Designing paper-specific animation:',p['id'],flush=True)
+                try: plans=plan_animation(client,p,plan_pdf)
+                except QuotaStop:
+                    print('Animation planning quota reached; keeping existing movies and pending queue.',flush=True)
+                    animation_quota=True
+                    save(feed);continue
+                except Exception as e:
+                    print('Animation plan rejected:',p['id'],type(e).__name__,str(e)[:180],flush=True)
+                    p['videoAttempts']=p.get('videoAttempts',0)+1;p['videoError']='AnimationPlan';save(feed);continue
+                for scene,plan in zip(a['segments'],plans):
+                    scene['animation']=plan;scene['visualPreference']=plan['preference']
+                a['animationVersion']=1;a['animationBasis']='PDF' if plan_pdf else 'Abstract only'
+                save(feed)
+            attempted+=1
             pdf=None; allow_figures=False; figure_credit=""
             # Only CC BY / CC BY-SA / CC0 permit public adapted figure distribution here.
             try:
@@ -341,7 +382,7 @@ def main():
                 old_path=a.get('videoPath','')
                 new_path=make_video(p,ROOT,os.environ['GEMINI_API_KEY'],pdf,allow_figures,clip,speech=voice_router,clip_credit=permitted.get('credit',''),figure_credit=figure_credit)
                 a['videoPath']=new_path
-                if old_path!=new_path and re.fullmatch(r'videos/\d{4}\.\d{4,5}-v[45]\.mp4',old_path):
+                if old_path!=new_path and re.fullmatch(r'videos/\d{4}\.\d{4,5}-v[4567]\.mp4',old_path):
                     (ROOT/'docs'/old_path).unlink(missing_ok=True)
             p.pop('videoError',None);save(feed);print('Video ready:',p['id'],flush=True)
         except SpeechLimit as e:
@@ -356,7 +397,7 @@ def main():
     remaining=800_000_000
     for p in videos:
         path=p['analysis']['videoPath']
-        if not re.fullmatch(r'videos/\d{4}\.\d{4,5}-v[456]\.mp4',path): continue
+        if not re.fullmatch(r'videos/\d{4}\.\d{4,5}-v[45678]\.mp4',path): continue
         file=ROOT/'docs'/path
         if not file.exists():
             p['analysis'].pop('videoPath'); continue
