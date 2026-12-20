@@ -190,7 +190,7 @@ struct SettingsView: View {
             Section("운영") {
                 LabeledContent("출처",value:"arXiv cs.RO")
                 LabeledContent("분석",value:"Gemini Free Tier")
-                LabeledContent("앱 버전",value:"0.5.0")
+                LabeledContent("앱 버전",value:"0.6.0")
                 Text("Gemini API 키는 GitHub Actions Secrets에만 저장합니다. 앱이나 공개 피드에는 키가 포함되지 않습니다.").font(.footnote).foregroundStyle(.secondary)
             }
         }.navigationTitle("설정")

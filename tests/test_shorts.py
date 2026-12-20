@@ -50,10 +50,18 @@ class ShortsTest(unittest.TestCase):
         paper={'id':'0000.00001','title':'ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation','analysis':{'segments':scenes,'figures':[]}}
         with tempfile.TemporaryDirectory() as td:
             path=v.make_video(paper,td,'mock-key',speech=speech,verify=lambda wavs,key:[' '.join(x['narration'] for x in scenes)])
-            self.assertTrue(path.endswith('-v5.mp4'))
+            self.assertTrue(path.endswith('-v6.mp4'))
             meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(Path(td)/'docs'/path)]))
             self.assertEqual(meta['streams'][0]['codec_name'],'h264');self.assertEqual((meta['streams'][0]['width'],meta['streams'][0]['height']),(540,960));self.assertEqual(meta['streams'][1]['codec_name'],'aac')
             self.assertAlmostEqual(float(meta['format']['duration']),9,delta=.2)
+            self.assertEqual(len(paper['analysis']['sceneStarts']),3)
+            old=Path(td)/'docs'/path
+            legacy=old.with_name('0000.00001-v5.mp4');old.rename(legacy)
+            paper['analysis']['videoPath']='videos/'+legacy.name
+            fail=Mock(side_effect=AssertionError('Existing audio should be reused'))
+            rebuilt=v.make_video(paper,td,'mock-key',speech=fail,verify=fail)
+            fail.assert_not_called()
+            self.assertTrue((Path(td)/'docs'/rebuilt).exists())
     def test_terms(self):
         self.assertEqual(v.correct_terms('안정적인 파스와 물체 파스 안정성'), '안정적인 파지와 물체 파지 안정성')
         self.assertEqual(v.correct_terms('PAS와 파스'), 'PAS와 파스')

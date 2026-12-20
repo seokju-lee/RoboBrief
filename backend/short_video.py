@@ -217,41 +217,46 @@ def joint(d,a,b):
     d.line([a,b],fill=(193,213,233),width=16); d.ellipse((a[0]-9,a[1]-9,a[0]+9,a[1]+9),fill=CYAN)
 
 def visual(d,scene,t,dur,index):
-    """Original explanatory animation; explicitly not measured data or actual footage."""
-    mode=scene.get('visualType','flow'); labels=[str(v)[:32] for v in scene.get('visualSteps',[]) if str(v).strip()][:3]
-    phase=t*2.2; wob=math.sin(phase); progress=min(1,t/max(dur,.01))
-    for x in range(40,540,40): d.line((x,260,x,665),fill=(23,35,53),width=1)
-    for y in range(265,675,40): d.line((40,y,500,y),fill=(23,35,53),width=1)
-    if mode=='contact':
-        base=(100,590); elbow=(190,410+18*wob); end=(330+15*wob,510); joint(d,base,elbow); joint(d,elbow,end)
-        d.rounded_rectangle((65,590,140,615),radius=7,fill=(130,154,180)); d.rectangle((365,465,466,565),fill=(55,97,132),outline=CYAN,width=3)
-        d.line((end[0],end[1]-22,end[0],end[1]+22),fill=WHITE,width=9)
-        arrow(d,(365,510),(280-15*wob,510),GOLD,6); d.ellipse((350,497,376,523),outline=GOLD,width=3)
+    """Paper-specific conceptual graphics; not simulated or measured results."""
+    labels=[str(v).strip()[:60] for v in scene.get('visualSteps',[]) if str(v).strip()][:3]
+    if not labels: labels=[scene.get('caption') or scene.get('heading') or '연구 핵심']
+    accent=[CYAN,GOLD,(154,180,255),(115,225,170)][index%4]
+    n=len(labels); phase=min(1,t/max(dur,.01)); active=min(n-1,int(phase*n))
+    mode=scene.get('visualType','flow')
+    if n==1:
+        d.rounded_rectangle((44,330,496,570),radius=36,fill=(22,35,52),outline=accent,width=3)
+        centered(d,labels[0],407,32,WHITE,True,400,4)
+    elif mode in ('contact','perception'):
+        for i,label in enumerate(labels[:2]):
+            x=39+i*263; y=335
+            d.rounded_rectangle((x,y,x+199,y+164),radius=24,fill=(22,35,52),outline=accent if i==active else MUTE,width=3)
+            f=font(23,True)
+            for k,line in enumerate(wrap(d,label,f,177)[:4]):d.text((x+99,y+32+k*31),line,font=f,fill=WHITE,anchor='mt')
+        arrow(d,(240,415),(299,415),accent,4)
+        q=(t*1.4)%1; x=241+55*q;d.ellipse((x-4,410,x+4,418),fill=accent)
+        if n==3:
+            arrow(d,(270,505),(270,555),accent,4)
+            d.rounded_rectangle((88,560,452,656),radius=20,fill=(22,35,52),outline=accent,width=2)
+            centered(d,labels[2],582,25,WHITE,True,330,2)
     elif mode=='locomotion':
-        hip=(270,423+10*wob); torso=(270,337+10*wob); d.rounded_rectangle((238,300+10*wob,302,389+10*wob),radius=12,fill=(163,187,214)); d.ellipse((247,245+10*wob,293,291+10*wob),fill=WHITE)
-        for off,s in [(-1,1),(1,-1)]:
-            knee=(hip[0]+off*37+16*wob*s,510); foot=(hip[0]+off*65+34*wob*s,600-17*max(0,wob*s)); joint(d,hip,knee);joint(d,knee,foot);d.line((foot[0]-15,foot[1],foot[0]+25,foot[1]),fill=WHITE,width=9)
-        d.line((50,610,490,610),fill=MUTE,width=3); arrow(d,(310,345),(430,345),CYAN)
-    elif mode=='perception':
-        d.rounded_rectangle((75,407,155,475),radius=13,fill=(90,136,178)); d.ellipse((98,422,135,459),fill=WHITE)
-        for i in range(7):
-            y=330+i*50; d.line((150,440,425,y),fill=(32,103,134),width=2); x=150+(425-150)*((t*.9+i*.17)%1); yy=440+(y-440)*(x-150)/275;d.ellipse((x-4,yy-4,x+4,yy+4),fill=CYAN)
-        for i in range(8):
-            x=385+(i%2)*48;y=310+i*39;d.rectangle((x,y,x+34,y+28),outline=CYAN,width=2)
-    else:
-        # animated information flow with model-specified labels, not a fixed slide
-        labels=labels or ['관측 정보','핵심 처리','출력']
-        if len(labels)==1: labels.append('출력')
+        # Abstract stages; no fictitious robot trajectory or physical quantities.
         for i,label in enumerate(labels):
-            y=282+i*118; active=int((t*1.1)%len(labels))==i
-            d.rounded_rectangle((87,y,453,y+79),radius=20,fill=(29,64,85) if active else (24,39,60),outline=CYAN if active else (76,105,132),width=3)
-            centered(d,label,y+22,24,WHITE,True,335,2)
-            if i<len(labels)-1:
-                arrow(d,(270,y+82),(270,y+114),MUTE,3)
-                q=(t*2+i*.3)%1; yy=y+82+q*32; d.ellipse((265,yy-5,275,yy+5),fill=CYAN)
-    if mode!='flow' and labels:
-        centered(d,'  ·  '.join(labels),636,20,MUTE,False,460,2)
-    centered(d,'개념 애니메이션 · 실제 실험 아님',705,17,MUTE,False,470,1)
+            x=60+i*(420/max(1,n-1));y=465+(-55 if i%2 else 55)
+            d.ellipse((x-17,y-17,x+17,y+17),fill=accent if i<=active else MUTE)
+            if i<n-1:
+                x2=60+(i+1)*(420/max(1,n-1));y2=465+(-55 if (i+1)%2 else 55)
+                arrow(d,(x+14,y),(x2-17,y2),accent if i<=active else MUTE,4)
+        d.rounded_rectangle((45,295,495,390),radius=22,fill=(22,35,52),outline=accent,width=3)
+        centered(d,labels[active],320,26,WHITE,True,410,2)
+        centered(d,'  ·  '.join(labels),603,21,MUTE,False,460,3)
+    else:
+        for i,label in enumerate(labels):
+            y=286+i*126
+            d.rounded_rectangle((44,y,496,y+92),radius=20,fill=(22,35,52),outline=accent if i==active else MUTE,width=3)
+            d.rounded_rectangle((44,y,51,y+92),radius=4,fill=accent if i==active else MUTE)
+            centered(d,label,y+21,25,WHITE,True,410,2)
+            if i<n-1: arrow(d,(270,y+94),(270,y+120),accent if i==active else MUTE,4)
+    centered(d,'논문 기반 개념 설명 · 실험 영상 아님',705,17,MUTE,False,470,1)
 
 def figure_image(pdf,scene,refs):
     if not pdf: return None,None
@@ -329,42 +334,53 @@ def render_scene(scene,wav,out,index,fig=None,figlabel=None,source='',clip=None,
 
 def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=make_speech,clip_credit="",figure_credit="",verify=transcribe):
     if not re.fullmatch(r'\d{4}\.\d{4,5}',paper['id']):raise ValueError('Unsupported paper ID')
-    a=paper['analysis']; scenes=[{**x,'narration':correct_terms(x['narration']),'caption':correct_terms(x.get('caption','')),'visualSteps':[correct_terms(v) for v in x.get('visualSteps',[])]} for x in a['segments']]; target=Path(root)/'docs'/'videos'/(paper['id']+'-v5.mp4');target.parent.mkdir(parents=True,exist_ok=True)
+    a=paper['analysis']; scenes=[{**x,'narration':correct_terms(x['narration']),'caption':correct_terms(x.get('caption','')),'visualSteps':[correct_terms(v) for v in x.get('visualSteps',[])]} for x in a['segments']]; target=Path(root)/'docs'/'videos'/(paper['id']+'-v6.mp4');target.parent.mkdir(parents=True,exist_ok=True)
     if not 3<=len(scenes)<=7:raise ValueError('Invalid scene count')
     style='Natural, curious Korean science presenter speaking to a peer. Open with a compelling question, vary pacing and emphasis, explain the technical distinction precisely, and finish naturally. Never sound like an announcer.'
     script='\n\n'.join(scene['narration'] for scene in scenes)
     with tempfile.TemporaryDirectory() as td:
         td=Path(td);master=td/'master.wav'
-        print(f'Voice {paper["id"]}: one complete narration',flush=True)
-        speech(script,master,key,style)
-        if not 8<=duration(master)<=150:raise ValueError('Unexpected total voice duration')
-        # Verify the entire narration at once, and regenerate at most once.
-        # Optional verification failure never blocks valid audio publication.
-        for check in range(2):
-            print(f'Checking generated speech {paper["id"]} (pass {check+1})',flush=True)
+        # Reuse the voice track of a v5 movie when upgrading its visuals.
+        old=a.get('videoPath',''); oldfile=Path(root)/'docs'/old
+        reused=False
+        if old==f"videos/{paper['id']}-v5.mp4" and oldfile.is_file():
             try:
-                transcripts=verify([master],key)
-                if len(transcripts)!=1:raise SpeechMismatch('Missing speech transcript')
-                matches=speech_matches(script,transcripts[0])
-            except Exception as e:
-                print('Speech verification unavailable; publishing existing audio:',type(e).__name__,flush=True);break
-            if matches:break
-            if check:
-                print('Speech mismatch persists; publishing with corrected subtitles.',flush=True);break
-            retry=td/'master-retry.wav'
-            try:
-                speech(script,retry,key,style+' Slower, precise articulation; read the script verbatim.')
-                if not 8<=duration(retry)<=150:raise ValueError('Invalid retry duration')
-                retry.replace(master)
-            except Exception as e:
-                print('Speech retry unavailable; retaining original audio:',type(e).__name__,flush=True);break
+                run(['ffmpeg','-v','error','-y','-i',str(oldfile),'-vn','-ac','1','-ar','24000','-c:a','pcm_s16le',str(master)],60)
+                reused=8<=duration(master)<=150
+                if reused: print('Reusing previous video narration:',paper['id'],flush=True)
+            except Exception: reused=False
+        if not reused:
+            print(f'Voice {paper["id"]}: one complete narration',flush=True)
+            speech(script,master,key,style)
+            if not 8<=duration(master)<=150:raise ValueError('Unexpected total voice duration')
+            # Verify the entire narration at once, and regenerate at most once.
+            # Optional verification failure never blocks valid audio publication.
+            for check in range(2):
+                print(f'Checking generated speech {paper["id"]} (pass {check+1})',flush=True)
+                try:
+                    transcripts=verify([master],key)
+                    if len(transcripts)!=1:raise SpeechMismatch('Missing speech transcript')
+                    matches=speech_matches(script,transcripts[0])
+                except Exception as e:
+                    print('Speech verification unavailable; publishing existing audio:',type(e).__name__,flush=True);break
+                if matches:break
+                if check:
+                    print('Speech mismatch persists; publishing with corrected subtitles.',flush=True);break
+                retry=td/'master-retry.wav'
+                try:
+                    speech(script,retry,key,style+' Slower, precise articulation; read the script verbatim.')
+                    if not 8<=duration(retry)<=150:raise ValueError('Invalid retry duration')
+                    retry.replace(master)
+                except Exception as e:
+                    print('Speech retry unavailable; retaining original audio:',type(e).__name__,flush=True);break
         wavs,lengths=split_narration(master,scenes,td)
         total=sum(lengths)
-        clips=[];offset=0
+        clips=[];offset=0;timeline=[]
         for i,scene in enumerate(scenes):
             fig,label=figure_image(pdf,scene,a.get('figures',[])) if figure_allowed else (None,None)
             real=clip if clip and a.get('videoAnalyzed') and scene.get('videoStart',-1)>=0 else None
             source=('원본 영상 · '+clip_credit) if real else (f'{label} · arXiv:{paper["id"]} · '+figure_credit if fig else '')
+            timeline.append(round(offset,4))
             dest=td/f'{i}.mp4';print(f'Rendering cut {i+1}/{len(scenes)}',flush=True)
             offset+=render_scene(scene,wavs[i],dest,i,fig,label,source,real,offset,total,title=paper.get("title") or a.get("titleKO", ""));clips.append(dest)
         lst=td/'concat.txt';lst.write_text(''.join(f"file '{p.name}'\n" for p in clips));tmp=target.with_suffix('.tmp.mp4')
@@ -373,4 +389,5 @@ def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=mak
             if tmp.stat().st_size>20_000_000:raise ValueError('Movie exceeds 20 MB')
             tmp.replace(target)
         finally:tmp.unlink(missing_ok=True)
+    a['sceneStarts']=timeline
     return 'videos/'+target.name

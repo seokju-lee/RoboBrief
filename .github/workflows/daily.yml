@@ -22,8 +22,22 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk
       - run: pip install -r backend/requirements.txt
+      - name: Install local neural voice (Supertonic 3)
+        continue-on-error: true
+        run: pip install 'git+https://github.com/supertone-oss-archive/supertonic-py.git@df0f9686dac7fbbde391b759e2ee5286a3737622' huggingface_hub
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/robobrief-model
+          key: supertonic3-aafc6e3-linux
+      - uses: actions/cache@v4
+        with:
+          path: .cache/robobrief-voice
+          key: robobrief-voice-v6-${{ github.run_id }}
+          restore-keys: robobrief-voice-v6-
       - name: Collect and analyze
         env:
+          VOICE_MODE: ${{ vars.VOICE_MODE || 'auto' }}
+          SUPERTONIC_VOICE: ${{ vars.SUPERTONIC_VOICE || 'M4' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           MAX_AI_CALLS: ${{ vars.BATCH_AI_LIMIT || '0' }}

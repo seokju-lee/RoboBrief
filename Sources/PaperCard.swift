@@ -4,11 +4,11 @@ import AVFoundation
 import Combine
 import UIKit
 
-private final class MovieView: UIView {
+final class MovieView: UIView {
     override class var layerClass: AnyClass { AVPlayerLayer.self }
     var movieLayer: AVPlayerLayer { layer as! AVPlayerLayer }
 }
-private struct MovieSurface: UIViewRepresentable {
+struct MovieSurface: UIViewRepresentable {
     let player: AVPlayer
     func makeUIView(context: Context) -> MovieView {
         let view = MovieView(); view.backgroundColor = .black
@@ -29,6 +29,8 @@ struct PaperCard: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var player: AVPlayer?
     @State private var paused = false
+    @State private var playbackRunning = false
+    @State private var playbackObservation: NSKeyValueObservation?
     @State private var showDetails = false
     @State private var failed = false
     @State private var itemObservation: NSKeyValueObservation?
@@ -49,6 +51,9 @@ struct PaperCard: View {
                     MovieSurface(player: player)
                         .contentShape(Rectangle())
                         .onTapGesture { toggle() }
+                    ResearchVisualOverlay(paper:paper, elapsed:elapsed, length:length,
+                        running:playbackRunning && !paused && !dragging && !seeking && !showDetails,
+                        availableSize:CGSize(width:geo.size.width,height:max(0,geo.size.height-48)))
                     if paused {
                         Button { toggle() } label: {
                             Image(systemName: "play.fill").font(.system(size: 31, weight: .semibold)).foregroundStyle(.white)
@@ -126,6 +131,12 @@ struct PaperCard: View {
                 self.deactivate(); self.failed=true
             } }
         }
+        playbackObservation = p.observe(\.timeControlStatus, options: [.initial,.new]) { player,_ in
+            Task { @MainActor in
+                guard self.player === player else { return }
+                self.playbackRunning = player.timeControlStatus == .playing
+            }
+        }
         observer = p.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.15, preferredTimescale: 600), queue: .main) { time in
             Task { @MainActor in
                 guard self.player === p else { return }
@@ -141,6 +152,7 @@ struct PaperCard: View {
     }
     private func deactivate() {
         if let observer, let player { player.removeTimeObserver(observer) }
+        playbackObservation?.invalidate(); playbackObservation=nil; playbackRunning=false
         observer=nil; itemObservation?.invalidate(); itemObservation=nil
         player?.pause(); player=nil; paused=true
         dragging=false; seeking=false; elapsed=0; length=0; resumeAfterDrag=false
