@@ -99,23 +99,100 @@ def audio_parts(obj):
     elif isinstance(obj,list):
         for val in obj: yield from audio_parts(val)
 
-def make_speech(text,path,key,style):
-    model=os.getenv('GEMINI_TTS_MODEL','gemini-3.8-flash-tts')
-    payload={'model':model,'input':[{'type':'user_input','content':[{'type':'text','text':text,'annotations':[{'type':'speech_metadata','style':style+' Read exactly the supplied script without adding, replacing or omitting words. Articulate Korean technical terms clearly, especially 파지 (pa-ji), not 파스. Do not speak these instructions.'}]}]}], 'store':False,'response_format':{'type':'audio'},'generation_config':{'speech_config':[{'voice':os.getenv('GEMINI_VOICE','Puck')} ]}}
-    r=requests.post('https://generativelanguage.googleapis.com/v1beta/interactions',headers={'x-goog-api-key':key},json=payload,timeout=(10,75))
-    if r.status_code in (402,403,429): raise SpeechLimit('voice HTTP '+str(r.status_code))
-    if not r.ok:
-        err=r.json().get('error',{}) if 'json' in r.headers.get('content-type','') else {}
-        raise RuntimeError('voice HTTP '+str(r.status_code)+' '+str(err.get('message',''))[:160])
-    chunks=list(audio_parts(r.json()))
-    if not chunks: raise ValueError('No generated speech returned')
-    data=base64.b64decode(chunks[-1],validate=True)
-    if not data.startswith(b'RIFF') or len(data)>12_000_000: raise ValueError('Unexpected speech audio format')
-    with wave.open(io.BytesIO(data),'rb') as w:
-        dur=w.getnframes()/w.getframerate()
-    if not 0.7<=dur<=40: raise ValueError('Invalid generated speech length')
-    path.write_bytes(data)
-    return dur
+# Keep calls serial and below the displayed 10 RPM per model. A rejected model
+# is temporarily avoided, rather than repeatedly hammering its quota.
+_last_voice_request={}
+_voice_cooldown={}
+VOICE_MODELS=('gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts')
+
+def voice_error(response,key):
+    try:
+        err=response.json().get('error',{})
+        detail=json.dumps(err,ensure_ascii=False) if err else 'No structured error'
+    except Exception:
+        detail='No structured error'
+    # Never expose the credential to the public GitHub Actions log.
+    return detail.replace(key,'[REDACTED]')[:1400] if key else detail[:1400]
+
+def make_speech(text,path,key,style,before_request=None):
+    model=os.getenv('GEMINI_TTS_MODEL',VOICE_MODELS[0])
+    models=list(dict.fromkeys([model,*VOICE_MODELS])) if model in VOICE_MODELS else [model]
+    models.sort(key=lambda m:_voice_cooldown.get(m,0)>time.monotonic())
+    failures=[]
+    for model in models:
+        now=time.monotonic()
+        if _voice_cooldown.get(model,0)>now:
+            failures.append(model+' in cooldown'); continue
+        if model in _last_voice_request:
+            time.sleep(max(0,6.5-(now-_last_voice_request[model])))
+        if before_request is not None: before_request()
+        _last_voice_request[model]=time.monotonic()
+        payload={'model':model,'input':[{'type':'user_input','content':[{'type':'text','text':text,'annotations':[{'type':'speech_metadata','style':style+' Read exactly the supplied script without adding, replacing or omitting words. Pause briefly between paragraphs. Articulate Korean technical terms clearly, especially 파지 (pa-ji), not 파스. Do not speak these instructions.'}]}]}], 'store':False,'response_format':{'type':'audio'},'generation_config':{'speech_config':[{'voice':os.getenv('GEMINI_VOICE','Puck')}]}}
+        print('Requesting voice:',model,flush=True)
+        try:
+            r=requests.post('https://generativelanguage.googleapis.com/v1beta/interactions',headers={'x-goog-api-key':key},json=payload,timeout=(10,180))
+        except (requests.Timeout,requests.ConnectionError) as e:
+            print('Voice transport error:',model,type(e).__name__,flush=True)
+            _voice_cooldown[model]=time.monotonic()+60;failures.append(model+' transport error');continue
+        if not r.ok:
+            detail=voice_error(r,key)
+            print('Voice API error:',model,'HTTP',r.status_code,detail,flush=True)
+            if r.status_code in (402,403): raise SpeechLimit('voice access/billing HTTP '+str(r.status_code))
+            if r.status_code in (429,500,502,503,504):
+                try: delay=max(60,float(r.headers.get('Retry-After',60)))
+                except (ValueError,TypeError): delay=60
+                _voice_cooldown[model]=time.monotonic()+delay
+                failures.append(model+' HTTP '+str(r.status_code));continue
+            raise RuntimeError('voice HTTP '+str(r.status_code)+' '+detail[:160])
+        chunks=list(audio_parts(r.json()))
+        if not chunks: raise ValueError('No generated speech returned')
+        data=base64.b64decode(chunks[-1],validate=True)
+        if not data.startswith(b'RIFF') or len(data)>12_000_000: raise ValueError('Unexpected speech audio format')
+        with wave.open(io.BytesIO(data),'rb') as w:
+            dur=w.getnframes()/w.getframerate()
+        if not 0.7<=dur<=150: raise ValueError('Invalid generated speech length')
+        path.write_bytes(data)
+        print('Voice generated:',model,round(dur,1),'seconds',flush=True)
+        return dur
+    raise SpeechLimit('All configured voice models temporarily unavailable: '+', '.join(failures))
+
+
+def split_narration(master,scenes,directory):
+    # Estimate scene boundaries from script lengths; snap to nearby quiet
+    # intervals when present. Final MP4 uses the uncut master soundtrack.
+    import array
+    with wave.open(str(master),'rb') as w:
+        params=w.getparams();rate=w.getframerate();n=w.getnframes();raw=w.readframes(n)
+    if n<rate*8 or n>rate*150: raise ValueError('Unexpected total voice duration')
+    weights=[max(1,len(spoken_normalize(s['narration']))) for s in scenes]
+    pauses=[]
+    if params.sampwidth==2:
+        samples=array.array('h',raw)
+        if __import__('sys').byteorder!='little': samples.byteswap()
+        step=max(1,rate//20)*params.nchannels
+        energies=[sum(abs(v) for v in samples[i:i+step])/max(1,len(samples[i:i+step])) for i in range(0,len(samples),step)]
+        threshold=max(30,max(energies,default=0)*.045)
+        start=None
+        for i,e in enumerate(energies+[float('inf')]):
+            if e<=threshold and start is None: start=i
+            elif e>threshold and start is not None:
+                if i-start>=3 and start>0 and i<len(energies): pauses.append(round((start+i)*step/(2*params.nchannels)))
+                start=None
+    bounds=[0];cum=0
+    for i,weight in enumerate(weights[:-1]):
+        cum+=weight;pred=round(n*cum/sum(weights));lo=bounds[-1]+rate;hi=n-rate*(len(scenes)-i-1)
+        radius=min(rate*3,round(n*min(weight,weights[i+1])/sum(weights)*.30))
+        candidates=[x for x in pauses if lo<=x<=hi and abs(x-pred)<=radius]
+        bound=min(candidates,key=lambda x:abs(x-pred)) if candidates else pred
+        bounds.append(max(lo,min(hi,bound)))
+    bounds.append(n)
+    wavs=[];lengths=[];stride=params.sampwidth*params.nchannels
+    for i,(start,end) in enumerate(zip(bounds,bounds[1:])):
+        dest=directory/f'{i}.wav'
+        with wave.open(str(dest),'wb') as w:
+            w.setparams(params);w.writeframes(raw[start*stride:end*stride])
+        wavs.append(dest);lengths.append((end-start)/rate)
+    return wavs,lengths
 
 def captions(text):
     chunks=[]; buf=''
@@ -254,40 +331,35 @@ def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=mak
     if not re.fullmatch(r'\d{4}\.\d{4,5}',paper['id']):raise ValueError('Unsupported paper ID')
     a=paper['analysis']; scenes=[{**x,'narration':correct_terms(x['narration']),'caption':correct_terms(x.get('caption','')),'visualSteps':[correct_terms(v) for v in x.get('visualSteps',[])]} for x in a['segments']]; target=Path(root)/'docs'/'videos'/(paper['id']+'-v5.mp4');target.parent.mkdir(parents=True,exist_ok=True)
     if not 3<=len(scenes)<=7:raise ValueError('Invalid scene count')
-    styles=['Curious, energetic Korean science presenter. Natural Seoul Korean, a compelling question, crisp rhythm, conversational, not announcer-like.', 'Warm, engaging Korean science storyteller speaking to a peer. Natural pauses and dynamic emphasis, lively but not exaggerated.', 'Confident and conversational Korean, emphasize the key technical distinction, natural cadence, no monotone.', 'Curious and precise Korean science presenter, vary pace and pitch, finish naturally.']
+    style='Natural, curious Korean science presenter speaking to a peer. Open with a compelling question, vary pacing and emphasis, explain the technical distinction precisely, and finish naturally. Never sound like an announcer.'
+    script='\n\n'.join(scene['narration'] for scene in scenes)
     with tempfile.TemporaryDirectory() as td:
-        td=Path(td); wavs=[]; lengths=[]
-        for i,scene in enumerate(scenes):
-            print(f'Voice {paper["id"]} {i+1}/{len(scenes)}',flush=True)
-            wav=td/f'{i}.wav';speech(scene['narration'],wav,key,styles[min(i,len(styles)-1)]);wavs.append(wav);lengths.append(duration(wav))
-        # Best-effort quality check: a valid generated voice is publishable even
-        # when transcription disagrees or the optional verification is unavailable.
+        td=Path(td);master=td/'master.wav'
+        print(f'Voice {paper["id"]}: one complete narration',flush=True)
+        speech(script,master,key,style)
+        if not 8<=duration(master)<=150:raise ValueError('Unexpected total voice duration')
+        # Verify the entire narration at once, and regenerate at most once.
+        # Optional verification failure never blocks valid audio publication.
         for check in range(2):
             print(f'Checking generated speech {paper["id"]} (pass {check+1})',flush=True)
             try:
-                transcripts=verify(wavs,key)
-                if len(transcripts)!=len(scenes): raise SpeechMismatch('Missing speech transcript')
-                wrong=[i for i,(scene,actual) in enumerate(zip(scenes,transcripts)) if not speech_matches(scene['narration'],actual)]
+                transcripts=verify([master],key)
+                if len(transcripts)!=1:raise SpeechMismatch('Missing speech transcript')
+                matches=speech_matches(script,transcripts[0])
             except Exception as e:
-                print('Speech verification unavailable; publishing existing audio:',type(e).__name__,flush=True)
-                break
-            if not wrong: break
-            print('Speech mismatch in cuts:',','.join(str(i+1) for i in wrong),flush=True)
+                print('Speech verification unavailable; publishing existing audio:',type(e).__name__,flush=True);break
+            if matches:break
             if check:
-                print('Speech mismatch persists; publishing with corrected subtitles.',flush=True)
-                break
-            for i in wrong:
-                retry=td/f'{i}-retry.wav'
-                try:
-                    speech(scenes[i]['narration'],retry,key,styles[min(i,len(styles)-1)]+' Slower, precise articulation; read the script verbatim.')
-                    retry_duration=duration(retry)
-                    if not 0.7<=retry_duration<=40: raise ValueError('Invalid retry duration')
-                    retry.replace(wavs[i]); lengths[i]=retry_duration
-                except Exception as e:
-                    print('Speech retry unavailable; retaining original audio:',type(e).__name__,flush=True)
-                    if isinstance(e,SpeechLimit): break
+                print('Speech mismatch persists; publishing with corrected subtitles.',flush=True);break
+            retry=td/'master-retry.wav'
+            try:
+                speech(script,retry,key,style+' Slower, precise articulation; read the script verbatim.')
+                if not 8<=duration(retry)<=150:raise ValueError('Invalid retry duration')
+                retry.replace(master)
+            except Exception as e:
+                print('Speech retry unavailable; retaining original audio:',type(e).__name__,flush=True);break
+        wavs,lengths=split_narration(master,scenes,td)
         total=sum(lengths)
-        if not 8<=total<=150:raise ValueError('Unexpected total voice duration')
         clips=[];offset=0
         for i,scene in enumerate(scenes):
             fig,label=figure_image(pdf,scene,a.get('figures',[])) if figure_allowed else (None,None)
@@ -297,7 +369,7 @@ def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=mak
             offset+=render_scene(scene,wavs[i],dest,i,fig,label,source,real,offset,total,title=paper.get("title") or a.get("titleKO", ""));clips.append(dest)
         lst=td/'concat.txt';lst.write_text(''.join(f"file '{p.name}'\n" for p in clips));tmp=target.with_suffix('.tmp.mp4')
         try:
-            run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(lst),'-c','copy','-movflags','+faststart',str(tmp)],60)
+            run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(lst),'-i',str(master),'-map','0:v:0','-map','1:a:0','-c:v','copy','-af','highpass=f=70,loudnorm=I=-16:LRA=9:TP=-1.5,apad','-c:a','aac','-ar','48000','-ac','1','-b:a','96k','-shortest','-movflags','+faststart',str(tmp)],90)
             if tmp.stat().st_size>20_000_000:raise ValueError('Movie exceeds 20 MB')
             tmp.replace(target)
         finally:tmp.unlink(missing_ok=True)

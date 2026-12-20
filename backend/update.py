@@ -287,11 +287,12 @@ def main():
     max_movies=batch_limit('MAX_VIDEOS')
     voice_budget=batch_limit('MAX_TTS_CALLS')
     attempted=0
-    def budgeted_speech(text,path,key,style):
+    def consume_voice_request():
         nonlocal voice_budget
         if voice_budget<=0: raise SpeechLimit('Configured speech call budget exhausted')
         voice_budget-=1
-        return make_speech(text,path,key,style)
+    def budgeted_speech(text,path,key,style):
+        return make_speech(text,path,key,style,before_request=consume_voice_request)
     # An optional rights manifest permits approved direct footage only, not YouTube downloads.
     permissions={}
     manifest=ROOT/'backend'/'media_permissions.json'
@@ -302,8 +303,7 @@ def main():
         a=p.get('analysis') or {}
         if attempted>=max_movies or time.monotonic()>=render_deadline: break
         if p['status']!='ready' or a.get('shortsVersion')!=3 or str(a.get('videoPath','')).endswith('-v5.mp4') or a.get('videoArchived'): continue
-        count=len(a.get('segments',[]))
-        if count>voice_budget: break
+        if voice_budget<=0: break
         attempted+=1
         try:
             print('Producing vertical video:',p['id'],flush=True)
