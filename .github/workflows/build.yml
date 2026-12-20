@@ -1,0 +1,43 @@
+name: Build iPhone IPA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Sources/**'
+      - 'Assets.xcassets/**'
+      - 'project.yml'
+      - '.github/workflows/build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event.repository.private == false
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+          xcodegen generate
+          OWNER="$(printf %s "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          if [[ "$(printf %s "$REPO" | tr '[:upper:]' '[:lower:]')" == "$OWNER.github.io" ]]; then
+            FEED="https://$OWNER.github.io/feed.json"
+          else
+            FEED="https://$OWNER.github.io/$REPO/feed.json"
+          fi
+          /usr/libexec/PlistBuddy -c "Set :DefaultFeedURL $FEED" Info.plist
+        shell: bash
+      - name: Build unsigned arm64 iPhone app
+        run: |
+          xcodebuild -project RoboBrief.xcodeproj -scheme RoboBrief -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/RoboBrief.app Payload/
+          /usr/bin/zip -qry RoboBrief.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RoboBrief-IPA
+          path: RoboBrief.ipa
+          retention-days: 14

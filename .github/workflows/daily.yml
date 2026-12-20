@@ -1,0 +1,53 @@
+name: Daily robotics feed
+on:
+  schedule:
+    - cron: '15 2 * * *' # 11:15 KST; arXiv announcements are not daily on weekends/holidays
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: robobrief-feed
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - name: Collect and analyze
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          MAX_AI_CALLS: ${{ vars.MAX_AI_CALLS || '12' }}
+        run: python backend/update.py
+      - name: Preserve cache and pending queue
+        run: |
+          git config user.name 'RoboBrief bot'
+          git config user.email 'robobrief-bot@users.noreply.github.com'
+          git add docs/feed.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update robotics feed'
+            git pull --rebase
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish feed
+        id: deployment
+        uses: actions/deploy-pages@v4

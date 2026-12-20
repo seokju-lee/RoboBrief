@@ -1,0 +1,82 @@
+import Foundation
+
+struct Feed: Codable {
+    let schemaVersion: Int
+    let updatedAt: String?
+    let papers: [Paper]
+}
+struct Paper: Codable, Identifiable, Hashable {
+    let id: String
+    let version: String
+    let title: String
+    let abstract: String
+    let authors: String
+    let announced: String
+    let categories: [String]
+    let announceType: String
+    let arxivURL: String
+    let pdfURL: String
+    let projectURL: String?
+    let media: PaperMedia?
+    let analysis: Analysis?
+    let status: String
+    var displayTitle: String { if let name = analysis?.titleKO, !name.isEmpty { return name }; return title }
+    var ready: Bool { status == "ready" && analysis != nil }
+    var tags: [String] { analysis?.tags ?? categories }
+    var searchText: String {
+        var parts = [title, displayTitle, authors, abstract]
+        parts.append(contentsOf: tags)
+        parts.append(contentsOf: categories)
+        if let analysis {
+            parts.append(analysis.summary)
+            parts.append(analysis.limitations)
+            for segment in analysis.segments { parts.append(segment.heading); parts.append(segment.narration) }
+        }
+        return ResearchFilter.normalize(parts.joined(separator: " "))
+    }
+
+}
+struct PaperMedia: Codable, Hashable {
+    let kind: String
+    let url: String
+    let youtubeID: String?
+    let sourceURL: String?
+}
+struct Analysis: Codable, Hashable {
+    let titleKO: String
+    let summary: String
+    let tags: [String]
+    let segments: [Segment]
+    let limitations: String
+    let basis: String
+    let videoAnalyzed: Bool
+}
+struct Segment: Codable, Hashable {
+    let heading: String
+    let narration: String
+    let evidence: String
+    let videoStart: Int
+}
+
+enum FeedAddress {
+    static var initial: String { Bundle.main.object(forInfoDictionaryKey: "DefaultFeedURL") as? String ?? "" }
+    static func https(_ string: String?) -> URL? {
+        guard let string, let u = URL(string: string), u.scheme == "https", u.host != nil, u.user == nil, u.password == nil else { return nil }
+        return u
+    }
+    static func videoPage(feed: String, id: String, start: Int = 0) -> URL? {
+        guard let feed = https(feed), id.range(of: "^[A-Za-z0-9_-]{11}$", options: .regularExpression) != nil else { return nil }
+        let page = feed.deletingLastPathComponent().appendingPathComponent("player.html")
+        var c = URLComponents(url: page, resolvingAgainstBaseURL: false)
+        c?.queryItems = [URLQueryItem(name: "v", value: id), URLQueryItem(name: "t", value: String(max(0, start)))]
+        return c?.url
+    }
+    static func original(_ media: PaperMedia, start: Int? = nil) -> URL? {
+        guard let url = https(media.url) else { return nil }
+        guard media.kind == "youtube", let start, start >= 0 else { return url }
+        var c = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        let items = (c?.queryItems ?? []).filter { $0.name != "t" }
+        c?.queryItems = items + [URLQueryItem(name: "t", value: "\(start)s")]
+        return c?.url
+    }
+}
