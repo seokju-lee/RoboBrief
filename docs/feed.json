@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T10:43:05.836613+00:00",
+  "updatedAt": "2026-12-20T10:58:54.082580+00:00",
   "papers": [
     {
       "id": "2612.29441",
@@ -18,8 +18,166 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29441v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "다시점 월드 모델로 로봇 조작 성능과 효율을 동시에 잡기",
+        "summary": "멀티뷰 3차원 인식과 연산 효율을 극대화한 효율 지향적 다시점 월드 모델 MEO-WM을 소개합니다. 토큰 효율적인 예측기 구조를 통해 단일뷰 모델보다 적은 연산량으로 정확한 제어가 가능하며 동적 뷰 가중치 기법을 결합해 중간 목표 없이도 복잡한 유턴 형태의 작업을 성공적으로 수행할 수 있습니다.",
+        "tags": [
+          "World Models",
+          "Robotic Manipulation",
+          "Zero-Shot Planning",
+          "Multi-View Perception"
+        ],
+        "segments": [
+          {
+            "heading": "다시점 3차원 인식의 한계와 연산량 폭증",
+            "narration": "기존 로봇 제어 모델은 단일 카메라뷰만 써서 3차원 인식이나 가려짐 처리에 한계가 있었죠. 여러 뷰를 쓰면 정확해지지만 연산량이 너무 커지는 문제가 있었습니다.",
+            "evidence": "Section 1, page 1",
+            "videoStart": -1,
+            "caption": "단일뷰 로봇 제어의 한계와 연산량 문제",
+            "visualSteps": [
+              "단일뷰 관측",
+              "가려짐 발생",
+              "연산량 증가 비교"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "MEO-WM의 토큰 효율적 예측기 설계",
+            "narration": "연구진이 개발한 MEO-WM은 압축 레이어와 복원 레이어를 도입해 핵심 토큰만 처리합니다. 기존 3뷰 확장 대비 연산량을 6배나 줄이면서도 단일뷰보다 더 가볍게 작동해요.",
+            "evidence": "Section 3.1, page 4",
+            "videoStart": -1,
+            "caption": "토큰 효율적 예측기 아키텍처",
+            "visualSteps": [
+              "쿼리 토큰 압축",
+              "프로세서 연산",
+              "비주얼 토큰 복원"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "다양한 환경에서의 탁월한 성능 입증",
+            "narration": "시뮬레이션과 실제 로봇 실험에서 물체를 안정적으로 잡는 파지 동작과 회전 제어 성공률이 크게 향상되었습니다. 특히 복잡한 조작 환경에서 압도적인 모습을 보여줬죠.",
+            "evidence": "Section 4.3 and 4.4, page 6-7",
+            "videoStart": -1,
+            "caption": "시뮬레이션 및 실제 로봇 실험 결과",
+            "visualSteps": [
+              "큐브 및 바나나 파지",
+              "장애물 환경 극복",
+              "정밀 페그 삽입"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "동적 뷰 가중치 기법으로 유턴 작업 해결",
+            "narration": "물체를 잡고 이동시키는 유턴 형태의 작업은 기존 모델에선 어려웠는데요. 동적 뷰 가중치 기법을 적용해 중간 목표 없이도 비탐욕적 궤적을 매끄럽게 계획해 냅니다.",
+            "evidence": "Section 5.2, page 10",
+            "videoStart": -1,
+            "caption": "동적 뷰 가중치 기반 유턴 작업 계획",
+            "visualSteps": [
+              "손목뷰 가중치 상향",
+              "비탐욕적 궤적 생성",
+              "작업 성공 도달"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "다만 동적 뷰 가중치 기법 적용 시 초기 파지 단계 외의 일반적인 조작 상황에서는 세밀한 가중치 조절이 필요하며 복잡한 최적화 과정에서 추가적인 분류기 학습이 요구될 수 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 1,
+            "x": 0.10272221783407373,
+            "y": 0.07042595834443063,
+            "width": 0.7945909188463797,
+            "height": 0.2846754632814966,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.07042272729811326,
+            "y": 0.0704298886385831,
+            "width": 0.825081095975988,
+            "height": 0.2625244410351069,
+            "label": "Figure 2"
+          },
+          {
+            "page": 5,
+            "x": 0.10464502471724367,
+            "y": 0.07042920469033598,
+            "width": 0.2792810926250383,
+            "height": 0.14878641956984395,
+            "label": "Figure 3"
+          },
+          {
+            "page": 6,
+            "x": 0.24112327426087624,
+            "y": 0.06605891988735006,
+            "width": 0.6223087684780944,
+            "height": 0.2030092297178326,
+            "label": "Figure 4"
+          },
+          {
+            "page": 7,
+            "x": 0.2635366402420343,
+            "y": 0.1717619462446733,
+            "width": 0.4924830019084457,
+            "height": 0.1366720103254222,
+            "label": "Figure 5"
+          },
+          {
+            "page": 8,
+            "x": 0.03840709511750664,
+            "y": 0.14960065514150292,
+            "width": 0.7642872878928589,
+            "height": 0.15400420294867623,
+            "label": "Figure 6"
+          },
+          {
+            "page": 8,
+            "x": 0.038407120050168504,
+            "y": 0.013857793326329703,
+            "width": 0.8699684392393024,
+            "height": 0.5192366706000434,
+            "label": "Figure 7"
+          },
+          {
+            "page": 9,
+            "x": 0.18016314039043352,
+            "y": 0.3262295963788273,
+            "width": 0.5746918472589231,
+            "height": 0.25922401505287246,
+            "label": "Figure 8"
+          },
+          {
+            "page": 16,
+            "x": 0.10272221783407373,
+            "y": 0.11572415900952888,
+            "width": 0.848337360456878,
+            "height": 0.6224980595135929,
+            "label": "Figure 9"
+          },
+          {
+            "page": 21,
+            "x": 0.24872222601198682,
+            "y": 0.06483543762052903,
+            "width": 0.5025555230433645,
+            "height": 0.23299726332076873,
+            "label": "Figure 11"
+          },
+          {
+            "page": 24,
+            "x": 0.5080539478975183,
+            "y": 0.5900355252352628,
+            "width": 0.3835519030203227,
+            "height": 0.16890712699504815,
+            "label": "Figure 12"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29429",
@@ -37,8 +195,107 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29429v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "시뮬레이션 미분 속도를 수십 배 높인 하이브리드 미분법",
+        "summary": "물리 시뮬레이션에서 기존 자동 미분의 한계를 극복하기 위해 암묵적 미분, 자동 미분, 맞춤형 해석적 도함수를 결합한 하이브리드 해석적 미분법을 제안하고, MuJoCo Warp에서 전역 시뮬레이션 단계를 효율적으로 미분하여 기존 방식 대비 40배 이상 빠른 최적화를 달성한 연구입니다.",
+        "tags": [
+          "Differentiable Simulation",
+          "MuJoCo",
+          "Implicit Differentiation",
+          "Physics Engine",
+          "GPU Acceleration"
+        ],
+        "segments": [
+          {
+            "heading": "물리 시뮬레이션 미분의 속도 저하 문제",
+            "narration": "기존 GPU 물리 엔진은 미분을 위해 모든 단계를 억지로 풀어서 계산하느라 메모리와 시간이 엄청나게 낭비됐어요.",
+            "evidence": "Abstract, Page 1",
+            "videoStart": -1,
+            "caption": "시뮬레이션 미분의 치명적인 병목",
+            "visualSteps": [
+              "포워드 동역학",
+              "반복 연산 전개"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "하이브리드 해석적 미분법의 접근",
+            "narration": "연구진은 수렴된 해에 암묵적 미분을 적용하고, 루프가 없는 구간은 자동 미분, 트리 구조에는 해석적 도함수를 조합하는 하이브리드 방식을 꺼내 들었습니다.",
+            "evidence": "Section 4, Page 5",
+            "videoStart": -1,
+            "caption": "세 가지 미분 기법의 현명한 조합",
+            "visualSteps": [
+              "암묵적 미분 적용",
+              "자동 미분 및 해석적 도함수 결합"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "포워드 수정 없는 효율적인 백워드 패스",
+            "narration": "포워드 시뮬레이션 코드를 전혀 수정하지 않고도, 수렴된 솔버의 헤시안을 재사용해 단 한 번의 선형 방정식 풀이로 기울기를 정확하게 구합니다.",
+            "evidence": "Section 4.1, Page 7",
+            "videoStart": -1,
+            "caption": "포워드 코드 수정 없는 깔끔한 백워드",
+            "visualSteps": [
+              "헤시안 재사용",
+              "단일 선형 방정식 풀이"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "기존 방식 대비 40배 이상의 성능 향상",
+            "narration": "그 결과 로봇 점프나 궤적 최적화 같은 복잡한 과제에서 기존 JAX 기반 구현보다 무려 40배 이상 빠르게 최적화를 끝내며 압도적인 성능을 증명했습니다.",
+            "evidence": "Section 5.2, Page 11",
+            "videoStart": -1,
+            "caption": "기존 대비 40배 이상 빨라진 속도",
+            "visualSteps": [
+              "로봇 궤적 최적화 수행",
+              "대규모 병렬 처리 성능 비교"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "이 방식은 접촉 상태나 충돌 조건 등 이산적 선택이 고정되어 있음을 가정하므로, 접촉 상태가 급격히 바뀌는 구간에서는 기울기 정확도가 제한될 수 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 1,
+            "x": 0.13398692810457516,
+            "y": 0.08080442023999763,
+            "width": 0.7319992165160335,
+            "height": 0.252360989349057,
+            "label": "Figure 1"
+          },
+          {
+            "page": 5,
+            "x": 0.13935671288982715,
+            "y": 0.08495330810546875,
+            "width": 0.7213534810184653,
+            "height": 0.3022357670947759,
+            "label": "Figure 2"
+          },
+          {
+            "page": 10,
+            "x": 0.17462941088707618,
+            "y": 0.42303058354541506,
+            "width": 0.6722287944718903,
+            "height": 0.10600203697127525,
+            "label": "Figure 6"
+          },
+          {
+            "page": 17,
+            "x": 0.13672216577467575,
+            "y": 0.08291714600842408,
+            "width": 0.7265853133856082,
+            "height": 0.19009420606825086,
+            "label": "Figure 7"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29411",
@@ -54,10 +311,117 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29411v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29411v1",
-      "projectURL": null,
-      "media": null,
-      "analysis": null,
-      "status": "pending"
+      "projectURL": "https://focus-observability.github.io/",
+      "media": {
+        "kind": "direct",
+        "url": "https://focus-observability.github.io/assets/focus-intro.mp4?v=25e25d7006",
+        "youtubeID": null,
+        "sourceURL": "https://focus-observability.github.io/"
+      },
+      "analysis": {
+        "titleKO": "정책이 보지 못하는 것: 관측 가능성 기반 로봇 데이터 선별",
+        "summary": "로봇 모방 학습에서 성공적인 시연 데이터라도 핵심 정보가 누락된 경우가 있습니다. FOCUS는 조건부 상호정보량을 활용해 오프라인 시연의 관측 가능성을 정량화하고, 가려진 정보가 포함된 상위 데이터를 선별하여 작업 성공률을 크게 높입니다.",
+        "tags": [
+          "로봇 학습",
+          "모방 학습",
+          "데이터 큐레이션",
+          "관측 가능성"
+        ],
+        "segments": [
+          {
+            "heading": "성공한 데모 데이터의 함정",
+            "narration": "성공한 로봇 시연 데이터라도 카메라에 중요한 타겟이 가려져 있다면 어떨까요? 정책 입력만으로는 결정을 내리기 어려운 모호한 상황이 발생합니다.",
+            "evidence": "Section 1, page 1",
+            "videoStart": 0,
+            "caption": "성공한 데모도 모두 학습해야 할까요?",
+            "visualSteps": [
+              "시연 데이터 비교",
+              "타겟 가림 현상 확인"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "관측 가능성 기반 FOCUS 프레임워크",
+            "narration": "FOCUS는 추가 카메라 뷰나 과거 이미지를 활용해 현재 정책이 놓치는 정보량을 추정합니다. 조건부 상호정보량을 통해 시연 데이터를 객관적으로 점수 매기고 정렬합니다.",
+            "evidence": "Section 4.1, page 4",
+            "videoStart": 18,
+            "caption": "추가 시점으로 관측 가능성 평가",
+            "visualSteps": [
+              "추가 카메라 뷰 활용",
+              "조건부 상호정보량 계산"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "상위 60퍼센트 선별의 성능 향상",
+            "narration": "전체 데이터의 상위 60퍼센트만 선별해 미세 조정했을 때, 여섯 개 조작 작업에서 평균 성공률이 20.5퍼센트나 향상되었습니다.",
+            "evidence": "Section 5.3, page 8",
+            "videoStart": 27,
+            "caption": "상위 60퍼센트 선별로 성공률 대폭 향상",
+            "visualSteps": [
+              "데이터 필터링",
+              "성공률 비교 그래프 확인"
+            ],
+            "visualType": "flow"
+          }
+        ],
+        "limitations": "보조 관측에서도 핵심 단서가 누락된 경우에는 정보 부족을 감지하기 어렵다는 한계가 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": true,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 1,
+            "x": 0.16339869281045752,
+            "y": 0.05166986253526476,
+            "width": 0.6732220618553411,
+            "height": 0.20689324658326427,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.16339869281045752,
+            "y": 0.05166847537262271,
+            "width": 0.6732220618553411,
+            "height": 0.2114037022446141,
+            "label": "Figure 2"
+          },
+          {
+            "page": 5,
+            "x": 0.16339869281045752,
+            "y": 0.051660614784317785,
+            "width": 0.6732220618553411,
+            "height": 0.3052145640055339,
+            "label": "Figure 3"
+          },
+          {
+            "page": 6,
+            "x": 0.16339869281045752,
+            "y": 0.0516631386496804,
+            "width": 0.6732220618553411,
+            "height": 0.47476111518012154,
+            "label": "Figure 4"
+          },
+          {
+            "page": 7,
+            "x": 0.4611944560131995,
+            "y": 0.651434387823548,
+            "width": 0.37202613182317196,
+            "height": 0.2592929107974274,
+            "label": "Figure 5"
+          },
+          {
+            "page": 12,
+            "x": 0.16339869281045752,
+            "y": 0.1746113709729127,
+            "width": 0.6732220618553411,
+            "height": 0.2634809860075363,
+            "label": "Figure 6"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29375",
@@ -75,10 +439,187 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29375v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29375v1",
-      "projectURL": null,
+      "projectURL": "https://research.nvidia.com/labs/srl/projects/wamology/",
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "세계 행동 모델의 핵심 요소를 밝히다: WAMology",
+        "summary": "본 연구는 로봇 제어를 위한 세계 행동 모델(WAM)의 다양한 설계 요소를 대규모로 통제 실험하여, 비디오 사전 학습, 공동 비디오 손실, 미래 예측 조건화가 성능에 미치는 핵심적인 영향을 밝히고 효율적인 WAMology-1 레시피를 제안합니다.",
+        "tags": [
+          "로보틱스",
+          "세계 행동 모델",
+          "WAM",
+          "시뮬레이션",
+          "로봇 학습"
+        ],
+        "segments": [
+          {
+            "heading": "세계 행동 모델의 핵심 구성요소 분석",
+            "narration": "기존 로봇 학습 모델들은 비디오 사전 학습과 손실 함수 등을 무분별하게 혼용해왔습니다. 본 연구에서는 이 세 가지 핵심 요소를 분리하여 무엇이 실제 성능을 견인하는지 철저히 검증했습니다.",
+            "evidence": "Section 5.1",
+            "videoStart": -1,
+            "caption": "세계 행동 모델 설계 요소의 체계적 분석",
+            "visualSteps": [
+              "비디오 사전 학습 분리",
+              "공동 비디오 손실 검증",
+              "미래 프레임 조건화 확인"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "시각적 손실과 미래 조건화의 중요성",
+            "narration": "특히 비디오 손실을 제거하면 복잡한 작업에서 성능이 치명적으로 급감하며, 미래 관측을 예측에 활용하는 조건화가 제로샷 일반화 성능 향상에 결정적인 역할을 한다는 점을 확인했습니다.",
+            "evidence": "Figure 4",
+            "videoStart": -1,
+            "caption": "비디오 손실과 미래 예측 조건화의 파급력",
+            "visualSteps": [
+              "비디오 손실 제거에 따른 성능 급감",
+              "미래 프레임 조건화의 일반화 기여"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "고성능 WAMology-1 레시피와 실제 로봇 검증",
+            "narration": "최적의 구성 요소들을 조합한 WAMology-1은 13억 파라미터 규모만으로도 대규모 모델들을 능가하는 최고 수준의 성공률을 달성했으며, 실제 프랑카 로봇에서도 뛰어난 조작 능력을 입증했습니다.",
+            "evidence": "Section 6",
+            "videoStart": -1,
+            "caption": "1.3B WAM 모델의 압도적인 성능과 효율성",
+            "visualSteps": [
+              "최적의 컴포넌트 조합 구성",
+              "시뮬레이션 및 실물 로봇 검증",
+              "압도적인 연산 효율성 달성"
+            ],
+            "visualType": "contact"
+          }
+        ],
+        "limitations": "본 연구는 5്‍B 이하의 비디오 확산 백본과 최대 350시간의 로봇 데이터를 기반으로 단일 데이터셋 학습을 수행했으며, 더 큰 규모의 14B 모델이나 멀티 에바디먼트 환경에서의 상호작용은 향후 과제로 남아 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.09242149237742389,
+            "y": 0.20234358495427493,
+            "width": 0.8151727027227104,
+            "height": 0.2411116635441873,
+            "label": "Figure 1"
+          },
+          {
+            "page": 5,
+            "x": 0.09717355487059266,
+            "y": 0.10700490034237801,
+            "width": 0.8007978594693204,
+            "height": 0.11823763372759076,
+            "label": "Figure 2"
+          },
+          {
+            "page": 6,
+            "x": 0.09544647125059545,
+            "y": 0.1920702509278628,
+            "width": 0.809448042254067,
+            "height": 0.08589721728874836,
+            "label": "Figure 3"
+          },
+          {
+            "page": 9,
+            "x": 0.15577562682751422,
+            "y": 0.11266858996024656,
+            "width": 0.7429115671256912,
+            "height": 0.1354417735537672,
+            "label": "Figure 4"
+          },
+          {
+            "page": 10,
+            "x": 0.22395332739601612,
+            "y": 0.0980101824580604,
+            "width": 0.3265179531389412,
+            "height": 0.1448312780937956,
+            "label": "Figure 5"
+          },
+          {
+            "page": 11,
+            "x": 0.10548568789384027,
+            "y": 0.2716427800984317,
+            "width": 0.786830236987545,
+            "height": 0.08796469082669653,
+            "label": "Figure 6"
+          },
+          {
+            "page": 12,
+            "x": 0.1163131874678176,
+            "y": 0.34322754022430524,
+            "width": 0.7846183411015398,
+            "height": 0.16740009044822912,
+            "label": "Table 2"
+          },
+          {
+            "page": 12,
+            "x": 0.1163131874678176,
+            "y": 0.34322754022430524,
+            "width": 0.7846183411015398,
+            "height": 0.16740009044822912,
+            "label": "Figure 7"
+          },
+          {
+            "page": 13,
+            "x": 0.13686191185032054,
+            "y": 0.3385968170865086,
+            "width": 0.7715225014821078,
+            "height": 0.1187384574473561,
+            "label": "Table 3"
+          },
+          {
+            "page": 13,
+            "x": 0.13686191185032054,
+            "y": 0.3385968170865086,
+            "width": 0.7715225014821078,
+            "height": 0.1187384574473561,
+            "label": "Figure 8"
+          },
+          {
+            "page": 15,
+            "x": 0.14866509819233092,
+            "y": 0.2961134810635076,
+            "width": 0.757597199303353,
+            "height": 0.11607815144583046,
+            "label": "Figure 9"
+          },
+          {
+            "page": 16,
+            "x": 0.09937742758588586,
+            "y": 0.11087014661805836,
+            "width": 0.8039610521970568,
+            "height": 0.19633382718820408,
+            "label": "Figure 10"
+          },
+          {
+            "page": 17,
+            "x": 0.1741818698488937,
+            "y": 0.13678152344802916,
+            "width": 0.7026849656136643,
+            "height": 0.13410896532184738,
+            "label": "Figure 11"
+          },
+          {
+            "page": 18,
+            "x": 0.23672193443618694,
+            "y": 0.31688362352019345,
+            "width": 0.6356280353474756,
+            "height": 0.14681006872354466,
+            "label": "Figure 12"
+          },
+          {
+            "page": 19,
+            "x": 0.2665632591893245,
+            "y": 0.09174235072308559,
+            "width": 0.5169688266238436,
+            "height": 0.22021291002750132,
+            "label": "Figure 13"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29367",
@@ -96,10 +637,134 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29367v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29367v1",
-      "projectURL": null,
-      "media": null,
-      "analysis": null,
-      "status": "pending"
+      "projectURL": "https://zsh2000.github.io/dangerworld/",
+      "media": {
+        "kind": "direct",
+        "url": "https://zsh2000.github.io/dangerworld/media/rear.mp4",
+        "youtubeID": null,
+        "sourceURL": "https://zsh2000.github.io/dangerworld/"
+      },
+      "analysis": {
+        "titleKO": "위험 상황까지 척척 만들어내는 자율주행 월드 모델, 댄거월드",
+        "summary": "자율주행 월드 모델은 대부분 안전한 주행 데이터만 학습해 위험 상황을 생성하지 못하는 한계가 있습니다. 본 연구에서는 실제 위험 비디오를 활용한 3단계 학습 전략으로 위험 상황을 정밀하게 제어 및 생성하는 댄거월드를 제안하며, 이를 통해 기존 자율주행 정책의 주행 안전성을 크게 향상시킵니다.",
+        "tags": [
+          "자율주행",
+          "월드 모델",
+          "안전성 평가",
+          "비디오 생성",
+          "파인튜닝"
+        ],
+        "segments": [
+          {
+            "heading": "자율주행 월드 모델의 맹점",
+            "narration": "기존 자율주행 월드 모델은 안전한 주행 데이터만 학습해서, 위험한 행동을 지시해도 충돌 없는 안전한 미래만 보여준다는 사실, 알고 계셨나요?",
+            "evidence": "Figure 2, page 2",
+            "videoStart": 0,
+            "caption": "위험한 지시에도 안전한 미래만 생성?",
+            "visualSteps": [
+              "주행 영상 입력",
+              "비정상적인 차선 변경",
+              "충돌 없는 시뮬레이션 결과"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "위험 상황 데이터 부족 해결",
+            "narration": "실제 주행 데이터엔 사고 상황이 턱없이 부족하고, 단순 혼합만으로는 모델이 위험한 미래를 만들지 못합니다.",
+            "evidence": "Section 1, page 2",
+            "videoStart": 2,
+            "caption": "극도로 부족한 실제 사고 데이터",
+            "visualSteps": [
+              "정상 주행 데이터 분포",
+              "아웃오브디스트리뷰션 위험 데이터",
+              "도메인 간극 확인"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "3단계 학습 전략과 댄거월드",
+            "narration": "연구진은 액션 제어 학습 후, 실제 위험 비디오로 적응시킨 뒤 VLM 필터로 검증하는 삼단계 학습법으로 댄거월드를 완성했습니다.",
+            "evidence": "Figure 3, page 4",
+            "videoStart": 4,
+            "caption": "3단계 학습으로 완성된 댄거월드",
+            "visualSteps": [
+              "NominalWorld 액션 학습",
+              "DemonWorld 위험 생성",
+              "DangerJudge 필터링"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "정책 안전성 향상 효과",
+            "narration": "이렇게 생성된 위험 시나리오와 반사실적 안전 궤적으로 주행 정책을 파인튜닝했더니, 충돌 위험이 무려 80퍼센트나 줄었습니다.",
+            "evidence": "Table 2, page 7",
+            "videoStart": 6,
+            "caption": "충돌 위험 80퍼센트 대폭 감소",
+            "visualSteps": [
+              "위험 시나리오 벤치마크 구성",
+              "반사실적 안전 궤적 도출",
+              "오픈루프 및 폐루프 평가"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "실제 위험 주행 데이터 수집의 한계로 인해 생성된 위험 시나리오가 드물게 실제 물리 법칙과 미세하게 어긋날 수 있으며, 데이터 혼합 비율에 따라 생성 품질이 영향을 받습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": true,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.1466880000494664,
+            "y": 0.42228274875217015,
+            "width": 0.702431697471469,
+            "height": 0.10930294460720485,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.3433030571033752,
+            "y": 0.1767879640213167,
+            "width": 0.1309033562155331,
+            "height": 0.10757902896765506,
+            "label": "Figure 3"
+          },
+          {
+            "page": 6,
+            "x": 0.08251633986928104,
+            "y": 0.11032422383626302,
+            "width": 0.834967120800143,
+            "height": 0.12910027937455612,
+            "label": "Table 1"
+          },
+          {
+            "page": 6,
+            "x": 0.08025950388191572,
+            "y": 0.2776700607453934,
+            "width": 0.8372383180007436,
+            "height": 0.4908994231561218,
+            "label": "Table 2"
+          },
+          {
+            "page": 7,
+            "x": 0.5053104575163399,
+            "y": 0.5880355449637982,
+            "width": 0.41218247756459353,
+            "height": 0.0930521415941643,
+            "label": "Table 4"
+          },
+          {
+            "page": 7,
+            "x": 0.5053104575163399,
+            "y": 0.5880355449637982,
+            "width": 0.41218247756459353,
+            "height": 0.0930521415941643,
+            "label": "Table 5"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29351",
@@ -114,10 +779,229 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29351v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29351v1",
-      "projectURL": null,
-      "media": null,
-      "analysis": null,
-      "status": "pending"
+      "projectURL": "https://egocraft-research.github.io/",
+      "media": {
+        "kind": "direct",
+        "url": "https://egocraft-research.github.io/media/hero-ego/row0.mp4?v=153",
+        "youtubeID": null,
+        "sourceURL": "https://egocraft-research.github.io/"
+      },
+      "analysis": {
+        "titleKO": "인간의 10만 시간 경험으로 로봇을 깨우는 에고크래프트",
+        "summary": "에고크래프트는 10만 시간이 넘는 방대한 인간의 시점 영상을 활용하여 로봇의 행동 예측, 미래 시각 예측, VQA를 통합 학습하는 비전 언어 액션 모델로, 제로샷 조작과 로봇의 다운스트림 성능을 대폭 향상시킵니다.",
+        "tags": [
+          "로봇학습",
+          "에고크래프트",
+          "비전언어액션모델",
+          "대규모시점영상"
+        ],
+        "segments": [
+          {
+            "heading": "인간 경험의 로봇 이식",
+            "narration": "로봇에게 사람처럼 일상을 가르칠 수 있을까요? 에고크래프트는 십만 시간이 넘는 인간의 시점 영상으로 로봇을 학습시킵니다.",
+            "evidence": "Abstract, Page 1",
+            "videoStart": 0,
+            "caption": "10만 시간 인간 시점 영상",
+            "visualSteps": [
+              "시점 영상 수집",
+              "행동 데이터 변환"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "통합 학습 파이프라인",
+            "narration": "손목 궤적과 시각적 변화, 그리고 질문 답변 데이터를 동시에 학습해 로봇의 신체 지능을 끌어올리죠.",
+            "evidence": "Section 1 Introduction, Page 3",
+            "videoStart": 2,
+            "caption": "다중 지도 학습 구조",
+            "visualSteps": [
+              "손목 궤적 추출",
+              "VQA 데이터 생성"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "압도적인 성능 향상",
+            "narration": "시뮬레이션과 실제 로봇 평가에서 기존 모델을 뛰어넘는 뛰어난 성공률을 보여줍니다.",
+            "evidence": "Section 5.2, Figure 9, Page 11",
+            "videoStart": 4,
+            "caption": "제로샷 조작 성능 입증",
+            "visualSteps": [
+              "로봇 제어 테스트",
+              "성공률 측정"
+            ],
+            "visualType": "contact"
+          }
+        ],
+        "limitations": "인간과 로봇의 신체 구조 및 관절 제약 차이로 인해 미세한 조작이나 정밀한 파지 등은 여전히 한계가 존재합니다.",
+        "basis": "PDF",
+        "videoAnalyzed": true,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.0913223948892864,
+            "y": 0.6456768921884078,
+            "width": 0.8173477766127804,
+            "height": 0.22011086940351582,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.09049711053068583,
+            "y": 0.04499987892870902,
+            "width": 0.8190997500051779,
+            "height": 0.33409303755979436,
+            "label": "Figure 2"
+          },
+          {
+            "page": 5,
+            "x": 0.09132234362301987,
+            "y": 0.057837178470537556,
+            "width": 0.8173748964677747,
+            "height": 0.16857962025083362,
+            "label": "Figure 3"
+          },
+          {
+            "page": 6,
+            "x": 0.09132234362301987,
+            "y": 0.05783655317719342,
+            "width": 0.8173579785998198,
+            "height": 0.266591261726697,
+            "label": "Figure 4"
+          },
+          {
+            "page": 7,
+            "x": 0.09132234362301987,
+            "y": 0.09097151808754339,
+            "width": 0.8173553127539602,
+            "height": 0.03867249026826063,
+            "label": "Table 1"
+          },
+          {
+            "page": 7,
+            "x": 0.45494694864206936,
+            "y": 0.4527664644993601,
+            "width": 0.45499503640007455,
+            "height": 0.16644388099170582,
+            "label": "Figure 5"
+          },
+          {
+            "page": 8,
+            "x": 0.09132234362301987,
+            "y": 0.05783878248389861,
+            "width": 0.8173314226737572,
+            "height": 0.20989573296922048,
+            "label": "Figure 6"
+          },
+          {
+            "page": 10,
+            "x": 0.42332130148235386,
+            "y": 0.05189093782111985,
+            "width": 0.4853799373772301,
+            "height": 0.14497330124291644,
+            "label": "Figure 7"
+          },
+          {
+            "page": 10,
+            "x": 0.09132234362301987,
+            "y": 0.5147056307430022,
+            "width": 0.8173564406118239,
+            "height": 0.12791279764144425,
+            "label": "Figure 8"
+          },
+          {
+            "page": 10,
+            "x": 0.11743109967577163,
+            "y": 0.7063655804904416,
+            "width": 0.7867102098410315,
+            "height": 0.09658966097573601,
+            "label": "Figure 9"
+          },
+          {
+            "page": 11,
+            "x": 0.48287747710909934,
+            "y": 0.054159927998105775,
+            "width": 0.3625990233571161,
+            "height": 0.11259491409230678,
+            "label": "Figure 10"
+          },
+          {
+            "page": 11,
+            "x": 0.09132234362301987,
+            "y": 0.49873128886696555,
+            "width": 0.8173450595006543,
+            "height": 0.1655277265580969,
+            "label": "Figure 11"
+          },
+          {
+            "page": 12,
+            "x": 0.09132234362301987,
+            "y": 0.11173198209072865,
+            "width": 0.8223747929099163,
+            "height": 0.11951324121185547,
+            "label": "Table 2"
+          },
+          {
+            "page": 12,
+            "x": 0.09132234362301987,
+            "y": 0.22550615411896857,
+            "width": 0.8173646432144688,
+            "height": 0.1506950434573437,
+            "label": "Figure 12"
+          },
+          {
+            "page": 12,
+            "x": 0.43340481217988064,
+            "y": 0.6290495990655326,
+            "width": 0.4810178445569887,
+            "height": 0.17004354071613015,
+            "label": "Figure 13"
+          },
+          {
+            "page": 13,
+            "x": 0.09132874549805281,
+            "y": 0.3866350779343875,
+            "width": 0.817355267895977,
+            "height": 0.20722605662975516,
+            "label": "Figure 14"
+          },
+          {
+            "page": 13,
+            "x": 0.09132874549805281,
+            "y": 0.3866350779343875,
+            "width": 0.817355267895977,
+            "height": 0.20722605662975516,
+            "label": "Figure 15"
+          },
+          {
+            "page": 14,
+            "x": 0.40750845226936283,
+            "y": 0.632255305858705,
+            "width": 0.4976789966822523,
+            "height": 0.15869952324010553,
+            "label": "Figure 17"
+          },
+          {
+            "page": 15,
+            "x": 0.0916565932725124,
+            "y": 0.303710885817013,
+            "width": 0.8167250516815233,
+            "height": 0.5064896386899187,
+            "label": "Figure 18"
+          },
+          {
+            "page": 16,
+            "x": 0.11108628399748098,
+            "y": 0.05783785813721597,
+            "width": 0.7778372494950785,
+            "height": 0.2449879747933922,
+            "label": "Figure 19"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29342",
@@ -133,10 +1017,157 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29342v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29342v1",
-      "projectURL": null,
-      "media": null,
-      "analysis": null,
-      "status": "pending"
+      "projectURL": "https://dagroup-pku.github.io/SwiftWAM/",
+      "media": {
+        "kind": "direct",
+        "url": "https://dagroup-pku.github.io/SwiftWAM/assets/video/conveyor.mp4",
+        "youtubeID": null,
+        "sourceURL": "https://dagroup-pku.github.io/SwiftWAM/"
+      },
+      "analysis": {
+        "titleKO": "가볍고 빠른 실시간 로봇 조작을 위한 SwiftWAM",
+        "summary": "SwiftWAM은 대규모 사전 학습 없이 바닥부터 학습하는 경량형 잠재 월드 액션 모델로, 단일 RTX 4090에서 30Hz 실시간 제어를 달성합니다.",
+        "tags": [
+          "World-Action Model",
+          "Real-Time Control",
+          "Robotics",
+          "Flow Matching"
+        ],
+        "segments": [
+          {
+            "heading": "고속 제어의 한계",
+            "narration": "기존 로봇 제어 모델들은 수십억 파라미터 백본 때문에 너무 느렸습니다.",
+            "evidence": "Section 1, Page 1",
+            "videoStart": 0,
+            "caption": "수십억 파라미터의 느린 추론 속도",
+            "visualSteps": [
+              "대형 모델의 연산 지연",
+              "실시간 반응성 저하"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "SwiftWAM의 접근",
+            "narration": "SwiftWAM은 동결된 시각 피처 위에서 처음부터 학습하는 미니멀 구조를 택했습니다.",
+            "evidence": "Section 3.1, Page 4",
+            "videoStart": 11,
+            "caption": "바닥부터 학습하는 경량형 구조",
+            "visualSteps": [
+              "동결된 시각 인코더",
+              "1스텝 롤링 디노이징"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "실시간 제어 성능",
+            "narration": "비동기 파이프라인 덕분에 단일 그래픽카드에서도 삼십 헤르츠로 부드럽게 동작합니다.",
+            "evidence": "Section 4.5, Page 10",
+            "videoStart": 32,
+            "caption": "단일 RTX 4090에서 30Hz 제어",
+            "visualSteps": [
+              "비동기 파이프라인 적용",
+              "안정적인 물체 파지"
+            ],
+            "visualType": "contact"
+          }
+        ],
+        "limitations": "복잡한 동적 환경이나 미세한 접촉 조작에서 추가적인 검증이 필요할 수 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": true,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 1,
+            "x": 0.10449555340935202,
+            "y": 0.2637216972582268,
+            "width": 0.7916351767147288,
+            "height": 0.173219661519985,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.13641502031313826,
+            "y": 0.3678581546051334,
+            "width": 0.7677691590552237,
+            "height": 0.1357624554874921,
+            "label": "Figure 2"
+          },
+          {
+            "page": 5,
+            "x": 0.10272221783407373,
+            "y": 0.08832496103614268,
+            "width": 0.7945821425494026,
+            "height": 0.38628110018643463,
+            "label": "Figure 3"
+          },
+          {
+            "page": 9,
+            "x": 0.13101633857278264,
+            "y": 0.23948736865111073,
+            "width": 0.7379673103881038,
+            "height": 0.04658209675490254,
+            "label": "Table 3"
+          },
+          {
+            "page": 10,
+            "x": 0.10272221783407373,
+            "y": 0.08832623260189788,
+            "width": 0.7945707732555913,
+            "height": 0.4820058418042732,
+            "label": "Figure 4"
+          },
+          {
+            "page": 11,
+            "x": 0.10272221783407373,
+            "y": 0.0883228802921796,
+            "width": 0.7945542179681118,
+            "height": 0.2273033989800347,
+            "label": "Figure 5"
+          },
+          {
+            "page": 12,
+            "x": 0.10272221783407373,
+            "y": 0.08832193625093711,
+            "width": 0.7945889242334303,
+            "height": 0.25542428758409286,
+            "label": "Figure 6"
+          },
+          {
+            "page": 13,
+            "x": 0.10272221783407373,
+            "y": 0.0883244023178563,
+            "width": 0.7945691775652318,
+            "height": 0.24117180795380563,
+            "label": "Figure 7"
+          },
+          {
+            "page": 14,
+            "x": 0.10524837020175909,
+            "y": 0.16968310963023792,
+            "width": 0.7895032845291436,
+            "height": 0.11020577555955058,
+            "label": "Table 5"
+          },
+          {
+            "page": 21,
+            "x": 0.10272221783407373,
+            "y": 0.08832526929450757,
+            "width": 0.7945821425494026,
+            "height": 0.2695333307439631,
+            "label": "Figure 8"
+          },
+          {
+            "page": 22,
+            "x": 0.13719607334510953,
+            "y": 0.23656816193551727,
+            "width": 0.7256078657761119,
+            "height": 0.044102312338472616,
+            "label": "Table 9"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29337",
@@ -153,8 +1184,183 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29337v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "메타모르피시스: 실투심투실 로보틱스를 위한 GPU 물리 엔진",
+        "summary": "본 논문은 실시간 디지털 트윈, GPU 병렬 시뮬레이션, 그리고 물리 커리큘럼을 통해 로봇의 학습과 제어 성능을 극대화하는 새로운 GPU 물리 엔진인 Metamorphysics(MMP)를 소개합니다.",
+        "tags": [
+          "GPU Physics Engine",
+          "Real2Sim2Real",
+          "Robotics",
+          "Digital Twin",
+          "Reinforcement Learning"
+        ],
+        "segments": [
+          {
+            "heading": "실시간 디지털 트윈과 병렬 시뮬레이션",
+            "narration": "실제 로봇과 나란히 실행되는 디지털 트윈은 단 한 장의 스냅샷으로 수천 번의 정책 시뮬레이션을 병렬로 수행하며 오차를 줄여줘요.",
+            "evidence": "Abstract, Page 1",
+            "videoStart": -1,
+            "caption": "디지털 트윈 기반 병렬 시뮬레이션",
+            "visualSteps": [
+              "스냅샷 입력",
+              "병렬 롤아웃 수행",
+              "상태 비교 및 예측"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "관통 방지 접촉 솔버",
+            "narration": "미세한 간극이 중요한 기어 조립이나 나사산 결합에서는 침투를 막는 정밀한 접촉 솔버가 필수적이에요.",
+            "evidence": "Section IV, Page 3",
+            "videoStart": -1,
+            "caption": "정밀한 접촉 및 관통 방지 솔버",
+            "visualSteps": [
+              "서브스텝 분할",
+              "가우스-세이델 솔버",
+              "위치 보정 적용"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "학습 속도 향상을 위한 물리 커리큘럼",
+            "narration": "처음에는 단순화된 물리 모델로 시작해 학습이 진행됨에 따라 충돌 지오메트리와 솔버를 정교하게 다듬어 훈련 시간을 크게 단축해요.",
+            "evidence": "Section VI, Page 5",
+            "videoStart": -1,
+            "caption": "물리 커리큘럼을 통한 훈련 시간 단축",
+            "visualSteps": [
+              "단순화된 물리로 시작",
+              "학습 진행에 따른 충돌 정밀화",
+              "최종 물리 모델 전환"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "압도적인 학습 및 훈련 처리량",
+            "narration": "커스텀 CUDA PPO와 그래프 최적화를 통해 RTX 5090 단일 카드에서 기존 방식 대비 십 배 이상의 압도적인 훈련 처리량을 보여줍니다.",
+            "evidence": "Abstract, Page 1",
+            "videoStart": -1,
+            "caption": "RTX 5090 기반 압도적인 훈련 처리량",
+            "visualSteps": [
+              "CUDA 그래프 캡처",
+              "고속 행렬 연산",
+              "학습 처리량 극대화"
+            ],
+            "visualType": "flow"
+          }
+        ],
+        "limitations": "디지털 트윈은 실제 작업 환경에서 트레이의 미세한 움직이나 카메라 오차 등을 완벽히 포착하지 못해 실패할 수 있으며, 복잡한 접촉 조건에서 추가적인 검증이 필요합니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 1,
+            "x": 0.5289080750708487,
+            "y": 0.06809689300228851,
+            "width": 0.37193432976217833,
+            "height": 0.12067478834980666,
+            "label": "Figure 2"
+          },
+          {
+            "page": 7,
+            "x": 0.06692646998985141,
+            "y": 0.05807972917653093,
+            "width": 0.8661497776804407,
+            "height": 0.1852725250552399,
+            "label": "Figure 3"
+          },
+          {
+            "page": 8,
+            "x": 0.6253790761910233,
+            "y": 0.6423938635623816,
+            "width": 0.1789857452990962,
+            "height": 0.17767557471689552,
+            "label": "Figure 4"
+          },
+          {
+            "page": 11,
+            "x": 0.5582222034728604,
+            "y": 0.21690355166040284,
+            "width": 0.31329679800794014,
+            "height": 0.16812929480966896,
+            "label": "Figure 5"
+          },
+          {
+            "page": 12,
+            "x": 0.4966878953322866,
+            "y": 0.05808268653021918,
+            "width": 0.4363790773877911,
+            "height": 0.14188952397818516,
+            "label": "Figure 6"
+          },
+          {
+            "page": 13,
+            "x": 0.08333659951203788,
+            "y": 0.1885113956952336,
+            "width": 0.40354901980730445,
+            "height": 0.2076792861476089,
+            "label": "Figure 7"
+          },
+          {
+            "page": 15,
+            "x": 0.06692646998985141,
+            "y": 0.06304798704205138,
+            "width": 0.8661313275106592,
+            "height": 0.19908837597779552,
+            "label": "Figure 8"
+          },
+          {
+            "page": 15,
+            "x": 0.10875653285606235,
+            "y": 0.29700026849303585,
+            "width": 0.8005647721633412,
+            "height": 0.18126489658548375,
+            "label": "Figure 9"
+          },
+          {
+            "page": 17,
+            "x": 0.06692810307920369,
+            "y": 0.05807959431349629,
+            "width": 0.8230182298647812,
+            "height": 0.19916031577370383,
+            "label": "Figure 10"
+          },
+          {
+            "page": 18,
+            "x": 0.11820588704028161,
+            "y": 0.574387444390191,
+            "width": 0.33379554748535156,
+            "height": 0.19850019975142044,
+            "label": "Figure 11"
+          },
+          {
+            "page": 18,
+            "x": 0.5295065586863,
+            "y": 0.7349091346817788,
+            "width": 0.3707025565353094,
+            "height": 0.14122471664891098,
+            "label": "Figure 12"
+          },
+          {
+            "page": 20,
+            "x": 0.06692646998985141,
+            "y": 0.23561993993894018,
+            "width": 0.43633990817599827,
+            "height": 0.21830807310162167,
+            "label": "Figure 13"
+          },
+          {
+            "page": 20,
+            "x": 0.4966878953322866,
+            "y": 0.4163370228777028,
+            "width": 0.4363602282954197,
+            "height": 0.10756953075678662,
+            "label": "Figure 14"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29333",
@@ -171,8 +1377,91 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29333v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "VLM이 직접 신경망 가중치를 짜서 로봇 손을 조작한다?",
+        "summary": "WISP는 비전언어모델이 시뮬레이터나 보상 함수 없이 직접 신경망 정책의 아키텍처와 가중치를 작성하고 수정하여 복잡한 로봇 손 조작을 학습하는 방법입니다.",
+        "tags": [
+          "WISP",
+          "비전언어모델",
+          "로봇조작",
+          "신경망가중치",
+          "강화학습"
+        ],
+        "segments": [
+          {
+            "heading": "VLM이 로봇 정책을 직접 짠다?",
+            "narration": "비전언어모델이 매번 참견하지 않고, 아예 로봇 조작 신경망의 가중치를 직접 짤 수 있다면 어떨까요?",
+            "evidence": "Section I, page 1",
+            "videoStart": -1,
+            "caption": "VLM이 직접 신경망 가중치를 작성",
+            "visualSteps": [
+              "VLM 에이전트",
+              "신경망 생성"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "WISP의 작동 방식",
+            "narration": "WISP는 매 실행 후 카메라와 센서 기록을 바탕으로 VLM이 그래디언트 없이 직접 신경망을 수정합니다.",
+            "evidence": "Figure 2, page 3",
+            "videoStart": -1,
+            "caption": "실행 후 센서 기록을 바탕으로 정책 수정",
+            "visualSteps": [
+              "센서 피드백 수집",
+              "정책 네트워크 수정"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "시뮬레이션과 실제 로봇 실험 결과",
+            "narration": "수만 번의 시행착오가 필요한 기존 강화학습과 달리, 시뮬레이션에서는 서른두 번 이내의 실행만으로 비슷하거나 더 뛰어난 성공률을 보였죠.",
+            "evidence": "Table I, page 5",
+            "videoStart": -1,
+            "caption": "적은 실행 횟수로 높은 성공률 달성",
+            "visualSteps": [
+              "시뮬레이션 비교",
+              "성공률 측정"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "실제 하드웨어에서의 성과와 한계",
+            "narration": "실제 로봇 손에서도 몇 번의 실행만으로 나사 조이기나 물건 회전 같은 복잡한 조작을 해냈지만, 보지 않은 새로운 환경 변화에는 아직 취약하다는 한계도 있습니다.",
+            "evidence": "Section VI, page 5",
+            "videoStart": -1,
+            "caption": "실제 하드웨어 조작 성공 및 한계",
+            "visualSteps": [
+              "실제 로봇 손 조작",
+              "일반화 한계 확인"
+            ],
+            "visualType": "contact"
+          }
+        ],
+        "limitations": "WISP는 훈련되지 않은 새로운 환경 변화나 외란에 대해 과적합되어 실패할 수 있으며, 아직 이미지 입력을 직접 처리하지 못해 볼트 위치 등의 정보가 가중치에 고정되는 한계가 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.5050037359100541,
+            "y": 0.3595478558781171,
+            "width": 0.4135389639661203,
+            "height": 0.15887096674755366,
+            "label": "Figure 1"
+          },
+          {
+            "page": 2,
+            "x": 0.07516309950086805,
+            "y": 0.05313102645103378,
+            "width": 0.8496852700227226,
+            "height": 0.23206452649049084,
+            "label": "Figure 2"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29330",
@@ -187,10 +1476,19 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29330v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29330v1",
-      "projectURL": null,
-      "media": null,
+      "projectURL": "https://wkguo.github.io/SFEdit/",
+      "media": {
+        "kind": "direct",
+        "url": "https://wkguo.github.io/SFEdit/static/videos/sfedit_video.mp4",
+        "youtubeID": null,
+        "sourceURL": "https://wkguo.github.io/SFEdit/"
+      },
       "analysis": null,
-      "status": "pending"
+      "status": "pending",
+      "discovered": true,
+      "lastError": "BadRequestError",
+      "attempts": 1,
+      "retryWithoutVideo": true
     },
     {
       "id": "2612.29296",
@@ -209,8 +1507,139 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29296v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "인공지능 에이전트의 물리적 능력 유지와 실행 가능한 계약 프레임워크",
+        "summary": "인공지능 에이전트가 세션을 거치며 제어 소프트웨어를 넘겨줄 때 코드는 남아있어도 검증된 물리적 능력이 소실되는 문제를 분석하고, 실행 가능한 계약과 직교적 이중 해시, 배포 게이팅을 통해 이를 방지하는 TENET 프레임워크를 소개합니다.",
+        "tags": [
+          "Executable contracts",
+          "Artificial intelligence agents",
+          "Version selection",
+          "Provenance",
+          "Robotic control"
+        ],
+        "segments": [
+          {
+            "heading": "제어 소프트웨어 핸드오버의 함정",
+            "narration": "실험실 로봇 팔을 물려줄 때, 분명 코드는 그대로인데 왜 시간이 지나면 목표 지점에 정확히 맞추지 못할까요?",
+            "evidence": "Introduction, page 2",
+            "videoStart": -1,
+            "caption": "코드는 멀쩡한데 로봇이 틀어지는 이유",
+            "visualSteps": [
+              "로봇 팔 이동",
+              "타겟 오차 발생"
+            ],
+            "visualType": "locomotion"
+          },
+          {
+            "heading": "실행 가능한 계약과 TENET 프레임워크",
+            "narration": "단순한 텍스트 저장만으로는 부족합니다. TENET은 6튜플 레코드를 통해 인터페이스와 검증 조건을 엄격하게 바인딩합니다.",
+            "evidence": "Figure 1a, page 5",
+            "videoStart": -1,
+            "caption": "TENET 6튜플 계약 레코드 구조",
+            "visualSteps": [
+              "인터페이스 계약 정의",
+              "프로그램 잠금"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "직교적 이중 해시와 재현성",
+            "narration": "계산 해시와 자격 해시를 분리해, 코드와 환경 변화에 따른 물리적 검증의 유효성을 정밀하게 제어합니다.",
+            "evidence": "Results, page 4",
+            "videoStart": -1,
+            "caption": "계산과 자격의 직교적 해시 분리",
+            "visualSteps": [
+              "계산 해시 생성",
+              "자격 해시 레이어링"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "배포 게이팅을 통한 능력 보존",
+            "narration": "검증 기록을 단순 카탈로그에 두지 않고 강제적인 배포 게이트로 활용할 때만 세대 간 성능 저하를 막을 수 있습니다.",
+            "evidence": "Figure 3a, b, page 9",
+            "videoStart": -1,
+            "caption": "배포 게이팅 유무에 따른 성능 차이",
+            "visualSteps": [
+              "검증 통과 확인",
+              "배포 게이트 차단"
+            ],
+            "visualType": "contact"
+          }
+        ],
+        "limitations": "본 연구의 평가는 캘리브레이션된 실제 하드웨어가 아닌 결정론적 물리 시뮬레이션을 바탕으로 수행되었습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 4,
+            "x": 0.17051921551948826,
+            "y": 0.1127163206855158,
+            "width": 0.6177644329407499,
+            "height": 0.4637580340226277,
+            "label": "Figure 1"
+          },
+          {
+            "page": 6,
+            "x": 0.1690190748448529,
+            "y": 0.07803722557959437,
+            "width": 0.6207670340885811,
+            "height": 0.4637603902004462,
+            "label": "Figure 2"
+          },
+          {
+            "page": 8,
+            "x": 0.18200129560108774,
+            "y": 0.0780417929396733,
+            "width": 0.5947978888961573,
+            "height": 0.4637427732401418,
+            "label": "Figure 3"
+          },
+          {
+            "page": 10,
+            "x": 0.15467278690192005,
+            "y": 0.07803972675297093,
+            "width": 0.6494552651583584,
+            "height": 0.4071436121554416,
+            "label": "Figure 4"
+          },
+          {
+            "page": 11,
+            "x": 0.19587048685112543,
+            "y": 0.07803976300186044,
+            "width": 0.6494552907914917,
+            "height": 0.33614262227076674,
+            "label": "Figure 5"
+          },
+          {
+            "page": 12,
+            "x": 0.17920259321181314,
+            "y": 0.07804001674408705,
+            "width": 0.6003956269054389,
+            "height": 0.463765936280542,
+            "label": "Figure 6"
+          },
+          {
+            "page": 14,
+            "x": 0.15467278690192005,
+            "y": 0.07803972675297093,
+            "width": 0.6494552651583584,
+            "height": 0.3503428347472575,
+            "label": "Figure 7"
+          },
+          {
+            "page": 15,
+            "x": 0.19587048685112543,
+            "y": 0.07803976300186044,
+            "width": 0.6494552907914917,
+            "height": 0.43081058461774024,
+            "label": "Figure 8"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29272",
@@ -225,10 +1654,137 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29272v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29272v1",
-      "projectURL": null,
-      "media": null,
-      "analysis": null,
-      "status": "pending"
+      "projectURL": "https://dexmal.github.io/dexloop/",
+      "media": {
+        "kind": "direct",
+        "url": "https://dexmal.github.io/dexloop/assets/media/hero/wall.mp4",
+        "youtubeID": null,
+        "sourceURL": "https://dexmal.github.io/dexloop/"
+      },
+      "analysis": {
+        "titleKO": "로봇 실전 학습을 빠르게 데스루프",
+        "summary": "로봇의 실제 배포 후 학습을 효율화하기 위해 에지와 클라우드를 비동기로 분리한 데스루프 시스템을 소개합니다.",
+        "tags": [
+          "로보틱스",
+          "정책 학습",
+          "데스루프",
+          "인공지능"
+        ],
+        "segments": [
+          {
+            "heading": "실전 학습의 병목",
+            "narration": "로봇 학습은 시간이 너무 오래 걸리죠? 에지와 클라우드를 완전히 분리하면 어떨까요?",
+            "evidence": "Abstract",
+            "videoStart": 0,
+            "caption": "로봇 실전 학습의 한계",
+            "visualSteps": [
+              "로봇 작업 환경",
+              "클라우드 연동"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "비동기 에지 클라우드 구조",
+            "narration": "데스루프는 로봇 제어와 클라우드 학습을 비동기로 분리해 멈춤 없이 동시에 진행합니다.",
+            "evidence": "Section 2.1",
+            "videoStart": 2,
+            "caption": "비동기 에지 클라우드 구조",
+            "visualSteps": [
+              "에지 제어 분리",
+              "클라우드 학습"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "실제 작업 성공률",
+            "narration": "16개 조작 작업에서 93.1퍼센트의 평균 성공률을 기록했습니다.",
+            "evidence": "Section 3.2",
+            "videoStart": 4,
+            "caption": "평균 93.1퍼센트 성공률",
+            "visualSteps": [
+              "다양한 조작 작업",
+              "성공률 측정"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "학습 시간 단축 효과",
+            "narration": "기존 방식보다 학습 시간을 최대 8배 이상 단축하면서도 성능은 훨씬 뛰어납니다.",
+            "evidence": "Section 3.2",
+            "videoStart": 6,
+            "caption": "학습 시간 대폭 단축",
+            "visualSteps": [
+              "워크플로우 비교",
+              "효율성 검증"
+            ],
+            "visualType": "flow"
+          }
+        ],
+        "limitations": "본 연구는 덱스말 미러 로봇을 중심으로 평가되어 다양한 이기종 로봇 플랫폼 간의 확장성은 추가 검증이 필요합니다.",
+        "basis": "PDF",
+        "videoAnalyzed": true,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.10560815018801391,
+            "y": 0.4918671628994646,
+            "width": 0.7887616038630978,
+            "height": 0.35403315294435955,
+            "label": "Figure 1"
+          },
+          {
+            "page": 4,
+            "x": 0.10560815018801391,
+            "y": 0.09150908911905484,
+            "width": 0.7887823154347758,
+            "height": 0.3213726497488749,
+            "label": "Figure 2"
+          },
+          {
+            "page": 6,
+            "x": 0.10560815018801391,
+            "y": 0.28971323213513356,
+            "width": 0.7886746562750628,
+            "height": 0.2984241665256585,
+            "label": "Figure 3"
+          },
+          {
+            "page": 11,
+            "x": 0.10560815018801391,
+            "y": 0.0915073491723581,
+            "width": 0.7887280757247871,
+            "height": 0.4246788674628953,
+            "label": "Figure 4"
+          },
+          {
+            "page": 13,
+            "x": 0.10560815018801391,
+            "y": 0.4149097917385301,
+            "width": 0.7887601684076349,
+            "height": 0.22077422408164527,
+            "label": "Figure 5"
+          },
+          {
+            "page": 14,
+            "x": 0.10560815018801391,
+            "y": 0.4065981026171263,
+            "width": 0.7888091789584376,
+            "height": 0.22851455820650934,
+            "label": "Table 6"
+          },
+          {
+            "page": 14,
+            "x": 0.10560815018801391,
+            "y": 0.4065981026171263,
+            "width": 0.7888091789584376,
+            "height": 0.22851455820650934,
+            "label": "Figure 6"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29267",
@@ -245,10 +1801,153 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29267v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29267v1",
-      "projectURL": null,
-      "media": null,
-      "analysis": null,
-      "status": "pending"
+      "projectURL": "https://mabptt.github.io/",
+      "media": {
+        "kind": "direct",
+        "url": "https://mabptt.github.io/assets/video/clip_formation.mp4",
+        "youtubeID": null,
+        "sourceURL": "https://mabptt.github.io/"
+      },
+      "analysis": {
+        "titleKO": "이천 명의 휴머노이드가 스스로 글자를 만드는 법",
+        "summary": "미분 가능 월드 모델을 활용해 시뮬레이터 대신 상상 속에서 다중 에이전트 강화학습을 확장하고 효율적으로 협력을 학습하는 MA-BPTT 기법을 소개합니다.",
+        "tags": [
+          "다중 에이전트 강화학습",
+          "휴머노이드 로봇",
+          "월드 모델",
+          "역전파"
+        ],
+        "segments": [
+          {
+            "heading": "대규모 협력의 난제",
+            "narration": "이천 명의 로봇이 글자 모양을 맞춰야 합니다. 에이전트가 늘어날수록 시뮬레이션은 느려지고 보상의 잡음도 심해집니다.",
+            "evidence": "Section I, page 1",
+            "videoStart": 0,
+            "caption": "이천 대의 휴머노이드 로봇 협력",
+            "visualSteps": [
+              "이천 명의 휴머노이드 배치",
+              "대규모 상호작용 발생"
+            ],
+            "visualType": "locomotion"
+          },
+          {
+            "heading": "미분 가능한 월드 모델",
+            "narration": "연구진은 단일 에이전트의 모델을 복제해 팀 전체를 구성하는 MA-BPTT를 개발했습니다. 시뮬레이터 대신 상상 속에서 학습을 수행합니다.",
+            "evidence": "Section III-B, page 4",
+            "videoStart": 2,
+            "caption": "미분 가능 월드 모델 기반 학습",
+            "visualSteps": [
+              "단일 에이전트 모델 복제",
+              "시간을 거슬러 오르는 역전파"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "명확한 크레딧 할당",
+            "narration": "시간을 통한 역전파를 통해 각 에이전트는 팀 보상에 대한 자신의 행동 기여도를 정확히 전달받습니다.",
+            "evidence": "Section III-C, page 4",
+            "videoStart": 4,
+            "caption": "동료 잡음 없는 명확한 기여도 계산",
+            "visualSteps": [
+              "미래 상태 예측",
+              "개별 행동의 영향 평가"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "압도적인 성능 향상",
+            "narration": "글자 형성 작업에서 구형 방식은 일 퍼센트에 그쳤지만, 이 방식은 구삼 퍼센트를 달성하며 압도적인 협력 성능을 보여줍니다.",
+            "evidence": "Section IV-A, page 6",
+            "videoStart": 5,
+            "caption": "구삼 퍼센트의 압도적 글자 완성도",
+            "visualSteps": [
+              "로봇들의 목표 지점 도달",
+              "글자 완성 및 안정적 정렬"
+            ],
+            "visualType": "contact"
+          }
+        ],
+        "limitations": "모든 결과는 시뮬레이션 환경에서 검증되었으며 실제 물리 하드웨어에서의 직접적인 대규모 실증은 여전히 과제로 남아 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": true,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.8314086315678615,
+            "y": 0.21914931017943104,
+            "width": 0.10023199343213848,
+            "height": 0.3323251358186356,
+            "label": "Figure 1"
+          },
+          {
+            "page": 2,
+            "x": 0.07246890722536574,
+            "y": 0.058075124567205254,
+            "width": 0.8605962703430575,
+            "height": 0.2705031693583787,
+            "label": "Figure 2"
+          },
+          {
+            "page": 5,
+            "x": 0.06692646998985141,
+            "y": 0.05807918972439236,
+            "width": 0.8661465862997217,
+            "height": 0.3284725613064236,
+            "label": "Figure 3"
+          },
+          {
+            "page": 6,
+            "x": 0.06692646998985141,
+            "y": 0.058078650272253785,
+            "width": 0.8772917853461372,
+            "height": 0.36287966641512787,
+            "label": "Figure 4"
+          },
+          {
+            "page": 7,
+            "x": 0.06692646998985141,
+            "y": 0.05808011449948706,
+            "width": 0.43638089747210734,
+            "height": 0.36036782312874843,
+            "label": "Figure 5"
+          },
+          {
+            "page": 7,
+            "x": 0.4966878953322866,
+            "y": 0.05808036495940854,
+            "width": 0.43638087253944546,
+            "height": 0.1451911348285097,
+            "label": "Figure 6"
+          },
+          {
+            "page": 13,
+            "x": 0.06462089064853643,
+            "y": 0.05807972917653093,
+            "width": 0.8684521656410367,
+            "height": 0.24230787489149305,
+            "label": "Figure 7"
+          },
+          {
+            "page": 13,
+            "x": 0.06692646998985141,
+            "y": 0.3533100937352036,
+            "width": 0.43638089747210734,
+            "height": 0.13392854941011678,
+            "label": "Figure 8"
+          },
+          {
+            "page": 14,
+            "x": 0.4966878953322866,
+            "y": 0.05808043239092586,
+            "width": 0.43638087253944546,
+            "height": 0.16692836838539202,
+            "label": "Figure 9"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29261",
@@ -265,10 +1964,177 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29261v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29261v1",
-      "projectURL": null,
-      "media": null,
-      "analysis": null,
-      "status": "pending"
+      "projectURL": "https://ajzhai.github.io/imitative-auto-play/",
+      "media": {
+        "kind": "direct",
+        "url": "https://ajzhai.github.io/imitative-auto-play/static/videos/overview/human.mp4",
+        "youtubeID": null,
+        "sourceURL": "https://ajzhai.github.io/imitative-auto-play/"
+      },
+      "analysis": {
+        "titleKO": "사람의 1시간 플레이로 로봇 자율 탐색 학습하기",
+        "summary": "로봇 월드 모델 학습을 위해 사람이 직접 조작한 적은 양의 플레이 데이터로 행동 복제를 수행하여, 로봇 스스로 탐색 데이터를 수집하는 모방 자율 플레이 파이프라인을 제안합니다.",
+        "tags": [
+          "로보틱스",
+          "월드 모델",
+          "행동 복제",
+          "데이터 수집"
+        ],
+        "segments": [
+          {
+            "heading": "로봇 월드 모델 데이터 수집의 한계",
+            "narration": "로봇 월드 모델을 학습하려면 다양한 물리 상호작용 데이터가 필수적이지만, 사람이 직접 원격 조작하는 건 비용이 너무 많이 듭니다.",
+            "evidence": "Section 1, page 1",
+            "videoStart": 0,
+            "caption": "사람의 원격 조작은 비용이 높습니다",
+            "visualSteps": [
+              "원격 조작",
+              "비용 발생"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "자율 플레이 정책 학습",
+            "narration": "연구진은 단 한두 시간의 사람 플레이 데이터로 행동 복제 모델을 학습시켜 로봇이 스스로 놀이하듯 데이터를 모으게 했습니다.",
+            "evidence": "Figure 1, page 1",
+            "videoStart": 5,
+            "caption": "소량의 데이터로 자율 플레이 학습",
+            "visualSteps": [
+              "행동 복제",
+              "자율 데이터 수집"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "모델 성능 향상 효과",
+            "narration": "이렇게 모은 자율 플레이 데이터를 추가했더니, 월드 모델의 예측 정확도가 눈에 띄게 좋아졌습니다.",
+            "evidence": "Table 1, page 4",
+            "videoStart": 15,
+            "caption": "월드 모델 예측 정확도 향상",
+            "visualSteps": [
+              "데이터 추가",
+              "예측 성능 평가"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "한계와 향후 과제",
+            "narration": "다만 자율 플레이 시간이 길어지면 분포를 벗어나는 드리프트가 발생해 주기적인 환경 초기화가 필요하다는 한계도 있습니다.",
+            "evidence": "Section 4.4, page 8",
+            "videoStart": 25,
+            "caption": "장시간 실행 시 분포 이탈 주의",
+            "visualSteps": [
+              "드리프트 발생",
+              "환경 초기화"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "고정된 월드 모델 구조와 학습 방식을 사용했으며, 플레이 행동 정의의 주관성이 결과에 영향을 줄 수 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": true,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.5060091704324959,
+            "y": 0.24759109574134905,
+            "width": 0.3657870822482639,
+            "height": 0.23303020361698035,
+            "label": "Figure 1"
+          },
+          {
+            "page": 2,
+            "x": 0.08276704401751749,
+            "y": 0.0812695821126302,
+            "width": 0.8343444213368534,
+            "height": 0.18140889177418718,
+            "label": "Figure 2"
+          },
+          {
+            "page": 3,
+            "x": 0.19360947453118618,
+            "y": 0.10772728197502368,
+            "width": 0.6087108188205295,
+            "height": 0.24207575634272413,
+            "label": "Table 1"
+          },
+          {
+            "page": 4,
+            "x": 0.18750489926805683,
+            "y": 0.10017926765210701,
+            "width": 0.6209215525708167,
+            "height": 0.24207706644077492,
+            "label": "Table 2"
+          },
+          {
+            "page": 4,
+            "x": 0.16556208741431142,
+            "y": 0.35450756188594934,
+            "width": 0.6648072012109694,
+            "height": 0.17538132330383918,
+            "label": "Table 3"
+          },
+          {
+            "page": 5,
+            "x": 0.1635417688905803,
+            "y": 0.7022032304243608,
+            "width": 0.753901001674677,
+            "height": 0.16111670600043404,
+            "label": "Figure 3"
+          },
+          {
+            "page": 6,
+            "x": 0.08251633986928104,
+            "y": 0.12156438345860954,
+            "width": 0.8349585439644608,
+            "height": 0.4722803289240057,
+            "label": "Table 4"
+          },
+          {
+            "page": 6,
+            "x": 0.08251633986928104,
+            "y": 0.12156438345860954,
+            "width": 0.8349585439644608,
+            "height": 0.4722803289240057,
+            "label": "Figure 4"
+          },
+          {
+            "page": 7,
+            "x": 0.17345588035832823,
+            "y": 0.10772728197502368,
+            "width": 0.6490179822335835,
+            "height": 0.12378029871468592,
+            "label": "Table 5"
+          },
+          {
+            "page": 7,
+            "x": 0.08251633986928104,
+            "y": 0.22186945905589095,
+            "width": 0.4121755462845946,
+            "height": 0.18153708872168955,
+            "label": "Figure 5"
+          },
+          {
+            "page": 7,
+            "x": 0.17345588035832823,
+            "y": 0.10772728197502368,
+            "width": 0.6490179822335835,
+            "height": 0.12378029871468592,
+            "label": "Figure 6"
+          },
+          {
+            "page": 11,
+            "x": 0.16632449081520628,
+            "y": 0.6993192422269571,
+            "width": 0.748974569482741,
+            "height": 0.16029142129300822,
+            "label": "Figure 7"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29249",
@@ -286,8 +2152,130 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29249v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "자율주행 플로우 매칭 정책을 위한 폐루프 사후 학습",
+        "summary": "종단간 자율주행 정책의 행동 복제 한계를 극복하기 위해 확장 가능한 폐루프 학습 인프라 AlpaGym과 보상 기반 자체 증류 기법 R-CSD를 제안하여 주행 성능과 정지선 준수율을 크게 향상시켰습니다.",
+        "tags": [
+          "자율주행",
+          "폐루프 학습",
+          "플로우 매칭",
+          "종단간 정책"
+        ],
+        "segments": [
+          {
+            "heading": "연구 배경 및 문제점",
+            "narration": "자율주행 정책은 행동 복제로 학습되지만, 실제 주행 시 작은 실수로 누적된 오류를 스스로 복구하지 못합니다.",
+            "evidence": "Section 1, page 1",
+            "videoStart": -1,
+            "caption": "행동 복제의 한계와 오차 누적",
+            "visualSteps": [
+              "주행 경로 이탈",
+              "오차 누적"
+            ],
+            "visualType": "locomotion"
+          },
+          {
+            "heading": "AlpaGym 인프라",
+            "narration": "이를 해결하고자 시뮬레이션과 추론, 학습을 비동기로 병렬 처리하는 고속 폐루프 인프라 AlpaGym을 구축했습니다.",
+            "evidence": "Section 4.1, page 4",
+            "videoStart": -1,
+            "caption": "비동기 폐루프 학습 인프라 구축",
+            "visualSteps": [
+              "시뮬레이션 연동",
+              "병렬 분산 처리"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "R-CSD 방법론",
+            "narration": "또한 정책이 생성한 주행 계획을 규칙에 따라 검증하고 수정하여 지도 학습 목표를 만드는 R-CSD를 제안합니다.",
+            "evidence": "Section 4.3, page 5",
+            "videoStart": -1,
+            "caption": "보상 기반 궤적 검증 및 수정",
+            "visualSteps": [
+              "계획 검증",
+              "궤적 보정"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "실험 성과",
+            "narration": "알파심 시뮬레이션에서 R-CSD는 기본 정책 대비 사고당 주행 거리를 이점 육 배 늘리고 정지선 성공률을 크게 높였습니다.",
+            "evidence": "Table 1, page 7",
+            "videoStart": -1,
+            "caption": "주행 거리 및 정지선 성공률 대폭 향상",
+            "visualSteps": [
+              "시뮬레이션 평가",
+              "성능 비교"
+            ],
+            "visualType": "perception"
+          }
+        ],
+        "limitations": "본 연구는 시뮬레이션 환경에서만 평가되었으며 향후 실제 현실과의 간극을 해소하고 다중 턴 폐루프 학습으로 확장해야 합니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.08251633986928104,
+            "y": 0.2812264760335286,
+            "width": 0.8349788890165442,
+            "height": 0.2044944955845072,
+            "label": "Figure 1"
+          },
+          {
+            "page": 4,
+            "x": 0.07560000700109146,
+            "y": 0.08080718493220782,
+            "width": 0.4276558994467742,
+            "height": 0.1945167984625306,
+            "label": "Figure 2"
+          },
+          {
+            "page": 7,
+            "x": 0.08251633986928104,
+            "y": 0.08003254129429056,
+            "width": 0.4131918015822866,
+            "height": 0.265089902010831,
+            "label": "Figure 3"
+          },
+          {
+            "page": 14,
+            "x": 0.16339705972110524,
+            "y": 0.3560952851266572,
+            "width": 0.6732188081429675,
+            "height": 0.3511193786004577,
+            "label": "Figure 4"
+          },
+          {
+            "page": 17,
+            "x": 0.08251633986928104,
+            "y": 0.08080497895828401,
+            "width": 0.8349687164905024,
+            "height": 0.18145260666355942,
+            "label": "Figure 5"
+          },
+          {
+            "page": 19,
+            "x": 0.26319770563661665,
+            "y": 0.6903976286300505,
+            "width": 0.47360698226230596,
+            "height": 0.16212702279139046,
+            "label": "Table 13"
+          },
+          {
+            "page": 19,
+            "x": 0.26319770563661665,
+            "y": 0.6903976286300505,
+            "width": 0.47360698226230596,
+            "height": 0.16212702279139046,
+            "label": "Table 14"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29206",
@@ -303,10 +2291,134 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29206v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29206v1",
-      "projectURL": null,
-      "media": null,
-      "analysis": null,
-      "status": "pending"
+      "projectURL": "https://valeoai.github.io/tail2drive/",
+      "media": {
+        "kind": "direct",
+        "url": "https://valeoai.github.io/tail2drive/v/teaser-960.mp4",
+        "youtubeID": null,
+        "sourceURL": "https://valeoai.github.io/tail2drive/"
+      },
+      "analysis": {
+        "titleKO": "자율주행의 롱테일 한계: 꼬리 물기 벤치마크 테일투드라이브",
+        "summary": "자율주행 모델이 일상 주행에서는 높은 점수를 받지만, 도로 위의 희귀한 상황인 롱테일 시나리오에서는 속수무책으로 무너지는 이유를 분석한 테일투드라이브 벤치마크 소개 영상입니다.",
+        "tags": [
+          "자율주행",
+          "벤치마크",
+          "롱테일",
+          "CARLA",
+          "시뮬레이션"
+        ],
+        "segments": [
+          {
+            "heading": "일상 주행의 함정과 롱테일",
+            "narration": "기존 자율주행 벤치마크에서는 점수가 엄청 높은데, 왜 실제 도로의 희귀한 상황만 만나면 멈추지 못할까요?",
+            "evidence": "Section 1, page 2",
+            "videoStart": 0,
+            "caption": "자율주행, 평소엔 잘 하는데?",
+            "visualSteps": [
+              "일반 주행 화면",
+              "돌발 상황 발생"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "테일투드라이브 협업 벤치마크",
+            "narration": "연구진이 개발한 테일투드라이브는 전 세계 연구자들이 협업해 키워가는 75가지 독특한 롱테일 주행 시나리오 벤치마크입니다.",
+            "evidence": "Section 1, page 2",
+            "videoStart": 1,
+            "caption": "롱테일을 위한 협업 벤치마크",
+            "visualSteps": [
+              "다양한 돌발 상황 맵",
+              "시나리오 생성 흐름"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "오라클 기반 행동 평가",
+            "narration": "단순 충돌 회피를 넘어, 소방 호스나 경찰관의 수신호 같은 복잡한 규칙을 올바르게 이해하고 따르는지 오라클 프로그램으로 엄격하게 심사합니다.",
+            "evidence": "Section 3.2, page 5",
+            "videoStart": 2,
+            "caption": "오라클이 심사하는 주행 규칙",
+            "visualSteps": [
+              "정지선 대기 상황",
+              "오라클 판정 결과"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "최첨단 모델들의 참패",
+            "narration": "놀랍게도 최고 성능의 모델 여섯 개 모두 성공률이 최대 9.3퍼센트에 불과했습니다. 대부분 장애물을 들이받거나 지시를 무시했죠.",
+            "evidence": "Section 5.2, page 6",
+            "videoStart": 3,
+            "caption": "최고 모델들의 성공률은 9퍼센트 미만",
+            "visualSteps": [
+              "성공률 표 비교",
+              "실패 사례 분석"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "안전한 자율주행을 위한 과제",
+            "narration": "일상 주행 성능을 지키면서 롱테일 안전성을 극복하는 것, 이것이 진짜 자율주행이 넘어야 할 산입니다.",
+            "evidence": "Section 6, page 7",
+            "videoStart": 4,
+            "caption": "진짜 자율주행이 넘어야 할 산",
+            "visualSteps": [
+              "주행 시뮬레이션 종료",
+              "향후 개선 방향"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "논문에 명시된 CARLA 1.0 시뮬레이터 기반 75개 시나리오와 6개 주요 모델 평가 결과만을 바탕으로 작성되었으며, 실제 하드웨어 주행 실험이나 논문에 없는 추가 수치는 포함하지 않았습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": true,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.06745408251394633,
+            "y": 0.46874899816031407,
+            "width": 0.865096385182898,
+            "height": 0.21425104622889046,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.08321813196917764,
+            "y": 0.080808061541933,
+            "width": 0.8295049854353362,
+            "height": 0.2466801537407769,
+            "label": "Figure 2"
+          },
+          {
+            "page": 4,
+            "x": 0.08801382351544948,
+            "y": 0.09539719783898556,
+            "width": 0.40085718366834855,
+            "height": 0.09035285795577849,
+            "label": "Figure 3"
+          },
+          {
+            "page": 6,
+            "x": 0.08251633986928104,
+            "y": 0.20458583639125633,
+            "width": 0.8349673202614379,
+            "height": 0.1501439412434896,
+            "label": "Table 4"
+          },
+          {
+            "page": 10,
+            "x": 0.5705114626416973,
+            "y": 0.1718329419993391,
+            "width": 0.11253820681104473,
+            "height": 0.14547307563550543,
+            "label": "Figure 4"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29191",
@@ -325,8 +2437,106 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29191v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "단 하나의 디퓨전 네트워크로 비디오 생성과 계획을 동시에",
+        "summary": "단일 비디오 디퓨전 모델에 DINO 헤드를 추가하여 픽셀 비디오를 생성하는 동시에 피처 공간에서 빠르고 정확하게 로봇 행동을 계획할 수 있는 DualWM에 대한 연구 소개",
+        "tags": [
+          "로보틱스",
+          "월드 모델",
+          "비디오 디퓨전",
+          "동작 계획"
+        ],
+        "segments": [
+          {
+            "heading": "기존 월드 모델의 한계",
+            "narration": "기존 비디오 월드 모델은 고화질 영상을 만들지만 수십 번의 디퓨전 연산이 필요해 수천 개 후보를 평가하는 로봇 계획에는 너무 느렸어요.",
+            "evidence": "Abstract",
+            "videoStart": -1,
+            "caption": "비디오 생성과 계획의 딜레마",
+            "visualSteps": [
+              "비디오 생성",
+              "연산 지연"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "DualWM의 핵심 아이디어",
+            "narration": "연구진은 첫 번째 디퓨전 노이즈 단계의 출력만으로도 비디오 생성 없이 목표 이미지와 바로 비교할 수 있는 DINO 피처를 예측하도록 네트워크를 확장했습니다.",
+            "evidence": "Section 3.2, page 4",
+            "videoStart": -1,
+            "caption": "단 한 번의 호출로 피처 예측",
+            "visualSteps": [
+              "디퓨전 첫 단계",
+              "DINO 피처 예측"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "시뮬레이션과 실제 로봇 검증",
+            "narration": "이 방식을 통해 로봇은 시뮬레이션과 실제 환경 모두에서 기존 피처 공간 월드 모델보다 훨씬 정확하게 목표에 도달하고 안정적인 파지를 수행했습니다.",
+            "evidence": "Section 4.2, Table 2",
+            "videoStart": -1,
+            "caption": "정밀한 실제 로봇 조작 성능",
+            "visualSteps": [
+              "시뮬레이션 검증",
+              "실제 로봇 파지"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "고품질 비디오 생성",
+            "narration": "뿐만 아니라 예측된 피처를 생성 과정에 다시 피드백하여, 비디오 단독 학습 모델보다 카메라 시점에서 훨씬 선명하고 왜곡 없는 영상을 만들어냅니다.",
+            "evidence": "Section 4.3, Table 3",
+            "videoStart": -1,
+            "caption": "피드백을 통한 고품질 영상 생성",
+            "visualSteps": [
+              "피처 피드백",
+              "선명한 비디오 출력"
+            ],
+            "visualType": "flow"
+          }
+        ],
+        "limitations": "목표 이미지와 동일한 장소의 이미지가 사전에 필요하며, 그리퍼의 방위 변화를 능동적으로 제어하지 못하는 한계가 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.08251633986928104,
+            "y": 0.310376292527324,
+            "width": 0.8349834766263277,
+            "height": 0.2091148838852391,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.08251633986928104,
+            "y": 0.08080734869446417,
+            "width": 0.8349834766263277,
+            "height": 0.18202344335690893,
+            "label": "Figure 2"
+          },
+          {
+            "page": 6,
+            "x": 0.5053104575163399,
+            "y": 0.3612928294172191,
+            "width": 0.41218167971941383,
+            "height": 0.17545465026238952,
+            "label": "Table 2"
+          },
+          {
+            "page": 6,
+            "x": 0.5053104575163399,
+            "y": 0.3612928294172191,
+            "width": 0.41218167971941383,
+            "height": 0.17545465026238952,
+            "label": "Figure 3"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29177",
@@ -344,8 +2554,114 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29177v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "4차원이 진화의 황금기인 이유",
+        "summary": "공간 차원이 진화에 미치는 영향을 알아보기 위해 2차원부터 5차원까지 물리 시뮬레이터를 통해 가상의 생명체와 뇌를 공동 진화시킨 연구입니다. 차원이 늘어날수록 복잡성 비용이 커지지만 4차원에서는 보행과 회전을 동시에 하는 독특한 이동 방식이 열리며 3차원보다 크기 대비 빠른 속도를 보여줍니다.",
+        "tags": [
+          "로보틱스",
+          "소프트로봇",
+          "진화시뮬레이션",
+          "고차원공간"
+        ],
+        "segments": [
+          {
+            "heading": "진화의 차원 한계",
+            "narration": "우리가 아는 모든 생명체는 삼차원에서 진화했습니다. 과연 진화는 꼭 삼차원을 좋아할까요?",
+            "evidence": "Abstract",
+            "videoStart": -1,
+            "caption": "진화는 꼭 삼차원만 좋아할까?",
+            "visualSteps": [
+              "차원별 생명체 표시",
+              "비교 그래프 확인"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "차원별 시뮬레이션",
+            "narration": "연구진은 공간 차원을 매개변수로 삼는 물리 시뮬레이터를 만들어 이십일부터 오차원까지 부드러운 생명체를 진화시켰습니다.",
+            "evidence": "Page 1, Introduction",
+            "videoStart": -1,
+            "caption": "이십일부터 오차원까지의 진화",
+            "visualSteps": [
+              "시뮬레이터 구동",
+              "생명체 형태 변화"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "사차원의 발견",
+            "narration": "사차원 생명체는 걷기와 구르기를 동시에 수행하는 새로운 이동 방식인 랄킹을 선보이며 삼차원보다 크기 대비 속도가 더 빨랐습니다.",
+            "evidence": "Figure 1, Page 1",
+            "videoStart": -1,
+            "caption": "사차원의 새로운 이동 방식 랄킹",
+            "visualSteps": [
+              "보행과 회전 결합",
+              "상대 속도 측정"
+            ],
+            "visualType": "locomotion"
+          },
+          {
+            "heading": "차원 증가의 대가",
+            "narration": "차원이 늘어날수록 조정해야 할 근육이 많아져 무작위 생명체가 이동하기는 훨씬 어려워집니다.",
+            "evidence": "Page 2, The curse of dimensionality",
+            "videoStart": -1,
+            "caption": "복잡성 비용과 차원의 저주",
+            "visualSteps": [
+              "근육 수 증가 확인",
+              "이동 성공률 감소"
+            ],
+            "visualType": "contact"
+          }
+        ],
+        "limitations": "이 연구는 소프트 바디와 단순 세포를 가진 가상 생명체와 이동 제어만을 대상으로 하였으며, 연산 비용의 한계로 오차원까지만 분석하였고 실제 자연계의 다양한 환경적 제약은 반영하지 않았습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.09281046250287224,
+            "y": 0.5204335992986505,
+            "width": 0.81441679811166,
+            "height": 0.27598810677576546,
+            "label": "Figure 1"
+          },
+          {
+            "page": 2,
+            "x": 0.09281046250287224,
+            "y": 0.3893686930338542,
+            "width": 0.8144160999971277,
+            "height": 0.2882146353673453,
+            "label": "Figure 2"
+          },
+          {
+            "page": 3,
+            "x": 0.09281046250287224,
+            "y": 0.2085826372859454,
+            "width": 0.8143846848431755,
+            "height": 0.6271218964547822,
+            "label": "Figure 3"
+          },
+          {
+            "page": 4,
+            "x": 0.09281046250287224,
+            "y": 0.604724498710247,
+            "width": 0.8144007414774178,
+            "height": 0.24208612153024384,
+            "label": "Figure 4"
+          },
+          {
+            "page": 8,
+            "x": 0.09281046250287224,
+            "y": 0.07171156912138968,
+            "width": 0.8144254746779896,
+            "height": 0.5047290686405066,
+            "label": "Figure 6"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29142",
@@ -362,10 +2678,152 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29142v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29142v1",
-      "projectURL": null,
+      "projectURL": "https://ucr-vision-and-learning-group.github.io/EMCoP",
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "협력적 자율주행을 위한 효율적 다중 태스크 협력 인지",
+        "summary": "다중 태스크 정보를 함께 고려하여 통신량을 대폭 줄이면서도 궤도 계획 성능을 유지하는 EMCoP 프레임워크에 대한 연구입니다.",
+        "tags": [
+          "협력 인지",
+          "자율주행",
+          "강화학습",
+          "통신 효율화"
+        ],
+        "segments": [
+          {
+            "heading": "협력 인지의 통신 부담 문제",
+            "narration": "자율주행차가 주변을 파악하려면 정보를 교환해야 하는데, 모든 걸 전송하면 대역폭 낭비가 심하죠.",
+            "evidence": "Section 1, page 1",
+            "videoStart": -1,
+            "caption": "자율주행 협력 인지의 대역폭 한계",
+            "visualSteps": [
+              "차량 간 정보 교환",
+              "대역폭 과부하 발생"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "태스크 간 중복 정보 활용",
+            "narration": "객체 감지와 분할은 겹치는 정보가 많아서, 따로 최적화하면 불필요한 데이터를 전송하게 됩니다.",
+            "evidence": "Section 1, page 1",
+            "videoStart": -1,
+            "caption": "태스크 간 중복 정보 발생",
+            "visualSteps": [
+              "객체 감지 결과",
+              "영역 분할 결과 중복 확인"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "강화학습 기반 EMCoP 도입",
+            "narration": "EMCoP는 강화학습으로 여러 태스크를 함께 고려해 주행 궤도에 꼭 필요한 데이터만 골라 전송합니다.",
+            "evidence": "Section 3.1, page 4",
+            "videoStart": -1,
+            "caption": "EMCoP의 다중 태스크 통합 선택",
+            "visualSteps": [
+              "강화학습 정책 모델 적용",
+              "핵심 정보 선별 전송"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "규칙 기반 업데이트 생략",
+            "narration": "이미 수신된 최신 정보가 있다면 가벼운 규칙 제어로 불필요한 업데이트를 건너뛰어 통신을 더 줄입니다.",
+            "evidence": "Section 3.5, page 7",
+            "videoStart": -1,
+            "caption": "규칙 기반 갱신 생략으로 통신 절감",
+            "visualSteps": [
+              "수신 캐시 유효성 검사",
+              "중복 업데이트 생략"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "성능 및 통신량 절감 효과",
+            "narration": "V2X-Sim 실험 결과, 전체 전송량의 26퍼센트만 쓰면서도 풀 공유 성능의 92퍼센트를 유지했습니다.",
+            "evidence": "Section 4.1, page 8",
+            "videoStart": -1,
+            "caption": "통신량 73퍼센트 절감 달성",
+            "visualSteps": [
+              "V2X-Sim 데이터셋 평가",
+              "주행 성능 유지 확인"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "오프라인 시뮬레이션 평가를 기반으로 하며 실제 복잡한 주행 환경에서의 추가적인 안전성 검증이 필요합니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 1,
+            "x": 0.14114541945114634,
+            "y": 0.0883250188345861,
+            "width": 0.7176849514830346,
+            "height": 0.2873883680863814,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.10272221783407373,
+            "y": 0.08832145459724194,
+            "width": 0.7945068459105648,
+            "height": 0.3669853595772175,
+            "label": "Figure 2"
+          },
+          {
+            "page": 8,
+            "x": 0.22858007593092575,
+            "y": 0.6363598601986663,
+            "width": 0.5378219255434922,
+            "height": 0.03670964096531724,
+            "label": "Table 2"
+          },
+          {
+            "page": 8,
+            "x": 0.4869281045751634,
+            "y": 0.7316285720979324,
+            "width": 0.4103488298802594,
+            "height": 0.14785119258996213,
+            "label": "Figure 4"
+          },
+          {
+            "page": 9,
+            "x": 0.14244290270836524,
+            "y": 0.08832711884469698,
+            "width": 0.6977579827402153,
+            "height": 0.2701438364356455,
+            "label": "Figure 3"
+          },
+          {
+            "page": 13,
+            "x": 0.2594155953600516,
+            "y": 0.26842467953460386,
+            "width": 0.5480257670084635,
+            "height": 0.15211479109947126,
+            "label": "Figure 5"
+          },
+          {
+            "page": 13,
+            "x": 0.2594155953600516,
+            "y": 0.26842467953460386,
+            "width": 0.5480257670084635,
+            "height": 0.15211479109947126,
+            "label": "Figure 6"
+          },
+          {
+            "page": 17,
+            "x": 0.10272221783407373,
+            "y": 0.21462371132590555,
+            "width": 0.794510535944521,
+            "height": 0.24753410647613833,
+            "label": "Figure 7"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29141",
@@ -382,8 +2840,142 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29141v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "로봇 월드 액션 모델의 추론 속도를 획기적으로 높이는 Spec-WAM",
+        "summary": "월드 액션 모델의 반복적 디노이징 지연 문제를 해결하기 위해, 로봇이 행동하는 동안 미리 비디오와 행동 궤적을 예측하고 피드백 후에 검증하는 훈련 불필요 추론 프레임워크인 Spec-WAM을 제안합니다.",
+        "tags": [
+          "World-Action Models",
+          "Speculative Inference",
+          "Robot Control",
+          "Latency Reduction"
+        ],
+        "segments": [
+          {
+            "heading": "월드 액션 모델의 지연 문제",
+            "narration": "월드 액션 모델은 비디오 생성 prior로 로봇 행동을 제어하지만, 매번 반복되는 디노이징 때문에 새로운 관측에 대한 응답이 너무 느려요.",
+            "evidence": "Abstract, page 1",
+            "videoStart": -1,
+            "caption": "느린 응답 속도의 한계",
+            "visualSteps": [
+              "비디오 생성",
+              "반복 디노이징",
+              "응답 지연"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "미리 계산하고 피드백 후 검증",
+            "narration": "로봇이 움직이는 동안 미리 다음 비디오와 행동을 예측하고, 실제 관측이 오면 검증해서 통과된 궤적을 재사용하는 거죠.",
+            "evidence": "Section 1, page 1",
+            "videoStart": -1,
+            "caption": "행동 중 미리 예측하고 검증",
+            "visualSteps": [
+              "동작 실행",
+              "미리 예측",
+              "피드백 후 검증"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "추론 속도 향상과 성능 유지",
+            "narration": "추가 학습 없이도 Next Forcing 모델의 지연 시간을 절반 수준으로 줄이면서도, 작업 성공률은 원래 성능 그대로 훌륭하게 유지해요.",
+            "evidence": "Table 2, page 5",
+            "videoStart": -1,
+            "caption": "성능 저하 없이 지연 시간 단축",
+            "visualSteps": [
+              "지연 시간 측정",
+              "성공률 비교",
+              "고속 추론 달성"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "실제 로봇 팔 적용",
+            "narration": "실제 프란카 로봇 팔에 적용해보니 평균 지연 시간이 획기적으로 줄어들어 더 부드럽고 빠른 조작이 가능해졌답니다.",
+            "evidence": "Section 5.5, page 8",
+            "videoStart": -1,
+            "caption": "실제 로봇 팔 제어 검증",
+            "visualSteps": [
+              "프란카 로봇",
+              "박스 집기",
+              "빠른 응답 확인"
+            ],
+            "visualType": "contact"
+          }
+        ],
+        "limitations": "제안된 프레임워크는 사전 학습된 모델의 구조와 비디오-행동 결합 방식에 의존하며, 거부된 경우에는 복구 패스가 병렬로 실행되어 추가적인 연산 비용이 발생할 수 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 1,
+            "x": 0.5053104575163399,
+            "y": 0.08080638538707387,
+            "width": 0.41217419992085375,
+            "height": 0.21512208803735597,
+            "label": "Figure 1"
+          },
+          {
+            "page": 2,
+            "x": 0.07072883805418326,
+            "y": 0.07812663762256353,
+            "width": 0.858202603907367,
+            "height": 0.3203814150107027,
+            "label": "Figure 2"
+          },
+          {
+            "page": 3,
+            "x": 0.08251633986928104,
+            "y": 0.08081060467344342,
+            "width": 0.8349673202614379,
+            "height": 0.20557700263129342,
+            "label": "Figure 3"
+          },
+          {
+            "page": 4,
+            "x": 0.5328219046000562,
+            "y": 0.27768304612901473,
+            "width": 0.35715025858162275,
+            "height": 0.07821973164876302,
+            "label": "Table 2"
+          },
+          {
+            "page": 5,
+            "x": 0.08251633986928104,
+            "y": 0.20192046117300938,
+            "width": 0.4138006571850745,
+            "height": 0.07784219221635298,
+            "label": "Table 3"
+          },
+          {
+            "page": 6,
+            "x": 0.08251633986928104,
+            "y": 0.27171086783360954,
+            "width": 0.4121920517067504,
+            "height": 0.11864012901229087,
+            "label": "Table 4"
+          },
+          {
+            "page": 6,
+            "x": 0.08251633986928104,
+            "y": 0.27171086783360954,
+            "width": 0.4121920517067504,
+            "height": 0.11864012901229087,
+            "label": "Figure 4"
+          },
+          {
+            "page": 7,
+            "x": 0.5053104575163399,
+            "y": 0.08080858172792377,
+            "width": 0.41217120800142976,
+            "height": 0.277224261351306,
+            "label": "Figure 5"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29101",
@@ -400,8 +2992,90 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29101v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "차동 구동 로봇 팀의 협동 물체 파지 및 장애물 회피 푸싱 계획",
+        "summary": "비홀로노믹 차동 구동 로봇 여러 대가 장애물이 많은 환경에서 협동하여 물체를 밀어내는 최적화 기반 플래너를 제안합니다.",
+        "tags": [
+          "모바일 매니퓰레이션",
+          "차동 구동 로봇",
+          "비홀로노믹 시스템",
+          "모션 플래닝"
+        ],
+        "segments": [
+          {
+            "heading": "비홀로노믹 로봇의 푸싱 한계",
+            "narration": "장애물 속에서 차동 구동 로봇 여러 대로 물체를 미는 건 정말 까다로운 일이에요.",
+            "evidence": "Abstract",
+            "videoStart": -1,
+            "caption": "복잡한 환경에서의 다중 로봇 푸싱",
+            "visualSteps": [
+              "장애물 환경",
+              "다중 로봇 배치"
+            ],
+            "visualType": "locomotion"
+          },
+          {
+            "heading": "스어베어 스티어링과 회전 중심",
+            "narration": "로봇 위치가 고정되면 시스템은 각 로봇을 바퀴로 삼아 스어베어 스티어링 차량처럼 움직여요.",
+            "evidence": "Abstract",
+            "videoStart": -1,
+            "caption": "스어베어 스티어링 유사 동작",
+            "visualSteps": [
+              "로봇 고정",
+              "회전 중심 정렬"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "재배치와 최적화 플래너",
+            "narration": "시간은 걸리지만 로봇들이 위치를 바꾸면 더 날카로운 회전이 가능해집니다.",
+            "evidence": "Abstract",
+            "videoStart": -1,
+            "caption": "아크와 재배치 시퀀스 최적화",
+            "visualSteps": [
+              "로봇 재배치",
+              "아크 경로 생성"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "실제 실험과 성능 검증",
+            "narration": "기존 홀로노믹 방식보다 성공률이 높고 실제 환경에서도 모델이 잘 통한다는 걸 입증했어요.",
+            "evidence": "Figure 1",
+            "videoStart": -1,
+            "caption": "시뮬레이션 및 실제 환경 검증",
+            "visualSteps": [
+              "실제 로봇 주행",
+              "목표 위치 도달"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "제안된 방법은 실제 제어 오차나 로봇이 미끄러지는 상황에서 재배치 효율이 떨어질 수 있으며, 복잡한 비볼록 다각형 물체로 확장하기에는 한계가 존재합니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.5348610971488205,
+            "y": 0.22412302036478063,
+            "width": 0.3543293772180096,
+            "height": 0.2737999733048256,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.10608006146998188,
+            "y": 0.04106677662242542,
+            "width": 0.7899796604331023,
+            "height": 0.18723601524275962,
+            "label": "Figure 2"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29099",
@@ -418,8 +3092,134 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29099v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "세상을 이해하는 에이전틱 로봇, WorldRUA",
+        "summary": "기존 에이전틱 로봇이 태스크를 외워서 해결하던 한계를 극복하고, RGB 센서 기반의 명시적 물리 상태와 실시간 검증을 통해 일반화 성능을 극대화한 WorldRUA 로봇 제어 프레임워크 소개.",
+        "tags": [
+          "Robotics",
+          "Agentic Robots",
+          "WorldRUA",
+          "Vision-Language Model"
+        ],
+        "segments": [
+          {
+            "heading": "기존 에이전틱 로봇의 한계",
+            "narration": "에이전틱 로봇이 복잡한 작업을 할 때 왜 자꾸 실패할까요? 사실은 물리 세계를 보지 못하고 코드로만 움직이기 때문입니다.",
+            "evidence": "Section 1, Page 1",
+            "videoStart": -1,
+            "caption": "물리 세계를 모르는 에이전트",
+            "visualSteps": [
+              "작업 실패",
+              "코드 의존"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "암기식 제어의 문제점",
+            "narration": "많은 시스템이 이전 실행 기록이나 특정 태스크 프로그램을 외워서 해결하려고 합니다. 하지만 물체 위치나 형태가 조금만 바뀌어도 엉뚱한 실수를 반복하게 되죠.",
+            "evidence": "Section 3.1, Page 3",
+            "videoStart": -1,
+            "caption": "태스크 암기가 부르는 실패",
+            "visualSteps": [
+              "기억 의존",
+              "환경 변화 대응 실패"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "WorldRUA의 해결책",
+            "narration": "연구진이 제안하는 WorldRUA는 다릅니다. 카메라 영상으로 로봇의 몸과 주변 환경, 잡은 물체를 코드 속 명시적인 물리 상태로 실시간 모델링합니다.",
+            "evidence": "Section 4.1, Page 5",
+            "videoStart": -1,
+            "caption": "명시적 물리 상태 모델링",
+            "visualSteps": [
+              "RGB 센서 측정",
+              "상태 공유"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "사전 검증과 실시간 교정",
+            "narration": "움직이기 전에 제로 스텝 시뮬레이션으로 충돌 여부를 미리 검증하고, 손목 카메라로 미끄러짐이나 접촉 오류를 즉시 잡아내어 안전하게 제어합니다.",
+            "evidence": "Section 4.2, Page 5",
+            "videoStart": -1,
+            "caption": "사전 검증과 실시간 반사 제어",
+            "visualSteps": [
+              "제로 스텝 드라이런",
+              "실시간 접촉 교정"
+            ],
+            "visualType": "locomotion"
+          },
+          {
+            "heading": "압도적인 성능 향상",
+            "narration": "이 방식 덕분에 별도의 사전 연습 없이도 로보도조 벤치마크에서 최고 성능을 달성하고 보행과 조작 능력을 완벽하게 일반화해 냅니다.",
+            "evidence": "Section 5.1, Page 8",
+            "videoStart": -1,
+            "caption": "최고 성능 달성과 뛰어난 일반화",
+            "visualSteps": [
+              "성능 비교",
+              "제로샷 일반화"
+            ],
+            "visualType": "flow"
+          }
+        ],
+        "limitations": "본 영상은 공개된 논문의 텍스트와 수치를 바탕으로 요약되었으며, 실제 로봇 하드웨어 환경에서의 구동 결과는 차이가 있을 수 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 2,
+            "x": 0.08251633986928104,
+            "y": 0.08080696337150806,
+            "width": 0.8349769941342422,
+            "height": 0.22737233325688525,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.08251633986928104,
+            "y": 0.08080657804855193,
+            "width": 0.8349769941342422,
+            "height": 0.22824647691514757,
+            "label": "Figure 2"
+          },
+          {
+            "page": 3,
+            "x": 0.08251633986928104,
+            "y": 0.516964690853851,
+            "width": 0.4121920517067504,
+            "height": 0.28142539900962754,
+            "label": "Figure 3"
+          },
+          {
+            "page": 5,
+            "x": 0.07405522290398092,
+            "y": 0.08080810007422862,
+            "width": 0.8434479844336417,
+            "height": 0.340883832989317,
+            "label": "Figure 4"
+          },
+          {
+            "page": 6,
+            "x": 0.08251633986928104,
+            "y": 0.44220171071062186,
+            "width": 0.8349074818729575,
+            "height": 0.25314939864958175,
+            "label": "Table 1"
+          },
+          {
+            "page": 6,
+            "x": 0.08251633986928104,
+            "y": 0.44220171071062186,
+            "width": 0.8349074818729575,
+            "height": 0.25314939864958175,
+            "label": "Figure 5"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29072",
@@ -436,8 +3236,155 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29072v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "로봇 추론 모델의 학습 비용을 80% 줄인 PEAR-Go",
+        "summary": "PEAR-Go는 로봇 제어 에이전트의 강화학습에서 이진 보상의 한계를 극복하기 위해 원자적 태스크 학습과 사고 허용 보상을 도입하여, 학습 비용과 추론 토큰 비용을 80% 이상 절감하면서도 성공률을 높인 효율적인 후학습 방법입니다.",
+        "tags": [
+          "Robot-Use Agents",
+          "Reinforcement Learning",
+          "Atomic-Task Training",
+          "Thinking Allowance Reward",
+          "Context Dropping"
+        ],
+        "segments": [
+          {
+            "heading": "로봇 제어 강화학습의 비용 문제",
+            "narration": "거대 추론 모델로 로봇을 제어하는 에이전트는 뛰어치만 학습 비용이 너무 컸습니다. 원인은 이진 보상 때문인데요. 실패와 성공만 따지니 불필요한 추론이 길어져 토큰 낭비가 심했죠.",
+            "evidence": "Section 1, page 1",
+            "videoStart": -1,
+            "caption": "이진 보상으로 인한 막대한 학습 비용",
+            "visualSteps": [
+              "이진 보상 구조 분석",
+              "토큰 낭비 확인"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "원자적 태스크 학습으로 효율 극대화",
+            "narration": "해결책은 간단합니다. 시연을 짧고 검증 가능한 원자적 태스크로 쪼개는 거죠. 파지나 배치 같은 세부 동작부터 따로 연습하니 초반에 실패만 하던 문제를 깔끔하게 해결했습니다.",
+            "evidence": "Figure 1, page 1",
+            "videoStart": -1,
+            "caption": "시연을 쪼개는 원자적 태스크 학습",
+            "visualSteps": [
+              "시연 분할",
+              "세부 동작 학습"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "사고 허용 보상과 맥락 제거",
+            "narration": "여기에 턴마다 적절한 사고 허용량을 주어 과도한 추론만 페널티를 주는 보상을 적용했습니다. 추론할 때는 끝난 서브태스크의 이미지와 추론을 버리는 맥락 제거 기법도 썼죠.",
+            "evidence": "Figure 3 and Figure 5, page 3 and 5",
+            "videoStart": -1,
+            "caption": "사고 허용 보상과 맥락 제거 기법",
+            "visualSteps": [
+              "사고 허용량 설정",
+              "불필요한 맥락 제거"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "비용 절감과 성능 향상 결과",
+            "narration": "결과적으로 학습 GPU 시간은 80퍼센트 이상 줄고, 추론 토큰 비용도 78퍼센트나 감소했습니다. 성공률은 오히려 더 높아졌으니, 로봇 에이전트 실용화에 성큼 다가간 셈이네요.",
+            "evidence": "Table 2, page 6",
+            "videoStart": -1,
+            "caption": "학습 비용 80% 절감과 성능 향상",
+            "visualSteps": [
+              "비용 비교 분석",
+              "성공률 향상 확인"
+            ],
+            "visualType": "perception"
+          }
+        ],
+        "limitations": "여전히 콜드 스타트를 위해 기반 모델의 성능에 의존하며, 추론 토큰을 크게 줄였음에도 완전한 실시간 제어에는 아직 도달하지 못했습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.07751633762534148,
+            "y": 0.22775056627061632,
+            "width": 0.8202773013146095,
+            "height": 0.2963100394817314,
+            "label": "Figure 1"
+          },
+          {
+            "page": 1,
+            "x": 0.11722548491035412,
+            "y": 0.07457073288734513,
+            "width": 0.7408496258305568,
+            "height": 0.15020201904605132,
+            "label": "Figure 2"
+          },
+          {
+            "page": 2,
+            "x": 0.07751633762534148,
+            "y": 0.07457037646361071,
+            "width": 0.8202773013146095,
+            "height": 0.22475157843695748,
+            "label": "Figure 3"
+          },
+          {
+            "page": 3,
+            "x": 0.07751633762534148,
+            "y": 0.07457007783831972,
+            "width": 0.8202773013146095,
+            "height": 0.1765687826907996,
+            "label": "Figure 4"
+          },
+          {
+            "page": 4,
+            "x": 0.07751633762534148,
+            "y": 0.07457004893909801,
+            "width": 0.8202773013146095,
+            "height": 0.24020643908568104,
+            "label": "Figure 5"
+          },
+          {
+            "page": 5,
+            "x": 0.07812418345532386,
+            "y": 0.20222854614257812,
+            "width": 0.819047335705726,
+            "height": 0.09292298133927163,
+            "label": "Table 2"
+          },
+          {
+            "page": 5,
+            "x": 0.5131519791347529,
+            "y": 0.38940633908666744,
+            "width": 0.37370120777803306,
+            "height": 0.1378180378615254,
+            "label": "Figure 6"
+          },
+          {
+            "page": 6,
+            "x": 0.1977557014016544,
+            "y": 0.12183341594657512,
+            "width": 0.580444884456061,
+            "height": 0.10552392824731692,
+            "label": "Figure 7"
+          },
+          {
+            "page": 7,
+            "x": 0.0776568643407884,
+            "y": 0.12988512443773675,
+            "width": 0.4082156910615809,
+            "height": 0.18313128538806028,
+            "label": "Table 3"
+          },
+          {
+            "page": 7,
+            "x": 0.5062741547628166,
+            "y": 0.10715026084822837,
+            "width": 0.3875383364608864,
+            "height": 0.12020708334566367,
+            "label": "Figure 8"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29055",
@@ -452,10 +3399,140 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.29055v1",
       "pdfURL": "https://arxiv.org/pdf/2612.29055v1",
-      "projectURL": null,
+      "projectURL": "https://ura-humanoid.github.io/",
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "휴머노이드 모션 트래커의 범용 실제 환경 적응",
+        "summary": "시뮬레이션에서 훈련된 휴머노이드 모션 트래커가 물리적 오차로 인해 실제 하드웨어에서 정확도를 잃는 문제를 해결하기 위해, 61개의 휴머노이드를 사전 학습한 권한 없는 월드-액션-값 트랜스포머 기반의 URA를 제안하여 수분 내의 실제 경험으로 기존 트래커를 성능 저하 없이 효율적으로 개선한다.",
+        "tags": [
+          "휴머노이드",
+          "모션 트래킹",
+          "실제 환경 적응",
+          "월드 모델"
+        ],
+        "segments": [
+          {
+            "heading": "시뮬레이션과 현실의 괴리",
+            "narration": "시뮬레이션에서 완벽했던 휴머노이드 동작이 실제 하드웨어에만 올라가면 왜 자꾸 무너질까요?",
+            "evidence": "Section 1, page 1",
+            "videoStart": -1,
+            "caption": "실제 로봇에서 무너지는 모션",
+            "visualSteps": [
+              "시뮬레이션 동작",
+              "실제 하드웨어 오차"
+            ],
+            "visualType": "locomotion"
+          },
+          {
+            "heading": "URA의 접근 방식",
+            "narration": "다양한 신체에서 학습한 동역학 지식을 사전 지식으로 유지하는 URA를 소개합니다.",
+            "evidence": "Section 3, page 3",
+            "videoStart": -1,
+            "caption": "범용 실제 환경 적응 URA",
+            "visualSteps": [
+              "다양한 휴머노이드 사전 학습",
+              "동역학 지식 유지"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "단 몇 분만의 적응",
+            "narration": "단 몇 분간의 실제 로봇 주행 데이터로 월드 모델을 보정하고 상상된 롤아웃으로 정책을 개선합니다.",
+            "evidence": "Section 3.4, page 5",
+            "videoStart": -1,
+            "caption": "수분 만의 빠른 적응",
+            "visualSteps": [
+              "실제 주행 데이터 수집",
+              "상상된 롤아웃 최적화"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "뛰어난 성능 향상",
+            "narration": "노후된 로봇에서도 전역 추적 오차가 크게 줄어들며, 백플립 같은 고난도 기술도 거뜬히 성공합니다.",
+            "evidence": "Table 1, page 7",
+            "videoStart": -1,
+            "caption": "추적 오차 대폭 감소",
+            "visualSteps": [
+              "노후 로봇 성능 평가",
+              "고난도 동작 성공"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "복잡한 미지의 하드웨어 마모나 극단적인 비선형 동역학 변화에서는 추가적인 미세조정이 필요할 수 있으며, 실제 로봇의 센서 노이즈나 상태 추정 오차에 따라 적응 속도와 안정성이 일부 영향을 받을 수 있다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 1,
+            "x": 0.10272221783407373,
+            "y": 0.07042830881446299,
+            "width": 0.7945793500912735,
+            "height": 0.22629895836415917,
+            "label": "Figure 1"
+          },
+          {
+            "page": 3,
+            "x": 0.10634504580030255,
+            "y": 0.08579691491945825,
+            "width": 0.7706342086293339,
+            "height": 0.14380975203080612,
+            "label": "Figure 2"
+          },
+          {
+            "page": 6,
+            "x": 0.10272221783407373,
+            "y": 0.07042682532108191,
+            "width": 0.7945746627508425,
+            "height": 0.35380800805910667,
+            "label": "Figure 3"
+          },
+          {
+            "page": 7,
+            "x": 0.10272221783407373,
+            "y": 0.3318322692254577,
+            "width": 0.7945644902248009,
+            "height": 0.1823204888237847,
+            "label": "Table 2"
+          },
+          {
+            "page": 7,
+            "x": 0.10272221783407373,
+            "y": 0.3318322692254577,
+            "width": 0.7945644902248009,
+            "height": 0.1823204888237847,
+            "label": "Figure 4"
+          },
+          {
+            "page": 8,
+            "x": 0.10272221783407373,
+            "y": 0.0704286748712713,
+            "width": 0.7945875280043658,
+            "height": 0.2174349312830453,
+            "label": "Figure 5"
+          },
+          {
+            "page": 8,
+            "x": 0.10272221783407373,
+            "y": 0.3519393843833846,
+            "width": 0.7945874282737183,
+            "height": 0.20115403454713146,
+            "label": "Figure 6"
+          },
+          {
+            "page": 9,
+            "x": 0.10272221783407373,
+            "y": 0.0704274225716639,
+            "width": 0.7945874282737183,
+            "height": 0.2786407278041647,
+            "label": "Figure 7"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29047",
@@ -472,8 +3549,154 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29047v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "병원 지하의 무법자? 수술실 밖 로보틱스 연구",
+        "summary": "수술실 로봇은 크게 발전한 반면, 의료 기구 재처리를 담당하는 중앙공급실(SPD)은 여전히 수작업과 높은 신체적 부담에 의존하고 있어 로봇 자동화 연구가 절실하다는 내러티브 리뷰 논문이다.",
+        "tags": [
+          "Sterile Processing",
+          "Medical Robotics",
+          "Surgical Instruments",
+          "Decontamination",
+          "Tray Assembly"
+        ],
+        "segments": [
+          {
+            "heading": "수술실 뒤편의 과제",
+            "narration": "수술실 로봇은 날로 발전하는데, 지하의 소독실은 왜 아직도 100% 수작업일까요?",
+            "evidence": "Section I-B, Page 3",
+            "videoStart": -1,
+            "caption": "수술실과 대조되는 중앙공급실",
+            "visualSteps": [
+              "수술실 로봇 대비 수작업 환경 대비"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "오염 제거와 위생 설계의 딜레마",
+            "narration": "복잡한 수술 기구는 세척 후에도 오염물이 남기 쉽고 로봇 그리퍼 자체도 오염될 수 있어 위생 설계가 필수적입니다.",
+            "evidence": "Section II, Page 5",
+            "videoStart": -1,
+            "caption": "로봇 그리퍼 오염 제거 검증",
+            "visualSteps": [
+              "세척 후 잔류 단백질 측정",
+              "회전 관절과 병진 운동 비교"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "인식과 파지의 한계",
+            "narration": "반사면이 많은 도구와 복잡한 엉킴 속에서 기구를 안정적으로 잡고 해제하는 정밀 파지 기술은 여전히 큰 도전 과제입니다.",
+            "evidence": "Section III-B, Page 8",
+            "videoStart": -1,
+            "caption": "다중 로봇을 활용한 기구 파지",
+            "visualSteps": [
+              "흡착 및 협동 파지",
+              "가위형 기구 잠금 해제"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "통합 자동화를 향한 길",
+            "narration": "이동 로봇부터 트레이 조립까지, 전 주기 자동화를 통해 작업자의 부담을 줄이고 환자 안전을 지켜야 합니다.",
+            "evidence": "Section V-A, Page 14",
+            "videoStart": -1,
+            "caption": "전 주기 중앙공급실 자동화",
+            "visualSteps": [
+              "이동 로봇 연동",
+              "자율형 트레이 조립"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "이 논문은 개별 기술 중심의 연구를 종합한 내러티브 리뷰로, 실제 병원 환경에서의 전 주기 통합 검증과 다중 모달 센서 기반의 오염 감지 등은 여전히 해결해야 할 과제로 남아 있다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 1,
+            "x": 0.06693464166977826,
+            "y": 0.06069525323732935,
+            "width": 0.8661438000747581,
+            "height": 0.10083128225923789,
+            "label": "Figure 1"
+          },
+          {
+            "page": 1,
+            "x": 0.06693464166977826,
+            "y": 0.48602294921875,
+            "width": 0.4363702325259938,
+            "height": 0.1957674893465909,
+            "label": "Figure 2"
+          },
+          {
+            "page": 1,
+            "x": 0.4966960732453789,
+            "y": 0.5756772744535196,
+            "width": 0.4363616245244843,
+            "height": 0.21978613342901673,
+            "label": "Figure 3"
+          },
+          {
+            "page": 2,
+            "x": 0.06693464166977826,
+            "y": 0.21210483589557685,
+            "width": 0.436361954882254,
+            "height": 0.25211361201122556,
+            "label": "Figure 4"
+          },
+          {
+            "page": 2,
+            "x": 0.4966960732453789,
+            "y": 0.5804624461164378,
+            "width": 0.436373093548943,
+            "height": 0.2270703556561711,
+            "label": "Figure 5"
+          },
+          {
+            "page": 7,
+            "x": 0.4966960732453789,
+            "y": 0.06069410690153488,
+            "width": 0.4363599291034773,
+            "height": 0.20535890983812738,
+            "label": "Figure 6"
+          },
+          {
+            "page": 8,
+            "x": 0.06693464166977826,
+            "y": 0.060687440814393936,
+            "width": 0.43636684168397993,
+            "height": 0.49936306115352747,
+            "label": "Figure 7"
+          },
+          {
+            "page": 9,
+            "x": 0.06693464166977826,
+            "y": 0.12153086036142677,
+            "width": 0.43637242660023806,
+            "height": 0.14530243536438606,
+            "label": "Figure 8"
+          },
+          {
+            "page": 11,
+            "x": 0.06693464166977826,
+            "y": 0.06069516653966422,
+            "width": 0.436360458922542,
+            "height": 0.2340119294445924,
+            "label": "Figure 9"
+          },
+          {
+            "page": 11,
+            "x": 0.08744771496143217,
+            "y": 0.3259261930831755,
+            "width": 0.395342963972902,
+            "height": 0.1820939959901752,
+            "label": "Figure 10"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29037",
@@ -491,8 +3714,138 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29037v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "디노이징 없이 한 번에 행동을 예측하는 DirectAct",
+        "summary": "로봇 행동 생성 모델에서 반복적인 디노이징 과정 없이 단 한 번의 순방향 연산으로 행동 청크를 예측하는 DirectAct를 소개하며, 성능 저하 없이 연산 속도를 대폭 향상시킨 연구입니다.",
+        "tags": [
+          "DirectAct",
+          "Flow Matching",
+          "Robot Policy",
+          "Action Generation"
+        ],
+        "segments": [
+          {
+            "heading": "로봇 행동 생성의 연산 속도 개선 필요성",
+            "narration": "로봇 정책 모델은 매번 수십 번의 디노이징을 거쳐 행동을 만들죠. 정말 이 복잡한 과정이 꼭 필요할까요?",
+            "evidence": "Section 1, page 2",
+            "videoStart": -1,
+            "caption": "반복적인 디노이징 과연 필수적일까?",
+            "visualSteps": [
+              "반복적 디노이징 흐름",
+              "연산 지연 확인"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "DirectAct의 핵심 원리",
+            "narration": "DirectAct는 노이즈 입력을 없애고, 고정된 제로 임베딩에서 단 한 번의 순방향 연산으로 전체 행동 청크를 직접 예측합니다.",
+            "evidence": "Figure 1, page 1",
+            "videoStart": -1,
+            "caption": "단 한 번의 순방향으로 행동 청크 직접 예측",
+            "visualSteps": [
+              "제로 콘텐츠 설정",
+              "단일 순방향 예측"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "시뮬레이션 및 실제 로봇 성능 결과",
+            "narration": "로보트윈과 리베로 벤치마크에서 기존 열 단계 플로우 매칭과 맞먹는 성공률을 기록하면서도, 행동 전문가는 최대 9배 이상 빨라졌습니다.",
+            "evidence": "Table 1 and 2, page 5",
+            "videoStart": -1,
+            "caption": "성공률 유지하며 연산 속도 9배 이상 향상",
+            "visualSteps": [
+              "성공률 비교 그래프",
+              "속도 향상 수치 확인"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "결론 및 한계점",
+            "narration": "반복적 디노이징 없이도 강력한 제어 성능을 낼 수 있습니다. 복잡한 장기 조작이나 대규모 사전 학습 확장성은 앞으로의 과제로 남겨져 있습니다.",
+            "evidence": "Section 5, page 10",
+            "videoStart": -1,
+            "caption": "디노이징 없이도 뛰어난 제어 성능 달성",
+            "visualSteps": [
+              "핵심 성과 요약",
+              "향후 연구 과제"
+            ],
+            "visualType": "flow"
+          }
+        ],
+        "limitations": "Fast-WAM 및 파이 스타일 VLA 아키텍처와 시뮬레이션 및 4가지 실제 프랑카 로봇 작업에 한정되어 있으며, 대규모 로봇 사전 학습이나 복잡한 장기 조작으로의 확장성은 아직 검증이 필요합니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.09932535458234401,
+            "y": 0.19554251853865806,
+            "width": 0.8136143777884689,
+            "height": 0.29654687823671283,
+            "label": "Figure 1"
+          },
+          {
+            "page": 2,
+            "x": 0.10457516339869281,
+            "y": 0.07171571134316801,
+            "width": 0.7908496732026143,
+            "height": 0.21523649042302911,
+            "label": "Figure 2"
+          },
+          {
+            "page": 4,
+            "x": 0.12751443401660795,
+            "y": 0.07171524895562066,
+            "width": 0.7449869143417458,
+            "height": 0.1541910267839528,
+            "label": "Figure 3"
+          },
+          {
+            "page": 7,
+            "x": 0.13134359222611572,
+            "y": 0.07171522968947286,
+            "width": 0.7373257057339537,
+            "height": 0.5130890354965673,
+            "label": "Figure 5"
+          },
+          {
+            "page": 13,
+            "x": 0.10457516339869281,
+            "y": 0.11555862426757812,
+            "width": 0.7908496732026143,
+            "height": 0.13764520124955612,
+            "label": "Figure 6"
+          },
+          {
+            "page": 20,
+            "x": 0.14709313087214052,
+            "y": 0.5717074461657592,
+            "width": 0.8270211811938317,
+            "height": 0.24154462718000316,
+            "label": "Figure 7"
+          },
+          {
+            "page": 22,
+            "x": 0.12751474567488127,
+            "y": 0.27608466870857007,
+            "width": 0.7449711444331151,
+            "height": 0.5733289622297191,
+            "label": "Figure 8"
+          },
+          {
+            "page": 24,
+            "x": 0.10839780171712239,
+            "y": 0.15536398839468907,
+            "width": 0.7832021650925182,
+            "height": 0.2772939662740688,
+            "label": "Figure 9"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.29012",
@@ -510,8 +3863,106 @@
       "pdfURL": "https://arxiv.org/pdf/2612.29012v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "기존 스테레오 추정기를 위한 가벼운 인과적 후처리 정제 모듈",
+        "summary": "내시경 수술 로봇의 스테레오 영상 추정 결과를 인과적으로 정제하는 소형 플러그앤플레이 모듈 TETHER를 소개합니다. 기존 추정기를 동결한 채 모션 정렬된 과거 히스토리와 블렌딩하여 프레임 간 기하학적 일관성을 높입니다.",
+        "tags": [
+          "스테레오 매칭",
+          "수술 로봇",
+          "깊이 추정",
+          "인과적 정제"
+        ],
+        "segments": [
+          {
+            "heading": "수술 로봇 스테레오 추정의 한계",
+            "narration": "내시경 수술 중에는 빛 반사나 도구 가림 때문에 매 프레임 깊이 추정이 흔들리기 쉽습니다.",
+            "evidence": "Abstract, Page 1",
+            "videoStart": -1,
+            "caption": "프레임마다 흔들리는 수술 영상",
+            "visualSteps": [
+              "수술 영상 입력",
+              "프레임별 오차 발생"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "TETHER 구조와 작동 방식",
+            "narration": "테더는 기존 추정기를 그대로 둔 채, 광학 흐름으로 정렬된 과거 메모리를 결합해 픽셀 단위 가중치를 예측합니다.",
+            "evidence": "Section III-A, Page 2",
+            "videoStart": -1,
+            "caption": "동결된 추정기와 테더 모듈",
+            "visualSteps": [
+              "입력 디스패리티 추출",
+              "광학 흐름 메모리 정렬"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "유연한 전이 성능과 정확도 향상",
+            "narration": "학습에 쓰지 않은 모델을 포함해 다양한 스테레오 추정기에 붙여도 오차가 줄어드는 강력한 범용성을 보여줍니다.",
+            "evidence": "Section V-A, Page 5",
+            "videoStart": -1,
+            "caption": "모든 평가 모델에서 오차 감소",
+            "visualSteps": [
+              "다양한 백본 적용",
+              "정제된 깊이 출력"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "안정적인 반복 주기와 한계점",
+            "narration": "주기적인 재고정으로 오차 누적을 막지만, 완벽한 불확실성 추정에는 한계가 있어 신중한 적용이 필요합니다.",
+            "evidence": "Section III-E, Page 3",
+            "videoStart": -1,
+            "caption": "재고정을 통한 안정화",
+            "visualSteps": [
+              "주기적 앵어링",
+              "최종 융합 결과 산출"
+            ],
+            "visualType": "contact"
+          }
+        ],
+        "limitations": "단일 외부 도메인 평가에 국한되어 있으며, 다운스트림 로봇 제어와의 연동이나 환자 안전 및 임상적 이점은 직접 평가하지 않았습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.5556617686951083,
+            "y": 0.19678975114918718,
+            "width": 0.36829271503523286,
+            "height": 0.08107391511551057,
+            "label": "Figure 1"
+          },
+          {
+            "page": 2,
+            "x": 0.15352984659032884,
+            "y": 0.05699005030622386,
+            "width": 0.7692200903799019,
+            "height": 0.2537173695034451,
+            "label": "Figure 2"
+          },
+          {
+            "page": 5,
+            "x": 0.07516339869281045,
+            "y": 0.053132567742858273,
+            "width": 0.8496732026143791,
+            "height": 0.22702018660728376,
+            "label": "Figure 3"
+          },
+          {
+            "page": 6,
+            "x": 0.4986928304036458,
+            "y": 0.05313118058021622,
+            "width": 0.42614785986008985,
+            "height": 0.2455998430348406,
+            "label": "Figure 4"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.28983",
@@ -527,10 +3978,109 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.28983v1",
       "pdfURL": "https://arxiv.org/pdf/2612.28983v1",
-      "projectURL": null,
+      "projectURL": "https://zoushilong1024.github.io/Pelican-Sim2.0/",
       "media": null,
-      "analysis": null,
-      "status": "pending"
+      "analysis": {
+        "titleKO": "펠리컨-심 2.0: 오픈월드 로봇 상호작용을 위한 통합 월드 모델 시뮬레이터",
+        "summary": "펠리컨-심 2.0은 보행 이동과 팔 파지 동작을 시각적 행동 비디오로 통일하고 삼중 스트림 디퓨전 트랜스포머를 통해 동조시켜 오픈월드 환경을 시뮬레이션하는 통합 월드 모델입니다.",
+        "tags": [
+          "Pelican-Sim 2.0",
+          "World Model",
+          "Embodied AI",
+          "Tri-stream DiT",
+          "Agentic Keyframe Memory"
+        ],
+        "segments": [
+          {
+            "heading": "오픈월드 시뮬레이션의 한계",
+            "narration": "로봇 학습을 위한 실제 환경 데이터 수집은 너무 비싸고 오래 걸리죠. 제너레이티브 월드 모델이 대안이지만, 이동과 조작을 동시에 다루기는 여전히 어렵습니다.",
+            "evidence": "Section 1, page 1",
+            "videoStart": -1,
+            "caption": "비용이 많이 드는 실제 환경 로봇 수집",
+            "visualSteps": [
+              "실제 환경 로봇 작동",
+              "데이터 수집 비용 문제"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "삼중 스트림 구조와 구성 가능 제어",
+            "narration": "펠리컨 심 이점 영오는 로봇의 전역 이동 경로와 팔의 파지 동작을 비디오 형태로 일치시켰어요. 삼중 스트림 디퓨전 트랜스포머가 두 동작의 결합된 결과를 동시에 예측합니다.",
+            "evidence": "Section 3.1, page 4",
+            "videoStart": -1,
+            "caption": "이동과 파지 동작을 연결하는 시각적 행동 비디오",
+            "visualSteps": [
+              "웨이포인트 및 파지 비디오 인코딩",
+              "삼중 스트림 트랜스포머 연동"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "점진적 학습과 에이전틱 메모리",
+            "narration": "시각 동역학부터 개별 행동, 그리고 모바일 매니퓰레이션까지 삼단계로 점진 학습합니다. 특히 에이전틱 키프레임 메모리를 통해 로봇이 오래전에 본 장소와 물체 상태를 정확히 찾아냅니다.",
+            "evidence": "Section 3.4 & 3.5, page 7-8",
+            "videoStart": -1,
+            "caption": "키프레임 메모리로 장기 일관성 유지",
+            "visualSteps": [
+              "삼단계 점진적 학습 수행",
+              "과거 키프레임 검색 및 통합"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "성능 검증 결과",
+            "narration": "월드오라클 벤치마크 평가에서 기존 최고 모델들보다 싱글뷰 평균 점수가 최대 십 점 이상 높았습니다. 네 개 주요 벤치마크 모든 지표에서 독보적인 성능을 보여줍니다.",
+            "evidence": "Section 4.2, page 9",
+            "videoStart": -1,
+            "caption": "주요 벤치마크 압도적 성능 달성",
+            "visualSteps": [
+              "월드오라클 벤치마크 비교",
+              "최고 성능 기록 확인"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "학습된 시각 시뮬레이터 특성상 정확한 물리적 상태 전이나 충돌 없는 실행 가능 경로를 완벽히 보장하지는 않으며 향후 실제 환경 전이와 미지의 구성에 대한 검증이 필요합니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 4,
+            "x": 0.06751258937187765,
+            "y": 0.08796878695121176,
+            "width": 0.8649590185365261,
+            "height": 0.26963198169924063,
+            "label": "Figure 2"
+          },
+          {
+            "page": 9,
+            "x": 0.06751276239435632,
+            "y": 0.32842059383510785,
+            "width": 0.8649677657840589,
+            "height": 0.0558018305109223,
+            "label": "Table 3"
+          },
+          {
+            "page": 10,
+            "x": 0.06751276239435632,
+            "y": 0.2645903773987884,
+            "width": 0.8649677657840589,
+            "height": 0.05095084099598609,
+            "label": "Table 4"
+          },
+          {
+            "page": 10,
+            "x": 0.06751276239435632,
+            "y": 0.7283896807821293,
+            "width": 0.8649677657840589,
+            "height": 0.042695609520002356,
+            "label": "Table 5"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.28982",
@@ -545,10 +4095,129 @@
       "announceType": "api",
       "arxivURL": "https://arxiv.org/abs/2612.28982v1",
       "pdfURL": "https://arxiv.org/pdf/2612.28982v1",
-      "projectURL": null,
-      "media": null,
-      "analysis": null,
-      "status": "pending"
+      "projectURL": "https://chaoyuefei.github.io/gmrm/",
+      "media": {
+        "kind": "direct",
+        "url": "https://chaoyuefei.github.io/gmrm/images/gmin0.3-cleaned-uniform.mp4",
+        "youtubeID": null,
+        "sourceURL": "https://chaoyuefei.github.io/gmrm/"
+      },
+      "analysis": {
+        "titleKO": "로봇 충돌 안전성 평가의 함정, 반사 질량 제대로 계산하기",
+        "summary": "로봇 충돌 안전 평가에서 쓰이는 평균 반사 질량은 도달 불가능한 방향 때문에 발산하는 문제가 있습니다. 연구팀은 도달 가능한 부분 공간에서만 평균을 내는 일반화된 평균 반사 질량 GMRM을 제안하여 특이점에서도 유한한 값을 유지하고 실제 충돌 힘을 효과적으로 줄일 수 있음을 입증했습니다.",
+        "tags": [
+          "로보틱스",
+          "충돌 안전성",
+          "동역학",
+          "반사 질량"
+        ],
+        "segments": [
+          {
+            "heading": "기존 반사 질량의 한계",
+            "narration": "로봇 충돌 안전을 평가할 때 쓰는 평균 반사 질량은 모든 방향을 평균내다 보니 도달할 수 없는 방향 때문에 값이 무한대로 발산하는 문제가 있어요.",
+            "evidence": "Section I, page 1",
+            "videoStart": -1,
+            "caption": "발산하는 평균 반사 질량",
+            "visualSteps": [
+              "전체 공간 평균",
+              "도달 불가능 방향"
+            ],
+            "visualType": "perception"
+          },
+          {
+            "heading": "GMRM 제안",
+            "narration": "연구팀은 로봇이 실제로 도달할 수 있는 부분 공간에서만 평균을 구하는 일반화된 평균 반사 질량 GMRM을 새롭게 제안했습니다.",
+            "evidence": "Section III-C, page 4",
+            "videoStart": -1,
+            "caption": "도달 가능 공간 기반 GMRM",
+            "visualSteps": [
+              "부분 공간 정의",
+              "유한한 값 산출"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "특이점에서의 검증",
+            "narration": "스카라 로봇의 특이 구성을 보면 기존 방식은 발산하지만 GMRM은 일점오 킬로그램 수준의 안정적이고 유한한 값을 정확하게 보여줍니다.",
+            "evidence": "Section IV-A, page 5",
+            "videoStart": -1,
+            "caption": "특이점에서도 유한한 GMRM",
+            "visualSteps": [
+              "스카라 로봇 구성",
+              "수치 비교 검증"
+            ],
+            "visualType": "contact"
+          },
+          {
+            "heading": "실제 충돌 실험",
+            "narration": "팬다 로봇 제어 실험 결과 GMRM을 최소화한 자세가 충돌 시 발생하는 힘을 실제로 더 낮추는 것으로 나타났습니다.",
+            "evidence": "Section IV-C, page 7",
+            "videoStart": 0,
+            "caption": "충돌 힘 감소 효과 입증",
+            "visualSteps": [
+              "로봇 궤적 제어",
+              "충돌력 측정"
+            ],
+            "visualType": "locomotion"
+          }
+        ],
+        "limitations": "제안된 GMRM은 도달 가능한 부분 공간에서의 관성 거동을 잘 요약하지만 임의의 접촉 시나리오나 접촉 속도, 제어기 거동까지 완전히 예측하기는 어렵습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": true,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.523734448002834,
+            "y": 0.23465954173694958,
+            "width": 0.3855688057693781,
+            "height": 0.16304769419660473,
+            "label": "Figure 1"
+          },
+          {
+            "page": 2,
+            "x": 0.17831731310077742,
+            "y": 0.060692700472745026,
+            "width": 0.7035869398927377,
+            "height": 0.19192930664679017,
+            "label": "Figure 2"
+          },
+          {
+            "page": 4,
+            "x": 0.0874477087282667,
+            "y": 0.2888426347212358,
+            "width": 0.39535344192405153,
+            "height": 0.20200964417120423,
+            "label": "Figure 4"
+          },
+          {
+            "page": 5,
+            "x": 0.08744771496143217,
+            "y": 0.060687363749802714,
+            "width": 0.3949214523913814,
+            "height": 0.39891167842980585,
+            "label": "Figure 6"
+          },
+          {
+            "page": 6,
+            "x": 0.12219638450472962,
+            "y": 0.2680863274468316,
+            "width": 0.32660379596785005,
+            "height": 0.20711220635308158,
+            "label": "Figure 7"
+          },
+          {
+            "page": 7,
+            "x": 0.0874477087282667,
+            "y": 0.06069295093266651,
+            "width": 0.39535344192405153,
+            "height": 0.21040047539605033,
+            "label": "Figure 8"
+          }
+        ]
+      },
+      "status": "ready",
+      "discovered": true
     },
     {
       "id": "2612.28978",
@@ -566,69 +4235,69 @@
       "projectURL": null,
       "media": null,
       "analysis": {
-        "titleKO": "시각만으론 부족해! 힘 센서 통합을 위한 로봇 벤치마크 ForceLab",
-        "summary": "ForceLab은 4가지 상호작용 카테고리와 8개의 태스크를 포함하는 시뮬레이션 벤치마크로, 다중 시점 힘/토크 이력과 MoE 융합을 통해 접촉 밀도가 높은 조작 작업에서 로봇의 성공률과 접촉 제어 품질을 극적으로 향상시킵니다.",
+        "titleKO": "포스랩: 접촉 중심 조작을 위한 힘 통합 벤치마크",
+        "summary": "접촉이 많은 조작 작업에서 시각 정보만으로는 한계가 있어 힘과 토크 피드백을 통합하는 시뮬레이션 벤치마크인 ForceLab을 소개하고, 혼합 전문가 융합과 다중 스텝 힘 입력이 로봇의 작업 성공률과 접촉 제어 품질을 크게 향상시킴을 입증합니다.",
         "tags": [
           "ForceLab",
-          "Contact-Rich Manipulation",
-          "Force/Torque Feedback",
-          "Diffusion Policy",
-          "GR00T N1.7"
+          "접촉 조작",
+          "힘 토크 피드백",
+          "벤치마크",
+          "확산 정책"
         ],
         "segments": [
           {
-            "heading": "시각 조작의 한계와 ForceLab",
-            "narration": "로봇이 물체를 꽉 쥐거나 닦을 때, 눈으로만 보면 얼마나 힘을 주는지 알기 어렵죠? 연구진은 힘 센서 통합을 평가하는 벤치마크 ForceLab을 제안합니다.",
+            "heading": "접촉 조작의 한계와 포스랩",
+            "narration": "로봇이 물체를 쥐고 조립할 때 눈으로만 보면 얼마나 힘을 주는지 알기 어려워요. 그래서 힘과 토크 피드백을 체계적으로 비교할 수 있는 벤치마크 포스랩이 나왔습니다.",
             "evidence": "Section I, page 1",
             "videoStart": -1,
-            "caption": "시각만으로는 부족한 접촉 제어",
+            "caption": "눈만으로는 부족한 접촉 조작",
             "visualSteps": [
-              "시각 정보의 한계 분석",
-              "힘 센서 피드백 필요성"
+              "작업 환경 관찰",
+              "힘 센서 장착"
             ],
             "visualType": "perception"
           },
           {
-            "heading": "8가지 핵심 태스크와 벤치마크",
-            "narration": "안정적인 파스부터 제약 조립, 슬라이딩까지 총 8개 태스크를 동일한 조건에서 비교할 수 있어요.",
-            "evidence": "Section III-A, page 4",
+            "heading": "다양한 작업과 융합 구조",
+            "narration": "안정적인 파지부터 정밀한 조립까지 여덟 가지 작업 환경을 제공해요. 여러 힘 인코딩과 융합 방식 중 혼합 전문가 융합 구조가 가장 뛰어난 성능을 보여주었습니다.",
+            "evidence": "Figure 1, page 2",
             "videoStart": -1,
-            "caption": "4개 카테고리 8개의 다채로운 태스크",
+            "caption": "여덟 가지 세부 조작 작업",
             "visualSteps": [
-              "안정적 파지 및 조립",
-              "다양한 접촉 환경 구성"
-            ],
-            "visualType": "locomotion"
-          },
-          {
-            "heading": "MoE 융합과 다중 단계 힘 입력",
-            "narration": "다양한 융합 방식 중 전문가 혼합 모듈인 MoE 융합과 과거 힘 이력을 함께 사용하는 방식이 가장 뛰어난 성능을 보였습니다.",
-            "evidence": "Section IV-B, page 5",
-            "videoStart": -1,
-            "caption": "MoE 융합과 힘 이력 활용",
-            "visualSteps": [
-              "MoE 융합 구조 적용",
-              "다중 단계 힘 이력 입력"
+              "작업 분류",
+              "혼합 전문가 구조"
             ],
             "visualType": "flow"
           },
           {
-            "heading": "성공률과 접촉 품질의 대폭 향상",
-            "narration": "확인해보니 확연한 차이가 납니다. 확산 정책과 VLA 모델 모두 평균 성공률이 20% 이상 크게 올랐어요.",
-            "evidence": "Section V-D, page 7",
+            "heading": "힘 이력 활용의 효과",
+            "narration": "단순히 현재 힘만 보는 것보다 연속된 과거의 힘 이력을 함께 입력하는 것이 훨씬 유리합니다. 다중 스텝 힘 입력을 쓰면 평균 성공률이 십일 퍼센트 이상 껑충 뛰거든요.",
+            "evidence": "Section V-C, page 7",
             "videoStart": -1,
-            "caption": "두드러진 성공률 및 안전성 향상",
+            "caption": "과거 힘 이력의 중요성",
             "visualSteps": [
-              "베이스라인 대비 성공률 비교",
-              "접촉 프로세스 진단 지표 향상"
+              "시계열 힘 데이터 수집",
+              "다중 스텝 입력 적용"
             ],
             "visualType": "contact"
+          },
+          {
+            "heading": "성능 향상과 안전성 검증",
+            "narration": "확산 정책과 비전 언어 액션 모델 모두에 적용해본 결과, 힘 피드백을 더했을 때 성공률이 수십 퍼센트씩 크게 올랐고 부품 파손이나 과도한 힘도 확실히 줄어들었습니다.",
+            "evidence": "Table III and Table IV, page 7",
+            "videoStart": -1,
+            "caption": "성공률 향상과 파손 감소",
+            "visualSteps": [
+              "정책 모델 평가",
+              "접촉 품질 진단"
+            ],
+            "visualType": "flow"
           }
         ],
-        "limitations": "본 벤치마크는 시뮬레이션 환경을 기반으로 평가되었으며, 향후 실제 로봇 간의 전송 및 센서 노이즈, 통신 지연에 대한 추가 검증이 필요합니다.",
+        "limitations": "이 연구는 시뮬레이션 환경 기반의 벤치마크이므로 향후 실제 로봇 간의 전송과 센서 노이즈 및 통신 지연에 대한 검증이 추가로 필요합니다.",
         "basis": "PDF",
         "videoAnalyzed": false,
-        "shortsVersion": 2,
+        "shortsVersion": 3,
         "figures": [
           {
             "page": 1,
