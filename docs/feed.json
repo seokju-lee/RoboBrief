@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T11:25:14.539723+00:00",
+  "updatedAt": "2026-12-20T15:10:33.308309+00:00",
   "papers": [
     {
       "id": "2612.29441",
@@ -174,7 +174,14 @@
             "height": 0.16890712699504815,
             "label": "Figure 12"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          11.875,
+          25.75,
+          38.5833
+        ],
+        "videoPath": "videos/2612.29441-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -292,7 +299,14 @@
             "height": 0.19009420606825086,
             "label": "Figure 7"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          8.875,
+          20.75,
+          31.4583
+        ],
+        "videoPath": "videos/2612.29429-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -418,7 +432,13 @@
             "height": 0.2634809860075363,
             "label": "Figure 6"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          11.125,
+          24.125
+        ],
+        "videoPath": "videos/2612.29411-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -616,10 +636,17 @@
             "height": 0.22021291002750132,
             "label": "Figure 13"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          13.6667,
+          27.6667
+        ],
+        "videoPath": "videos/2612.29375-v6.mp4"
       },
       "status": "ready",
-      "discovered": true
+      "discovered": true,
+      "projectMediaRechecked": true
     },
     {
       "id": "2612.29367",
@@ -761,7 +788,14 @@
             "height": 0.0930521415941643,
             "label": "Table 5"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          10.625,
+          18.875,
+          28.9583
+        ],
+        "videoPath": "videos/2612.29367-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -998,7 +1032,13 @@
             "height": 0.2449879747933922,
             "label": "Figure 19"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          9.5,
+          17.5
+        ],
+        "videoPath": "videos/2612.29351-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -1164,7 +1204,13 @@
             "height": 0.044102312338472616,
             "label": "Table 9"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          5.375,
+          12.0
+        ],
+        "videoPath": "videos/2612.29342-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -1357,7 +1403,14 @@
             "height": 0.10756953075678662,
             "label": "Figure 14"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          10.0833,
+          18.0417,
+          28.25
+        ],
+        "videoPath": "videos/2612.29337-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -1458,7 +1511,14 @@
             "height": 0.23206452649049084,
             "label": "Figure 2"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          7.875,
+          16.0,
+          26.8333
+        ],
+        "videoPath": "videos/2612.29333-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -1611,7 +1671,14 @@
             "height": 0.2202080235336766,
             "label": "Figure 8"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          8.875,
+          19.2083,
+          28.3333
+        ],
+        "videoPath": "videos/2612.29330-v6.mp4"
       },
       "status": "ready",
       "discovered": true,
@@ -1764,7 +1831,14 @@
             "height": 0.43081058461774024,
             "label": "Figure 8"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          8.5833,
+          18.7917,
+          27.0417
+        ],
+        "videoPath": "videos/2612.29296-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -1909,7 +1983,14 @@
             "height": 0.22851455820650934,
             "label": "Figure 6"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          7.4167,
+          15.375,
+          21.375
+        ],
+        "videoPath": "videos/2612.29272-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -2072,7 +2153,14 @@
             "height": 0.16692836838539202,
             "label": "Figure 9"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          8.2917,
+          19.125,
+          26.1667
+        ],
+        "videoPath": "videos/2612.29267-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -2259,7 +2347,14 @@
             "height": 0.16029142129300822,
             "label": "Figure 7"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          10.3333,
+          19.7083,
+          27.2917
+        ],
+        "videoPath": "videos/2612.29261-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -2400,7 +2495,14 @@
             "height": 0.16212702279139046,
             "label": "Table 14"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          8.5833,
+          17.2083,
+          25.75
+        ],
+        "videoPath": "videos/2612.29249-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -2543,7 +2645,15 @@
             "height": 0.14547307563550543,
             "label": "Figure 4"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          8.1667,
+          18.75,
+          30.0,
+          40.125
+        ],
+        "videoPath": "videos/2612.29206-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -2661,7 +2771,14 @@
             "height": 0.17545465026238952,
             "label": "Figure 3"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          9.7917,
+          22.0,
+          33.8333
+        ],
+        "videoPath": "videos/2612.29191-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -2786,7 +2903,14 @@
             "height": 0.5047290686405066,
             "label": "Figure 6"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          7.1667,
+          17.125,
+          27.4583
+        ],
+        "videoPath": "videos/2612.29177-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -2948,10 +3072,19 @@
             "height": 0.24753410647613833,
             "label": "Figure 7"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          7.6667,
+          15.375,
+          23.2083,
+          31.25
+        ],
+        "videoPath": "videos/2612.29142-v6.mp4"
       },
       "status": "ready",
-      "discovered": true
+      "discovered": true,
+      "projectMediaRechecked": true
     },
     {
       "id": "2612.29141",
@@ -3100,7 +3233,14 @@
             "height": 0.277224261351306,
             "label": "Figure 5"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          10.0,
+          19.4167,
+          29.4583
+        ],
+        "videoPath": "videos/2612.29141-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -3200,7 +3340,14 @@
             "height": 0.18723601524275962,
             "label": "Figure 2"
           }
-        ]
+        ],
+        "sceneStarts": [
+          0,
+          6.375,
+          13.875,
+          20.0
+        ],
+        "videoPath": "videos/2612.29101-v6.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -3345,7 +3492,14 @@
             "label": "Figure 5"
           }
         ],
-        "videoPath": "videos/2612.29099-v5.mp4"
+        "videoPath": "videos/2612.29099-v6.mp4",
+        "sceneStarts": [
+          0,
+          9.2083,
+          22.0417,
+          33.75,
+          44.0417
+        ]
       },
       "status": "ready",
       "discovered": true
@@ -3511,7 +3665,13 @@
             "label": "Figure 8"
           }
         ],
-        "videoPath": "videos/2612.29072-v5.mp4"
+        "videoPath": "videos/2612.29072-v6.mp4",
+        "sceneStarts": [
+          0,
+          13.7083,
+          25.1667,
+          38.75
+        ]
       },
       "status": "ready",
       "discovered": true
@@ -3660,10 +3820,17 @@
             "label": "Figure 7"
           }
         ],
-        "videoPath": "videos/2612.29055-v5.mp4"
+        "videoPath": "videos/2612.29055-v6.mp4",
+        "sceneStarts": [
+          0,
+          7.9583,
+          14.5833,
+          22.7083
+        ]
       },
       "status": "ready",
-      "discovered": true
+      "discovered": true,
+      "projectMediaRechecked": true
     },
     {
       "id": "2612.29047",
@@ -3825,7 +3992,13 @@
             "label": "Figure 10"
           }
         ],
-        "videoPath": "videos/2612.29047-v5.mp4"
+        "videoPath": "videos/2612.29047-v6.mp4",
+        "sceneStarts": [
+          0,
+          7.0833,
+          15.6667,
+          24.8333
+        ]
       },
       "status": "ready",
       "discovered": true
@@ -3975,7 +4148,13 @@
             "label": "Figure 9"
           }
         ],
-        "videoPath": "videos/2612.29037-v5.mp4"
+        "videoPath": "videos/2612.29037-v6.mp4",
+        "sceneStarts": [
+          0,
+          8.7917,
+          19.0833,
+          29.9167
+        ]
       },
       "status": "ready",
       "discovered": true
@@ -4093,7 +4272,13 @@
             "label": "Figure 4"
           }
         ],
-        "videoPath": "videos/2612.29012-v5.mp4"
+        "videoPath": "videos/2612.29012-v6.mp4",
+        "sceneStarts": [
+          0,
+          6.7917,
+          15.4167,
+          23.0833
+        ]
       },
       "status": "ready",
       "discovered": true
@@ -4212,10 +4397,17 @@
             "label": "Table 5"
           }
         ],
-        "videoPath": "videos/2612.28983-v5.mp4"
+        "videoPath": "videos/2612.28983-v6.mp4",
+        "sceneStarts": [
+          0,
+          11.3333,
+          23.9167,
+          37.5417
+        ]
       },
       "status": "ready",
-      "discovered": true
+      "discovered": true,
+      "projectMediaRechecked": true
     },
     {
       "id": "2612.28982",
@@ -4350,7 +4542,13 @@
             "label": "Figure 8"
           }
         ],
-        "videoPath": "videos/2612.28982-v5.mp4"
+        "videoPath": "videos/2612.28982-v6.mp4",
+        "sceneStarts": [
+          0,
+          11.5,
+          22.8333,
+          33.8333
+        ]
       },
       "status": "ready",
       "discovered": true
@@ -4460,7 +4658,13 @@
             "label": "Figure 3"
           }
         ],
-        "videoPath": "videos/2612.28978-v5.mp4"
+        "videoPath": "videos/2612.28978-v6.mp4",
+        "sceneStarts": [
+          0,
+          13.0417,
+          25.5,
+          38.5
+        ]
       },
       "status": "ready",
       "discovered": true
