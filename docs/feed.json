@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T09:34:48.177755+00:00",
+  "updatedAt": "2026-12-20T09:56:18.065754+00:00",
   "papers": [
     {
       "id": "2612.29441",
@@ -565,8 +565,52 @@
       "pdfURL": "https://arxiv.org/pdf/2612.28978v1",
       "projectURL": null,
       "media": null,
-      "analysis": null,
-      "status": "pending",
+      "analysis": {
+        "titleKO": "ForceLab: 접촉 중심 조작에서 힘 통합 탐색을 위한 벤치마크",
+        "summary": "본 논문은 시각만으로 해결하기 어려운 접촉 중심 조작 작업을 위해 6축 힘/토크 피드백 통합 방식을 체계적으로 평가할 수 있는 시뮬레이션 벤치마크 'ForceLab'을 제안합니다. 4가지 상호작용 카테고리에 속하는 8개의 작업과 통일된 인터페이스를 제공하며, 혼합 전문가(MoE) 융합 구조와 다중 시점 힘 이력 입력이 정책 성공률과 물리적 접촉 제어 품질을 크게 향상시킴을 입증합니다.",
+        "tags": [
+          "Robotics",
+          "Benchmark",
+          "Force Integration",
+          "Manipulation"
+        ],
+        "segments": [
+          {
+            "heading": "연구 문제 및 배경",
+            "narration": "로봇이 물체를 조작할 때 시각 정보만으로는 삽입 시 끼임이나 과도한 누름 힘 등을 정확히 인지하기 어렵습니다. 기존 연구들은 다양한 힘 피드백 신호와 실험 설정으로 인해 힘 통합 방식에 따른 성능을 공정하게 비교하기 어려웠습니다.",
+            "evidence": "Page 1, Section I. INTRODUCTION",
+            "videoStart": -1
+          },
+          {
+            "heading": "ForceLab 벤치마크 설계",
+            "narration": "ForceLab은 ManiSkill 기반의 시뮬레이션 환경으로 안정적 파지, 접촉 감지 및 제어, 제약 조립, 지속적 미끄럼 접촉의 4가지 범주에 걸쳐 8개의 작업을 포함합니다. 모든 작업은 동일한 관찰 및 행동 인터페이스를 공유하며 작업별 접촉 공정 진단 지표를 함께 제공합니다.",
+            "evidence": "Page 3-4, Section III. FORCELAB BENCHMARK",
+            "videoStart": -1
+          },
+          {
+            "heading": "방법론 및 아키텍처",
+            "narration": "연구진은 확산 정책(Diffusion Policy)을 공통 백본으로 삼아 MLP 인코딩, 시간적 인코딩, 접촉 게이팅, 그리고 교차 모달 혼합 전문가(MoE) 융합 구조를 비교했습니다. 실험 결과, MoE 융합과 다중 시점 힘 이력 입력 조합이 가장 뛰어난 평균 성공률과 접촉 제어 성능을 보였습니다.",
+            "evidence": "Page 5-6, Section IV. POLICY DESIGN CHOICES 및 Table II",
+            "videoStart": -1
+          },
+          {
+            "heading": "정량 실험 및 성능 비교",
+            "narration": "8개 전체 작업에서 다중 시점 MoE 설정을 적용한 결과, 시각 전용 기준선 대비 Diffusion Policy는 24.38 percentage points, VLA 모델인 GR00T N1.7은 23.50 percentage points 평균 성공률이 향상되었습니다. 특히 시각적 모호성이 존재하는 작업과 제약 조립 작업에서 힘 피드백의 효과가 극대화되었습니다.",
+            "evidence": "Page 7, Section V. EXPERIMENTS D. Evaluation on VA and VLA Models 및 Table III",
+            "videoStart": -1
+          },
+          {
+            "heading": "신규성 범위 및 한계",
+            "narration": "본 연구는 힘 인코딩, 다중 모달 융합, 입력 이력 등 설계 요소를 통제된 조건에서 체계적으로 비교할 수 있는 표준화된 테스트베드를 제공합니다. 다만 시뮬레이션 환경 기반의 평가이므로 향후 실제 로봇 간의 전이 및 센서 노이즈 등에 대한 추가 검증이 필요합니다.",
+            "evidence": "Page 2, Section I. INTRODUCTION 및 Page 8, Section VI. CONCLUSION",
+            "videoStart": -1
+          }
+        ],
+        "limitations": "본 연구는 시뮬레이션 환경을 기반으로 검증되었으며, 실제 로봇 하드웨어로의 전이, 통신 지연, 센서 노이즈 영향 등에 대한 추가적인 물리 로봇 실험이 필요합니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false
+      },
+      "status": "ready",
       "discovered": true
     }
   ]
