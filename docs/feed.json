@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T10:58:54.082580+00:00",
+  "updatedAt": "2026-12-20T11:25:14.539723+00:00",
   "papers": [
     {
       "id": "2612.29441",
@@ -1483,10 +1483,138 @@
         "youtubeID": null,
         "sourceURL": "https://wkguo.github.io/SFEdit/"
       },
-      "analysis": null,
-      "status": "pending",
+      "analysis": {
+        "titleKO": "편집 가능한 흐름 정책 최적화 기법",
+        "summary": "온라인 강화학습에서 플로우 정책의 비효율성을 해결하기 위해, 밸류 개선 목적함수로부터 틸트와 트랜스포트를 동시에 유도하는 SFEdit 기법을 제안합니다. 단일 근접 연산자로 액터 학습 신호, 실행 행동, 부트스트랩 행동을 동시에 처리하며 iQAM 이산화를 통해 소수 스텝 학습의 성능 저하를 방지합니다.",
+        "tags": [
+          "Flow Policy",
+          "Reinforcement Learning",
+          "Optimal Transport",
+          "Robotic Manipulation"
+        ],
+        "segments": [
+          {
+            "heading": "서론",
+            "narration": "플로우 정책 기반 로봇 제어는 다중 모드 행동을 잘 표현하지만, 온라인 강화학습 시 데이터와 생성 비용이 큽니다.",
+            "evidence": "Section 1, page 2",
+            "videoStart": -1,
+            "caption": "플로우 정책 온라인 강화학습의 한계",
+            "visualSteps": [
+              "플로우 정책 모델 구조",
+              "온라인 강화학습 비용 분석"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "방법론",
+            "narration": "SFEdit는 단일 근접 정책 개선 목적함수에서 크리틱 틸트와 로컬 편집을 함께 유도하여 더 나은 행동 영역으로 유도합니다.",
+            "evidence": "Section 4.1, page 4",
+            "videoStart": -1,
+            "caption": "단일 목적함수로 틸트와 편집 동시 유도",
+            "visualSteps": [
+              "크리틱 틸트 영역 계산",
+              "근접 맵 기반 수정"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "구현",
+            "narration": "하나의 근접 연산자가 학습 신호와 실행 및 부트스트랩 행동을 동시에 제공하며, iQAM을 통해 이산화 오차를 줄입니다.",
+            "evidence": "Section 4.2, page 5",
+            "videoStart": -1,
+            "caption": "단일 연산자와 iQAM으로 학습 안정화",
+            "visualSteps": [
+              "근접 연산자 연산 수행",
+              "iQAM 이산화 적용"
+            ],
+            "visualType": "flow"
+          },
+          {
+            "heading": "실험 및 결과",
+            "narration": "오십 개 시뮬레이션 태스크와 실제 로봇 조작 태스크에서 기존 방법보다 높은 성공률을 달성했습니다.",
+            "evidence": "Section 5.2, page 7",
+            "videoStart": -1,
+            "caption": "시뮬레이션 및 실제 로봇 검증 결과",
+            "visualSteps": [
+              "시뮬레이션 성공률 비교",
+              "실제 로봇 조작 테스트"
+            ],
+            "visualType": "contact"
+          }
+        ],
+        "limitations": "이 분석은 고정된 크리틱과 정확한 최적화를 가정하므로 학습된 크리틱과 근사 모델 환경에서는 보상 비내림성이 보장되지 않으며, 사전 학습된 표현의 한계로 인해 본 적 없는 장면에 대한 적응이 제한될 수 있습니다.",
+        "basis": "PDF",
+        "videoAnalyzed": false,
+        "shortsVersion": 3,
+        "figures": [
+          {
+            "page": 0,
+            "x": 0.4725710800270629,
+            "y": 0.6977641558406329,
+            "width": 0.31367901571435863,
+            "height": 0.11385545826921559,
+            "label": "Figure 1"
+          },
+          {
+            "page": 7,
+            "x": 0.16339869281045752,
+            "y": 0.09325852056946417,
+            "width": 0.6731937882167841,
+            "height": 0.18490565906871448,
+            "label": "Figure 3"
+          },
+          {
+            "page": 7,
+            "x": 0.17633823319977404,
+            "y": 0.5216891356188842,
+            "width": 0.6473057690788718,
+            "height": 0.12598765980113635,
+            "label": "Table 1"
+          },
+          {
+            "page": 7,
+            "x": 0.17633823319977404,
+            "y": 0.5216891356188842,
+            "width": 0.6473057690788718,
+            "height": 0.12598765980113635,
+            "label": "Figure 4"
+          },
+          {
+            "page": 8,
+            "x": 0.20534749747880923,
+            "y": 0.09444611481945923,
+            "width": 0.6080313289866728,
+            "height": 0.19796888756029535,
+            "label": "Figure 5"
+          },
+          {
+            "page": 9,
+            "x": 0.18928103976779515,
+            "y": 0.09326006186128867,
+            "width": 0.6214335821812449,
+            "height": 0.15995961969549005,
+            "label": "Figure 6"
+          },
+          {
+            "page": 9,
+            "x": 0.23091978185317097,
+            "y": 0.41064861567333494,
+            "width": 0.554262497845818,
+            "height": 0.19958727287523675,
+            "label": "Figure 7"
+          },
+          {
+            "page": 19,
+            "x": 0.29280883190678614,
+            "y": 0.09325913708619397,
+            "width": 0.416024800219567,
+            "height": 0.2202080235336766,
+            "label": "Figure 8"
+          }
+        ]
+      },
+      "status": "ready",
       "discovered": true,
-      "lastError": "BadRequestError",
       "attempts": 1,
       "retryWithoutVideo": true
     },
@@ -3216,7 +3344,8 @@
             "height": 0.25314939864958175,
             "label": "Figure 5"
           }
-        ]
+        ],
+        "videoPath": "videos/2612.29099-v5.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -3381,7 +3510,8 @@
             "height": 0.12020708334566367,
             "label": "Figure 8"
           }
-        ]
+        ],
+        "videoPath": "videos/2612.29072-v5.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -3529,7 +3659,8 @@
             "height": 0.2786407278041647,
             "label": "Figure 7"
           }
-        ]
+        ],
+        "videoPath": "videos/2612.29055-v5.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -3693,7 +3824,8 @@
             "height": 0.1820939959901752,
             "label": "Figure 10"
           }
-        ]
+        ],
+        "videoPath": "videos/2612.29047-v5.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -3842,7 +3974,8 @@
             "height": 0.2772939662740688,
             "label": "Figure 9"
           }
-        ]
+        ],
+        "videoPath": "videos/2612.29037-v5.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -3959,7 +4092,8 @@
             "height": 0.2455998430348406,
             "label": "Figure 4"
           }
-        ]
+        ],
+        "videoPath": "videos/2612.29012-v5.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -4077,7 +4211,8 @@
             "height": 0.042695609520002356,
             "label": "Table 5"
           }
-        ]
+        ],
+        "videoPath": "videos/2612.28983-v5.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -4214,7 +4349,8 @@
             "height": 0.21040047539605033,
             "label": "Figure 8"
           }
-        ]
+        ],
+        "videoPath": "videos/2612.28982-v5.mp4"
       },
       "status": "ready",
       "discovered": true
@@ -4324,7 +4460,7 @@
             "label": "Figure 3"
           }
         ],
-        "videoPath": "videos/2612.28978-v4.mp4"
+        "videoPath": "videos/2612.28978-v5.mp4"
       },
       "status": "ready",
       "discovered": true
