@@ -164,7 +164,7 @@ def gemini(client,paper,pdf,media_enabled):
             inputs.append({'type':'video','uri':media['url'],'mime_type':'video/mp4'})
     sent_video=any(i['type']=='video' for i in inputs)
     try:
-        r=client.interactions.create(model=MODEL,input=inputs,store=False,
+        r=client.interactions.create(model=MODEL,input=inputs,store=False,timeout=90,
              response_format={'type':'text','mime_type':'application/json','schema':SCHEMA})
     except Exception as e:
         code=getattr(e,'code',None) or getattr(e,'status_code',None)
@@ -233,17 +233,20 @@ def main():
     queue=sorted((p for p in current if p['status']!='ready'),key=lambda p:(p.get('attempts',0),p['id']))
     for p in queue:
         if calls>=LIMIT: break
+        print("Downloading PDF:", p["id"], flush=True)
         time.sleep(3.1); pdf=None
         try:
             pdf,_=fetch(p['pdfURL'],30_000_000)
             if not pdf.startswith(b'%PDF'): pdf=None
         except Exception: pass
         if not p.get('discovered'):
+            print("Finding project video:", p["id"], flush=True)
             p['projectURL'],p['media']=discover(p,pdf)
             p['discovered']=True
         media_enabled=not p.get('retryWithoutVideo',False)
         calls+=1
         try:
+            print("Calling Gemini:", p["id"], flush=True)
             p['analysis']=gemini(client,p,pdf,media_enabled)
             p['status']='ready'; p.pop('lastError',None)
         except QuotaStop:

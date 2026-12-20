@@ -26,7 +26,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           MAX_AI_CALLS: ${{ vars.MAX_AI_CALLS || '12' }}
-        run: python backend/update.py
+        run: python -u backend/update.py
       - name: Preserve cache and pending queue
         run: |
           git config user.name 'RoboBrief bot'
