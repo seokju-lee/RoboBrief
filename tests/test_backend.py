@@ -47,4 +47,9 @@ class BackendTests(unittest.TestCase):
             with self.assertRaises(ValueError): u.safe_public(url)
         with patch.object(u.socket,'getaddrinfo',return_value=[(0,0,0,'',('127.0.0.1',443))]):
             with self.assertRaises(ValueError):u.safe_public('https://internal.example.org')
+    def test_batch_limits(self):
+        with patch.dict(u.os.environ, {'MAX_VIDEOS':'0'}):
+            self.assertGreater(u.batch_limit('MAX_VIDEOS'),30)
+        with patch.dict(u.os.environ, {'MAX_VIDEOS':'4'}):
+            self.assertEqual(u.batch_limit('MAX_VIDEOS'),4)
 if __name__=='__main__': unittest.main()

@@ -2,7 +2,8 @@
 All movie assets are original illustrations or explicitly reusable media.
 """
 from __future__ import annotations
-import base64, io, json, math, os, re, subprocess, tempfile, time, wave
+import base64, io, json, math, os, re, subprocess, tempfile, time, wave, unicodedata
+from difflib import SequenceMatcher
 from pathlib import Path
 from functools import lru_cache
 from urllib.parse import urlparse
@@ -13,6 +14,52 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 W,H,FPS=540,960,24
 BG=(12,18,31); WHITE=(246,249,255); MUTE=(164,185,207); CYAN=(80,223,235); GOLD=(255,193,102)
 class SpeechLimit(Exception): pass
+class SpeechMismatch(Exception): pass
+
+# Only unambiguous, context-specific errors. Never replace the standalone acronym PAS.
+TERM_FIXES = [(r'안정적(인)?\s*파스', r'안정적\1 파지'),
+              (r'물체\s*파스', '물체 파지'), (r'파스\s*안정성', '파지 안정성')]
+TECH_TERMS = ('파지','접촉','마찰','강화학습','모방학습','상태추정','역기구학','동역학','토크',
+              '휴머노이드','보행','궤적','전신제어','임피던스','어드미턴스','관절','센서','정책','지면반력')
+
+def correct_terms(text):
+    text=unicodedata.normalize('NFC',str(text))
+    for pattern,replacement in TERM_FIXES: text=re.sub(pattern,replacement,text)
+    return text
+
+def spoken_normalize(text):
+    text=unicodedata.normalize('NFKC',str(text)).casefold()
+    return ''.join(ch for ch in text if ch.isalnum())
+
+def speech_matches(expected,actual):
+    a,b=spoken_normalize(expected),spoken_normalize(actual)
+    if not a or not b: return False
+    # Technical words and numbers are checked separately, so high overall similarity
+    # cannot hide a substitution such as 파지 -> 파스.
+    if any(a.count(t)!=b.count(t) for t in map(spoken_normalize,TECH_TERMS) if t in a): return False
+    if re.findall(r'\d+',a) and re.findall(r'\d+',a)!=re.findall(r'\d+',b): return False
+    return SequenceMatcher(None,a,b,autojunk=False).ratio()>=.96
+
+def transcribe(wavs,key,client=None):
+    # Blind transcription: the intended script is never supplied to the listener.
+    model=os.getenv('GEMINI_VERIFY_MODEL',os.getenv('GEMINI_MODEL','gemini-3.5-flash-lite'))
+    inputs=[{'type':'text','text':'Listen to each numbered Korean audio clip independently. Transcribe exactly what is audible, including mistakes, omissions, unusual words or repetitions. Do not correct or infer technical words. Preserve the original language of clearly audible English names. Use Arabic digits for explicitly spoken numerical quantities. Return one transcript for every clip in the given order.'}]
+    if sum(Path(w).stat().st_size for w in wavs)>12_000_000: raise ValueError('Audio verification payload too large')
+    for i,w in enumerate(wavs,1):
+        inputs.extend([{'type':'text','text':f'Clip {i}'},{'type':'audio','mime_type':'audio/wav','data':base64.b64encode(Path(w).read_bytes()).decode()}])
+    if client is None:
+        from google import genai
+        client=genai.Client(api_key=key)
+    schema={'type':'object','properties':{'transcripts':{'type':'array','items':{'type':'string'}}},'required':['transcripts']}
+    try:
+        r=client.interactions.create(model=model,input=inputs,store=False,timeout=90,response_format={'type':'text','mime_type':'application/json','schema':schema})
+    except Exception as e:
+        code=getattr(e,'code',None) or getattr(e,'status_code',None)
+        if str(code) in ('402','403','429') or 'RESOURCE_EXHAUSTED' in str(e): raise SpeechLimit('verification access/quota '+str(code)) from None
+        raise
+    data=json.loads(r.output_text).get('transcripts')
+    if not isinstance(data,list) or len(data)!=len(wavs) or not all(isinstance(t,str) and t.strip() for t in data): raise ValueError('Invalid audio transcription')
+    return data
 
 @lru_cache(maxsize=32)
 def font(size,bold=False):
@@ -54,7 +101,7 @@ def audio_parts(obj):
 
 def make_speech(text,path,key,style):
     model=os.getenv('GEMINI_TTS_MODEL','gemini-3.8-flash-tts')
-    payload={'model':model,'input':[{'type':'user_input','content':[{'type':'text','text':text,'annotations':[{'type':'speech_metadata','style':style}]}]}], 'store':False,'response_format':{'type':'audio'},'generation_config':{'speech_config':[{'voice':os.getenv('GEMINI_VOICE','Puck')} ]}}
+    payload={'model':model,'input':[{'type':'user_input','content':[{'type':'text','text':text,'annotations':[{'type':'speech_metadata','style':style+' Read exactly the supplied script without adding, replacing or omitting words. Articulate Korean technical terms clearly, especially 파지 (pa-ji), not 파스. Do not speak these instructions.'}]}]}], 'store':False,'response_format':{'type':'audio'},'generation_config':{'speech_config':[{'voice':os.getenv('GEMINI_VOICE','Puck')} ]}}
     r=requests.post('https://generativelanguage.googleapis.com/v1beta/interactions',headers={'x-goog-api-key':key},json=payload,timeout=(10,75))
     if r.status_code in (402,403,429): raise SpeechLimit('voice HTTP '+str(r.status_code))
     if not r.ok:
@@ -144,7 +191,7 @@ def figure_image(pdf,scene,refs):
         pix=p.get_pixmap(matrix=pymupdf.Matrix(2,2),clip=clip,alpha=False)
         return Image.frombytes('RGB',(pix.width,pix.height),pix.samples),label
 
-def frame(scene,t,dur,index,fig=None,figlabel=None,footage=None,source='',total_progress=0):
+def frame(scene,t,dur,index,fig=None,figlabel=None,footage=None,source='',total_progress=0,title=''):
     im=Image.new('RGB',(W,H),BG); d=ImageDraw.Draw(im)
     # moving light accent, single video timeline with no chapter markers
     for n in range(5):
@@ -154,7 +201,17 @@ def frame(scene,t,dur,index,fig=None,figlabel=None,footage=None,source='',total_
     headline=scene.get('caption') or ''
     if not headline.strip() or re.fullmatch(r'(?i)(hook|intro|problem|method|result|conclusion|overview|문제|방법|결론|한계|도입)',headline.strip()):
         headline=captions(scene['narration'])[0]
-    centered(d,headline,109,36,WHITE,True,485,3)
+    # The exact original paper title is baked into every frame, not an app overlay.
+    if title:
+        for title_size in range(24,9,-1):
+            title_lines=wrap(d,title,font(title_size,True),480)
+            if len(title_lines)*(title_size+5)<=115: break
+        for j,line in enumerate(title_lines):
+            d.text((W/2,72+j*(title_size+5)),line,font=font(title_size,True),fill=WHITE,anchor='mt')
+        d.line((35,191,505,191),fill=(49,70,90),width=1)
+        centered(d,headline,204,25,CYAN,True,485,2)
+    else:
+        centered(d,headline,109,36,WHITE,True,485,3)
     if footage is not None or fig is not None:
         pic=footage if footage is not None else fig
         if footage is not None: size=(500,430)
@@ -167,10 +224,10 @@ def frame(scene,t,dur,index,fig=None,figlabel=None,footage=None,source='',total_
     cap=caption_at(captions(scene['narration']),t,dur)
     d.rounded_rectangle((25,770,515,885),radius=22,fill=(5,9,16))
     centered(d,cap,793,29,WHITE,True,450,2)
-    d.rectangle((26,913,514,917),fill=(53,68,87));d.rectangle((26,913,26+488*total_progress,917),fill=CYAN)
+    # Interactive progress lives in the native player; do not bake a fake scrubber into the video.
     return im
 
-def render_scene(scene,wav,out,index,fig=None,figlabel=None,source='',clip=None,offset=0,total=1):
+def render_scene(scene,wav,out,index,fig=None,figlabel=None,source='',clip=None,offset=0,total=1,title=''):
     dur=duration(wav); frames=max(1,math.ceil(dur*FPS)); actual=frames/FPS
     decoder=None; encoder=None
     try:
@@ -184,7 +241,7 @@ def render_scene(scene,wav,out,index,fig=None,figlabel=None,source='',clip=None,
                 data=decoder.stdout.read(500*420*3)
                 if len(data)==500*420*3:last=Image.frombytes('RGB',(500,420),data)
             t=i/FPS
-            im=frame(scene,t,dur,index,fig,figlabel,last,source,min(1,(offset+t)/max(total,.01)))
+            im=frame(scene,t,dur,index,fig,figlabel,last,source,min(1,(offset+t)/max(total,.01)),title=title)
             encoder.stdin.write(im.tobytes())
         encoder.stdin.close()
         if encoder.wait(timeout=60): raise RuntimeError('FFmpeg scene encode failed')
@@ -193,9 +250,9 @@ def render_scene(scene,wav,out,index,fig=None,figlabel=None,source='',clip=None,
             if proc and proc.poll() is None: proc.kill();proc.wait()
     return actual
 
-def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=make_speech,clip_credit="",figure_credit=""):
+def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=make_speech,clip_credit="",figure_credit="",verify=transcribe):
     if not re.fullmatch(r'\d{4}\.\d{4,5}',paper['id']):raise ValueError('Unsupported paper ID')
-    a=paper['analysis']; scenes=a['segments']; target=Path(root)/'docs'/'videos'/(paper['id']+'-v4.mp4');target.parent.mkdir(parents=True,exist_ok=True)
+    a=paper['analysis']; scenes=[{**x,'narration':correct_terms(x['narration']),'caption':correct_terms(x.get('caption','')),'visualSteps':[correct_terms(v) for v in x.get('visualSteps',[])]} for x in a['segments']]; target=Path(root)/'docs'/'videos'/(paper['id']+'-v5.mp4');target.parent.mkdir(parents=True,exist_ok=True)
     if not 3<=len(scenes)<=7:raise ValueError('Invalid scene count')
     styles=['Curious, energetic Korean science presenter. Natural Seoul Korean, a compelling question, crisp rhythm, conversational, not announcer-like.', 'Warm, engaging Korean science storyteller speaking to a peer. Natural pauses and dynamic emphasis, lively but not exaggerated.', 'Confident and conversational Korean, emphasize the key technical distinction, natural cadence, no monotone.', 'Curious and precise Korean science presenter, vary pace and pitch, finish naturally.']
     with tempfile.TemporaryDirectory() as td:
@@ -203,6 +260,32 @@ def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=mak
         for i,scene in enumerate(scenes):
             print(f'Voice {paper["id"]} {i+1}/{len(scenes)}',flush=True)
             wav=td/f'{i}.wav';speech(scene['narration'],wav,key,styles[min(i,len(styles)-1)]);wavs.append(wav);lengths.append(duration(wav))
+        # Best-effort quality check: a valid generated voice is publishable even
+        # when transcription disagrees or the optional verification is unavailable.
+        for check in range(2):
+            print(f'Checking generated speech {paper["id"]} (pass {check+1})',flush=True)
+            try:
+                transcripts=verify(wavs,key)
+                if len(transcripts)!=len(scenes): raise SpeechMismatch('Missing speech transcript')
+                wrong=[i for i,(scene,actual) in enumerate(zip(scenes,transcripts)) if not speech_matches(scene['narration'],actual)]
+            except Exception as e:
+                print('Speech verification unavailable; publishing existing audio:',type(e).__name__,flush=True)
+                break
+            if not wrong: break
+            print('Speech mismatch in cuts:',','.join(str(i+1) for i in wrong),flush=True)
+            if check:
+                print('Speech mismatch persists; publishing with corrected subtitles.',flush=True)
+                break
+            for i in wrong:
+                retry=td/f'{i}-retry.wav'
+                try:
+                    speech(scenes[i]['narration'],retry,key,styles[min(i,len(styles)-1)]+' Slower, precise articulation; read the script verbatim.')
+                    retry_duration=duration(retry)
+                    if not 0.7<=retry_duration<=40: raise ValueError('Invalid retry duration')
+                    retry.replace(wavs[i]); lengths[i]=retry_duration
+                except Exception as e:
+                    print('Speech retry unavailable; retaining original audio:',type(e).__name__,flush=True)
+                    if isinstance(e,SpeechLimit): break
         total=sum(lengths)
         if not 8<=total<=150:raise ValueError('Unexpected total voice duration')
         clips=[];offset=0
@@ -211,7 +294,7 @@ def make_video(paper,root,key,pdf=None,figure_allowed=False,clip=None,speech=mak
             real=clip if clip and a.get('videoAnalyzed') and scene.get('videoStart',-1)>=0 else None
             source=('원본 영상 · '+clip_credit) if real else (f'{label} · arXiv:{paper["id"]} · '+figure_credit if fig else '')
             dest=td/f'{i}.mp4';print(f'Rendering cut {i+1}/{len(scenes)}',flush=True)
-            offset+=render_scene(scene,wavs[i],dest,i,fig,label,source,real,offset,total);clips.append(dest)
+            offset+=render_scene(scene,wavs[i],dest,i,fig,label,source,real,offset,total,title=paper.get("title") or a.get("titleKO", ""));clips.append(dest)
         lst=td/'concat.txt';lst.write_text(''.join(f"file '{p.name}'\n" for p in clips));tmp=target.with_suffix('.tmp.mp4')
         try:
             run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(lst),'-c','copy','-movflags','+faststart',str(tmp)],60)

@@ -33,9 +33,16 @@ struct PaperCard: View {
     @State private var failed = false
     @State private var itemObservation: NSKeyValueObservation?
     @State private var muted = false
+    @State private var observer: Any?
+    @State private var elapsed: Double = 0
+    @State private var length: Double = 0
+    @State private var dragging = false
+    @State private var seeking = false
+    @State private var resumeAfterDrag = false
     private var address: URL? { FeedAddress.movie(feed: feedAddress, path: paper.analysis?.videoPath) }
     var body: some View {
         GeometryReader { geo in
+            VStack(spacing: 0) {
             ZStack {
                 Color.black
                 if let player, active {
@@ -82,8 +89,14 @@ struct PaperCard: View {
                     }
                 }.padding(10).foregroundStyle(.white)
             }
-            .frame(width:geo.size.width,height:geo.size.height)
+            .frame(width:geo.size.width,height:max(0,geo.size.height-48))
             .clipped()
+            timeline
+                .frame(height:48)
+                .background(.black)
+            }
+            .frame(width:geo.size.width,height:geo.size.height)
+            .background(.black)
         }
         .onAppear { if active { activate() } }
         .onChange(of:active) { _,value in if value { activate() } else { deactivate() } }
@@ -91,11 +104,12 @@ struct PaperCard: View {
         .onChange(of:scenePhase) { _,phase in if phase == .active && active && !showDetails { activate() } else { deactivate() } }
         .onReceive(NotificationCenter.default.publisher(for:.AVPlayerItemDidPlayToEndTime)) { note in
             guard active, let player, let item=note.object as? AVPlayerItem, item === player.currentItem, !showDetails else { return }
-            player.seek(to:.zero); if !paused { player.play() }
+            guard !dragging && !seeking else { return }
+            elapsed=0; player.seek(to:.zero); if !paused { player.play() }
         }
         .onReceive(NotificationCenter.default.publisher(for:.AVPlayerItemFailedToPlayToEndTime)) { note in
             guard let item=note.object as? AVPlayerItem, item === player?.currentItem else { return }
-            player?.pause(); player=nil; failed=true
+            deactivate(); failed=true
         }
         .onDisappear { deactivate() }
         .sheet(isPresented:$showDetails,onDismiss:{ if active && scenePhase == .active { paused=false; player?.play() } }) {
@@ -109,16 +123,67 @@ struct PaperCard: View {
         itemObservation = p.currentItem?.observe(\.status, options: [.initial,.new]) { item,_ in
             if item.status == .failed { Task { @MainActor in
                 guard self.player?.currentItem === item else { return }
-                self.player?.pause(); self.player=nil; self.failed=true
+                self.deactivate(); self.failed=true
             } }
+        }
+        observer = p.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.15, preferredTimescale: 600), queue: .main) { time in
+            Task { @MainActor in
+                guard self.player === p else { return }
+                let d = p.currentItem?.duration.seconds ?? 0
+                if d.isFinite && d > 0 { self.length = d }
+                let e = time.seconds
+                if !self.dragging && !self.seeking && e.isFinite { self.elapsed = min(max(0,e),self.length) }
+            }
         }
         try? AVAudioSession.sharedInstance().setCategory(.playback,mode:.moviePlayback)
         try? AVAudioSession.sharedInstance().setActive(true)
         if autoplay { p.play() }
     }
-    private func deactivate() { itemObservation?.invalidate(); itemObservation=nil;player?.pause();player=nil;paused=true }
+    private func deactivate() {
+        if let observer, let player { player.removeTimeObserver(observer) }
+        observer=nil; itemObservation?.invalidate(); itemObservation=nil
+        player?.pause(); player=nil; paused=true
+        dragging=false; seeking=false; elapsed=0; length=0; resumeAfterDrag=false
+    }
+    private var timeline: some View {
+        HStack(spacing: 9) {
+            Text(clock(elapsed)).font(.caption2.monospacedDigit())
+            Slider(value: Binding(get: { min(max(0,elapsed),max(length,0.01)) }, set: { elapsed=$0 }),
+                   in: 0...max(length,0.01), onEditingChanged: scrub)
+                .tint(.white)
+                .disabled(length <= 0 || player == nil || seeking)
+                .accessibilityLabel("재생 위치")
+                .accessibilityValue("\(clock(elapsed)) / \(clock(length))")
+            Text(clock(length)).font(.caption2.monospacedDigit())
+        }
+        .foregroundStyle(.white.opacity(0.9))
+        .padding(.horizontal,16)
+    }
+    private func clock(_ seconds: Double) -> String {
+        let n = Int(max(0,seconds.isFinite ? seconds : 0))
+        return String(format:"%d:%02d",n/60,n%60)
+    }
+    private func scrub(_ editing: Bool) {
+        guard let p=player, length > 0 else { return }
+        if editing {
+            resumeAfterDrag = !paused
+            dragging=true; p.pause()
+        } else {
+            let resume = resumeAfterDrag
+            dragging=false; seeking=true
+            let target = CMTime(seconds: min(max(0,elapsed),max(0,length-0.05)), preferredTimescale:600)
+            p.seek(to:target,toleranceBefore:.zero,toleranceAfter:.zero) { finished in
+                Task { @MainActor in
+                    guard self.player === p else { return }
+                    self.seeking=false
+                    if finished && resume && self.active && self.scenePhase == .active && !self.showDetails { p.play(); self.paused=false }
+                    else { p.pause(); self.paused=true }
+                }
+            }
+        }
+    }
     private func toggle() {
-        guard let player else { return }
+        guard let player, !dragging, !seeking else { return }
         if paused { player.play();paused=false } else { player.pause();paused=true }
     }
 }

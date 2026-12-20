@@ -77,7 +77,7 @@ struct FigureReference: Codable, Hashable {
 enum FeedAddress {
     static func movie(feed: String, path: String?) -> URL? {
         guard let base = https(feed), let path,
-              path.range(of: "^videos/[0-9]{4}\\.[0-9]{4,5}-v4\\.mp4$", options: .regularExpression) != nil else { return nil }
+              path.range(of: "^videos/[0-9]{4}\\.[0-9]{4,5}-v[45]\\.mp4$", options: .regularExpression) != nil else { return nil }
         return base.deletingLastPathComponent().appendingPathComponent(path)
     }
     static func audio(feed: String, path: String?) -> URL? {

@@ -1,7 +1,7 @@
 name: Daily robotics feed
 on:
   schedule:
-    - cron: '15 2 * * *' # 11:15 KST; arXiv announcements are not daily on weekends/holidays
+    - cron: '15 2,8,14,20 * * *' # 11:15, 17:15, 23:15, 05:15 KST; resume backlog
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,7 +14,7 @@ jobs:
   update:
     if: github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,10 +26,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
-          MAX_AI_CALLS: ${{ vars.MAX_AI_CALLS || '12' }}
-          MAX_TTS_CALLS: ${{ vars.MAX_TTS_CALLS || '6' }}
-          MAX_VIDEOS: ${{ vars.MAX_VIDEOS || '1' }}
+          MAX_AI_CALLS: ${{ vars.BATCH_AI_LIMIT || '0' }}
+          MAX_TTS_CALLS: ${{ vars.BATCH_TTS_LIMIT || '0' }}
+          MAX_VIDEOS: ${{ vars.BATCH_VIDEO_LIMIT || '0' }}
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Puck' }}
+          GEMINI_VERIFY_MODEL: ${{ vars.GEMINI_VERIFY_MODEL || vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts' }}
         run: python -u backend/update.py
       - name: Preserve cache and pending queue

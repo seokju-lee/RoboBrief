@@ -1,4 +1,5 @@
 import base64, io, json, subprocess, sys, tempfile, unittest, wave
+from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import Mock, patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'backend'))
@@ -30,10 +31,43 @@ class ShortsTest(unittest.TestCase):
                 f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\0\0'*72000)
             return 3
         scenes=[dict(narration='힘을 감지하는 로봇은 무엇이 달라질까요?',caption='힘을 감지하는 로봇',visualType=m,visualSteps=['관측','제어'],evidence='Abstract') for m in ('contact','flow','locomotion')]
-        paper={'id':'0000.00001','analysis':{'segments':scenes,'figures':[]}}
+        paper={'id':'0000.00001','title':'ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation','analysis':{'segments':scenes,'figures':[]}}
         with tempfile.TemporaryDirectory() as td:
-            path=v.make_video(paper,td,'mock-key',speech=speech)
+            path=v.make_video(paper,td,'mock-key',speech=speech,verify=lambda wavs,key:[x['narration'] for x in scenes])
+            self.assertTrue(path.endswith('-v5.mp4'))
             meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(Path(td)/'docs'/path)]))
             self.assertEqual(meta['streams'][0]['codec_name'],'h264');self.assertEqual((meta['streams'][0]['width'],meta['streams'][0]['height']),(540,960));self.assertEqual(meta['streams'][1]['codec_name'],'aac')
             self.assertAlmostEqual(float(meta['format']['duration']),9,delta=.2)
+    def test_terms(self):
+        self.assertEqual(v.correct_terms('안정적인 파스와 물체 파스 안정성'), '안정적인 파지와 물체 파지 안정성')
+        self.assertEqual(v.correct_terms('PAS와 파스'), 'PAS와 파스')
+        self.assertTrue(v.speech_matches('안정적 파지에 성공했습니다.', '안정적 파지에 성공했습니다'))
+        self.assertFalse(v.speech_matches('안정적 파지에 성공했습니다.', '안정적 파스에 성공했습니다'))
+        self.assertFalse(v.speech_matches('성공률은 95%입니다.', '성공률은 90%입니다.'))
+    def test_blind_transcription(self):
+        with tempfile.TemporaryDirectory() as td:
+            f=Path(td)/'clip.wav';f.write_bytes(b'mock')
+            create=Mock(return_value=SimpleNamespace(output_text=json.dumps({'transcripts':['파지']})))
+            client=SimpleNamespace(interactions=SimpleNamespace(create=create))
+            self.assertEqual(v.transcribe([f],'key',client),['파지'])
+            args=create.call_args.kwargs
+            self.assertFalse(args['store']);self.assertEqual(args['input'][-1]['type'],'audio')
+            self.assertNotIn('파지',str(args['input']))
+    def test_wrong_audio_still_published(self):
+        calls=[]
+        def speech(text,path,key,style):
+            calls.append(text)
+            with wave.open(str(path),'wb') as f:
+                f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\0\0'*72000)
+        scene={'narration':'안정적 파지에 성공했습니다.','caption':'안정적 파지','visualType':'flow'}
+        paper={'id':'0000.00002','title':'Test','analysis':{'segments':[scene]*3}}
+        with tempfile.TemporaryDirectory() as td:
+            path=v.make_video(paper,td,'key',speech=speech,verify=lambda w,k:['안정적 파스에 성공했습니다.']*3)
+            self.assertEqual(len(calls),6)
+            self.assertTrue((Path(td)/'docs'/path).exists())
+            def unavailable(w,k): raise v.SpeechLimit('verification quota')
+            calls.clear()
+            path=v.make_video(paper,td,'key',speech=speech,verify=unavailable)
+            self.assertEqual(len(calls),3)
+            self.assertTrue((Path(td)/'docs'/path).exists())
 if __name__=='__main__':unittest.main()
