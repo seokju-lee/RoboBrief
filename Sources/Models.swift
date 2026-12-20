@@ -53,6 +53,8 @@ struct Analysis: Codable, Hashable {
     let shortsVersion: Int?
     let figures: [FigureReference]?
     let audioPath: String?
+    let videoPath: String?
+    let figureLicense: String?
 }
 struct Segment: Codable, Hashable {
     let heading: String
@@ -73,6 +75,11 @@ struct FigureReference: Codable, Hashable {
 }
 
 enum FeedAddress {
+    static func movie(feed: String, path: String?) -> URL? {
+        guard let base = https(feed), let path,
+              path.range(of: "^videos/[0-9]{4}\\.[0-9]{4,5}-v4\\.mp4$", options: .regularExpression) != nil else { return nil }
+        return base.deletingLastPathComponent().appendingPathComponent(path)
+    }
     static func audio(feed: String, path: String?) -> URL? {
         guard let base = https(feed), let path,
               path.range(of: "^audio/[0-9]{4}\\.[0-9]{4,5}\\.m4a$", options: .regularExpression) != nil else { return nil }

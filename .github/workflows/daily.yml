@@ -20,13 +20,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk
       - run: pip install -r backend/requirements.txt
       - name: Collect and analyze
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           MAX_AI_CALLS: ${{ vars.MAX_AI_CALLS || '12' }}
-          MAX_TTS_CALLS: ${{ vars.MAX_TTS_CALLS || '3' }}
+          MAX_TTS_CALLS: ${{ vars.MAX_TTS_CALLS || '6' }}
+          MAX_VIDEOS: ${{ vars.MAX_VIDEOS || '1' }}
+          GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Puck' }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts' }}
         run: python -u backend/update.py
       - name: Preserve cache and pending queue
@@ -34,7 +37,7 @@ jobs:
           git config user.name 'RoboBrief bot'
           git config user.email 'robobrief-bot@users.noreply.github.com'
           git add docs/feed.json
-          if [ -d docs/audio ]; then git add docs/audio; fi
+          if [ -d docs/videos ]; then git add -A docs/videos; fi
           if ! git diff --cached --quiet; then
             git commit -m 'Update robotics feed'
             git pull --rebase

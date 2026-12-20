@@ -1,172 +1,124 @@
 import SwiftUI
 import AVKit
+import AVFoundation
+import Combine
+import UIKit
+
+private final class MovieView: UIView {
+    override class var layerClass: AnyClass { AVPlayerLayer.self }
+    var movieLayer: AVPlayerLayer { layer as! AVPlayerLayer }
+}
+private struct MovieSurface: UIViewRepresentable {
+    let player: AVPlayer
+    func makeUIView(context: Context) -> MovieView {
+        let view = MovieView(); view.backgroundColor = .black
+        view.movieLayer.videoGravity = .resizeAspect
+        view.movieLayer.player = player
+        return view
+    }
+    func updateUIView(_ view: MovieView, context: Context) { view.movieLayer.player = player }
+    static func dismantleUIView(_ view: MovieView, coordinator: ()) { view.movieLayer.player = nil }
+}
 
 struct PaperCard: View {
     let paper: Paper
     let active: Bool
     let feedAddress: String
     @ObservedObject var store: FeedStore
-    @AppStorage("autoNarration") private var autoNarration = true
-    @AppStorage("speechRate") private var speechRate = 0.52
-    @AppStorage("expressiveVoice") private var expressiveVoice = true
+    @AppStorage("autoNarration") private var autoplay = true
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @StateObject private var narrator = Narration()
     @State private var player: AVPlayer?
-    @State private var showYouTube = false
-    @State private var originalStart = 0
+    @State private var paused = false
     @State private var showDetails = false
-    @State private var forceFigure = false
-    private var analysis: Analysis? { paper.analysis }
-    private var segments: [Segment] { analysis?.segments ?? [] }
-    private var segment: Segment? { segments.indices.contains(narrator.index) ? segments[narrator.index] : nil }
-    private var youtube: Bool { paper.media?.kind == "youtube" }
-    private var direct: Bool { paper.media?.kind == "direct" }
-    private var useVideo: Bool {
-        direct && !forceFigure && (narrator.index == 0 || (analysis?.videoAnalyzed == true && (segment?.videoStart ?? -1) >= 0))
-    }
-    private var stage: String {
-        if narrator.index == 0 { return "HOOK" }
-        if narrator.index == segments.count-1 { return "TAKEAWAY" }
-        return ["HOOK", "PROBLEM", "METHOD", "RESULT", "INSIGHT"][min(narrator.index,4)]
-    }
+    @State private var failed = false
+    @State private var itemObservation: NSKeyValueObservation?
+    @State private var muted = false
+    private var address: URL? { FeedAddress.movie(feed: feedAddress, path: paper.analysis?.videoPath) }
     var body: some View {
-        VStack(spacing: 10) {
-            progress
-            ZStack(alignment: .bottomLeading) {
-                ShortVisual(paper:paper,segment:segment,index:narrator.index,playing:narrator.playing,active:active && !useVideo && !showYouTube)
-                    .padding(.bottom,110)
-                if active && useVideo, let player {
-                    VideoPlayer(player:player).background(.black)
-                } else if active && youtube && showYouTube,
-                          let id=paper.media?.youtubeID,
-                          let url=FeedAddress.videoPage(feed:feedAddress,id:id,start:originalStart) {
-                    YouTubeOriginal(address:url).id(url)
-                }
-                if !showYouTube {
-                    VStack(alignment:.leading,spacing:6) {
-                        HStack(spacing:6) {
-                            Text(stage).font(.system(.caption2,design:.monospaced).weight(.heavy)).foregroundStyle(.black).padding(.horizontal,8).padding(.vertical,5).background(.cyan,in:Capsule())
-                            Text(segment?.heading ?? "연구 브리핑").font(.caption.weight(.semibold)).lineLimit(1)
-                            Spacer()
-                            if useVideo { Text("원본 영상").font(.caption2.weight(.medium)) }
-                        }
-                        Text(segment?.caption ?? segment?.heading ?? paper.displayTitle)
-                            .font(.system(size:25,weight:.heavy)).lineLimit(2).minimumScaleFactor(0.7)
-                            .contentTransition(.opacity).id("headline-\(narrator.index)")
-                        Text(narrator.caption.isEmpty ? (segment?.narration ?? "") : narrator.caption)
-                            .font(.system(size:17,weight:.semibold)).lineLimit(2).minimumScaleFactor(0.8)
-                            .padding(.horizontal,10).padding(.vertical,7)
-                            .background(.black.opacity(0.78),in:RoundedRectangle(cornerRadius:9))
-                            .contentTransition(.opacity)
+        GeometryReader { geo in
+            ZStack {
+                Color.black
+                if let player, active {
+                    MovieSurface(player: player)
+                        .contentShape(Rectangle())
+                        .onTapGesture { toggle() }
+                    if paused {
+                        Button { toggle() } label: {
+                            Image(systemName: "play.fill").font(.system(size: 31, weight: .semibold)).foregroundStyle(.white)
+                                .frame(width: 76,height: 76).background(.black.opacity(0.48),in: Circle())
+                        }.buttonStyle(.plain).accessibilityLabel("영상 재생")
                     }
-                    .foregroundStyle(.white).padding(14)
-                    .frame(maxWidth:.infinity,alignment:.leading)
-                    .background(LinearGradient(colors:[.clear,.black.opacity(0.85),.black.opacity(0.98)],startPoint:.top,endPoint:.bottom))
-                    .allowsHitTesting(false)
-                    .animation(reduceMotion ? nil : .easeInOut(duration:0.18),value:narrator.index)
-                }
-            }
-            .frame(maxWidth:.infinity,maxHeight:.infinity)
-            .background(Color(red:0.035,green:0.07,blue:0.15))
-            .clipShape(RoundedRectangle(cornerRadius:24))
-            .overlay(alignment:.topTrailing) {
-                if !showYouTube {
-                    Button { narrator.toggle() } label: {
-                        Image(systemName:narrator.playing ? "pause.fill" : "play.fill")
-                            .font(.system(size:17,weight:.semibold)).foregroundStyle(.white)
-                            .frame(width:44,height:44).background(.black.opacity(0.55),in:Circle())
-                    }.buttonStyle(.plain).padding(10).accessibilityLabel(narrator.playing ? "일시정지" : "재생")
-                }
-            }
-            VStack(alignment:.leading,spacing:6) {
-                HStack(spacing:7) {
-                    Text(paper.id).font(.caption2.monospacedDigit())
-                    Text("·")
-                    Text(narrator.generatedVoice ? "AI 보이스" : (analysis?.audioPath != nil && expressiveVoice ? "AI 음성 준비" : "기기 음성"))
+                } else if failed || address == nil {
+                    VStack(spacing: 12) {
+                        Image(systemName: "film").font(.system(size: 38,weight:.light))
+                        Text(address == nil ? "영상 제작 대기" : "영상 연결 실패")
+                        if failed { Button("다시 연결") { activate() }.buttonStyle(.borderedProminent) }
+                    }.foregroundStyle(.white)
+                } else { ProgressView().tint(.white) }
+                VStack {
+                    HStack {
+                        Spacer()
+                        Button { muted.toggle(); player?.isMuted = muted } label: {
+                            Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                                .font(.system(size: 15,weight:.semibold)).frame(width:40,height:40)
+                                .background(.black.opacity(0.55),in:Circle())
+                        }.buttonStyle(.plain).accessibilityLabel(muted ? "음소거 해제" : "음소거")
+                    }
                     Spacer()
-                    Text(analysis?.basis == "PDF" ? "원문 분석" : "초록 분석")
-                }.font(.caption2).foregroundStyle(.secondary)
-                Text(paper.displayTitle).font(.subheadline.weight(.bold)).lineLimit(2)
-                if let evidence=segment?.evidence, !evidence.isEmpty {
-                    Text(evidence).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
-                }
-            }.frame(maxWidth:.infinity,alignment:.leading)
-            controls
+                    HStack(alignment: .bottom) {
+                        Spacer()
+                        VStack(spacing: 15) {
+                            Button { store.toggle(paper) } label: {
+                                Image(systemName: store.saved.contains(paper.id) ? "bookmark.fill" : "bookmark")
+                                    .font(.system(size:19,weight:.semibold)).frame(width:42,height:42)
+                                    .background(.black.opacity(0.55),in:Circle())
+                            }.buttonStyle(.plain).sensoryFeedback(.selection,trigger:store.saved.contains(paper.id))
+                             .accessibilityLabel("논문 저장")
+                            Button { player?.pause(); paused = true; showDetails = true } label: {
+                                Image(systemName: "ellipsis").font(.system(size:19,weight:.semibold)).frame(width:42,height:42)
+                                    .background(.black.opacity(0.55),in:Circle())
+                            }.buttonStyle(.plain).accessibilityLabel("논문 정보 및 원본 영상")
+                        }.padding(.bottom,max(86,geo.size.height*0.12))
+                    }
+                }.padding(10).foregroundStyle(.white)
+            }
+            .frame(width:geo.size.width,height:geo.size.height)
+            .clipped()
         }
-        .padding(.horizontal,12).padding(.vertical,8)
-        .frame(maxWidth:.infinity,maxHeight:.infinity)
         .onAppear { if active { activate() } }
-        .onChange(of:active) { _,on in if on { activate() } else { deactivate() } }
-        .onChange(of:scenePhase) { _,phase in if phase != .active { deactivate() } else if active { activate(automatic:false) } }
-        .onChange(of:narrator.index) { _,_ in syncVideo() }
-        .onChange(of:narrator.playing) { _,_ in syncVideo(seek:false) }
-        .onChange(of:forceFigure) { _,_ in syncVideo() }
+        .onChange(of:active) { _,value in if value { activate() } else { deactivate() } }
+        .onChange(of:address) { _,_ in if active { activate() } }
+        .onChange(of:scenePhase) { _,phase in if phase == .active && active && !showDetails { activate() } else { deactivate() } }
+        .onReceive(NotificationCenter.default.publisher(for:.AVPlayerItemDidPlayToEndTime)) { note in
+            guard active, let player, let item=note.object as? AVPlayerItem, item === player.currentItem, !showDetails else { return }
+            player.seek(to:.zero); if !paused { player.play() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for:.AVPlayerItemFailedToPlayToEndTime)) { note in
+            guard let item=note.object as? AVPlayerItem, item === player?.currentItem else { return }
+            player?.pause(); player=nil; failed=true
+        }
         .onDisappear { deactivate() }
-        .sheet(isPresented:$showDetails,onDismiss:{ if active { activate(automatic:false) } }) {
+        .sheet(isPresented:$showDetails,onDismiss:{ if active && scenePhase == .active { paused=false; player?.play() } }) {
             NavigationStack { PaperDetails(paper:paper,store:store) }.presentationDetents([.large]).presentationDragIndicator(.visible)
         }
     }
-    private var progress: some View {
-        HStack(spacing:4) {
-            ForEach(segments.indices,id:\.self) { i in
-                Button {
-                    showYouTube=false; narrator.start(at:i); syncVideo()
-                } label: {
-                    GeometryReader { geo in
-                        ZStack(alignment:.leading) {
-                            Capsule().fill(Color.secondary.opacity(0.16))
-                            Capsule().fill(Color.blue).frame(width:geo.size.width*(i<narrator.index ? 1 : (i==narrator.index ? CGFloat(narrator.fraction) : 0)))
-                        }
-                    }.frame(height:4).frame(height:16).contentShape(Rectangle())
-                }.buttonStyle(.plain).accessibilityLabel(segments[i].heading)
-            }
-        }.sensoryFeedback(.selection,trigger:narrator.index)
-    }
-    private var controls: some View {
-        GlassEffectContainer(spacing:8) {
-            HStack(spacing:8) {
-                Button {
-                    if showYouTube { showYouTube=false; narrator.start(at:narrator.completed ? 0 : narrator.index) }
-                    else { narrator.toggle() }
-                } label: {
-                    Label(showYouTube ? "해설" : (narrator.playing ? "정지" : (narrator.completed ? "다시 보기" : "재생")),systemImage:narrator.playing ? "pause.fill" : "play.fill")
-                        .font(.subheadline.weight(.semibold)).frame(maxWidth:.infinity).padding(.vertical,12)
-                }.buttonStyle(.plain).glassEffect(.regular.tint(.blue.opacity(0.2)).interactive(),in:.capsule)
-                if youtube {
-                    Button {
-                        if showYouTube { showYouTube=false; narrator.start(at:narrator.index) }
-                        else { narrator.stop(); originalStart=max(0,segment?.videoStart ?? 0); showYouTube=true }
-                    } label: { Image(systemName:showYouTube ? "captions.bubble" : "play.rectangle").frame(width:43,height:43) }
-                        .buttonStyle(.plain).glassEffect(.regular.interactive(),in:.circle).accessibilityLabel("YouTube 원본 전환")
-                } else if direct {
-                    Button { forceFigure.toggle() } label: { Image(systemName:forceFigure ? "play.rectangle" : "doc.viewfinder").frame(width:43,height:43) }
-                        .buttonStyle(.plain).glassEffect(.regular.interactive(),in:.circle).accessibilityLabel("원본 영상 또는 Figure")
-                }
-                Button { store.toggle(paper) } label: {
-                    Image(systemName:store.saved.contains(paper.id) ? "bookmark.fill" : "bookmark").frame(width:43,height:43)
-                }.buttonStyle(.plain).glassEffect(.regular.interactive(),in:.circle).sensoryFeedback(.selection,trigger:store.saved.contains(paper.id)).accessibilityLabel("논문 저장")
-                Button { deactivate(); showDetails=true } label: { Image(systemName:"ellipsis").frame(width:43,height:43) }
-                    .buttonStyle(.plain).glassEffect(.regular.interactive(),in:.circle).accessibilityLabel("논문 상세")
-            }.foregroundStyle(.primary)
+    private func activate() {
+        guard active, scenePhase == .active, !showDetails, let address else { return }
+        deactivate(); failed=false
+        let p=AVPlayer(url:address);p.isMuted=muted;player=p;paused = !autoplay
+        itemObservation = p.currentItem?.observe(\.status, options: [.initial,.new]) { item,_ in
+            if item.status == .failed { Task { @MainActor in
+                guard self.player?.currentItem === item else { return }
+                self.player?.pause(); self.player=nil; self.failed=true
+            } }
         }
+        try? AVAudioSession.sharedInstance().setCategory(.playback,mode:.moviePlayback)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        if autoplay { p.play() }
     }
-    private func activate(automatic:Bool=true) {
-        guard active,scenePhase == .active,!showDetails else { return }
-        narrator.configure(segments,rate:Float(speechRate),audioURL:expressiveVoice ? FeedAddress.audio(feed:feedAddress,path:analysis?.audioPath) : nil)
-        showYouTube=false; forceFigure=false; originalStart=0
-        if direct,let u=FeedAddress.https(paper.media?.url) { player=AVPlayer(url:u); player?.isMuted=true }
-        if automatic && autoNarration && !segments.isEmpty { narrator.start(); syncVideo() }
-    }
-    private func deactivate() { narrator.stop(); player?.pause(); player=nil; showYouTube=false }
-    private func syncVideo(seek:Bool=true) {
+    private func deactivate() { itemObservation?.invalidate(); itemObservation=nil;player?.pause();player=nil;paused=true }
+    private func toggle() {
         guard let player else { return }
-        if !useVideo || !narrator.playing { player.pause(); return }
-        player.isMuted=true
-        if seek {
-            let t=analysis?.videoAnalyzed == true ? max(0,segment?.videoStart ?? 0) : 0
-            player.seek(to:CMTime(seconds:Double(t),preferredTimescale:600),toleranceBefore:.zero,toleranceAfter:CMTime(seconds:0.5,preferredTimescale:600))
-        }
-        player.play()
+        if paused { player.play();paused=false } else { player.pause();paused=true }
     }
 }

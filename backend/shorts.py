@@ -9,6 +9,7 @@ import pymupdf as fitz
 CAPTION = re.compile(r'^\s*(?:Fig(?:ure)?\.?|Table)\s*(\d+)\b', re.I)
 
 def figure_refs(pdf):
+    """Match caption to nearby raster/vector graphical regions, never page thumbnails."""
     if not pdf: return []
     out=[]
     with fitz.open(stream=pdf,filetype='pdf') as doc:
@@ -17,24 +18,33 @@ def figure_refs(pdf):
             w,h=page.rect.width,page.rect.height
             if not w or not h or page.rotation: continue
             blocks=page.get_text('blocks')
+            # Visual regions from actual embedded images and clustered vector drawings.
+            regions=[fitz.Rect(x['bbox']) for x in page.get_image_info()]
+            try: regions+=list(page.cluster_drawings(x_tolerance=8,y_tolerance=8))
+            except Exception: pass
             for b in blocks:
                 if len(b)<7 or b[6]!=0: continue
-                m=CAPTION.match(b[4])
+                m=CAPTION.match(b[4]);
                 if not m: continue
-                x0,y0,x1,y1=b[:4]
-                # Crop around the figure caption; this is a heuristic region, not segmentation.
-                # Table captions are often above the table; figure captions usually below.
-                is_table=b[4].lstrip().lower().startswith('table')
-                if x1-x0>0.58*w: left,right=0,w
-                elif x0>w*0.47: left,right=w*0.48,w
-                elif x1<w*0.57: left,right=0,w*0.54
-                else: left,right=0,w
-                if is_table: top,bottom=max(0,y0-8),min(h,y1+0.36*h)
-                else: top,bottom=max(0,y0-0.34*h),min(h,y1+10)
-                if bottom-top<0.12*h: continue
+                caption=fitz.Rect(b[:4]); is_table=b[4].lstrip().lower().startswith('table')
+                candidates=[]
+                for r in regions:
+                    if r.width<35 or r.height<12 or r.get_area()<w*h*.008 or r.get_area()>w*h*.52: continue
+                    overlap=max(0,min(r.x1,caption.x1)-max(r.x0,caption.x0))
+                    if overlap<.30*min(r.width,caption.width): continue
+                    gap=(r.y0-caption.y1) if is_table else (caption.y0-r.y1)
+                    if -10<=gap<=h*.22: candidates.append((gap,r))
+                if not candidates: continue
+                best=min(candidates,key=lambda a:max(0,a[0]))[1]
+                # Merge other nearby graphical panels, but avoid surrounding body text.
+                crop=fitz.Rect(best)
+                for gap,r in candidates:
+                    if abs(r.y1-best.y1)<h*.10 and abs(r.y0-best.y0)<h*.10: crop|=r
+                crop=fitz.Rect(crop.x0-8,crop.y0-8,crop.x1+8,crop.y1+8)&page.rect
+                if crop.get_area()>w*h*.55 or crop.height<25: continue
                 label=('Table ' if is_table else 'Figure ')+m.group(1)
                 if any(a['label']==label for a in out): continue
-                out.append(dict(page=i,x=left/w,y=top/h,width=(right-left)/w,height=(bottom-top)/h,label=label))
+                out.append(dict(page=i,x=crop.x0/w,y=crop.y0/h,width=crop.width/w,height=crop.height/h,label=label))
                 if len(out)>=20: return out
     return out
 
