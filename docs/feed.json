@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T20:01:45.878091+00:00",
+  "updatedAt": "2026-12-25T00:20:24.414606+00:00",
   "papers": [
     {
       "id": "2612.39768",
@@ -34584,7 +34584,7 @@
       ],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 7,
+      "videoAttempts": 8,
       "videoError": "AnimationPlan"
     },
     {
@@ -43691,7 +43691,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 6,
+      "videoAttempts": 7,
       "videoError": "AnimationPlan"
     },
     {
@@ -45549,7 +45549,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 6,
+      "videoAttempts": 7,
       "videoError": "AnimationPlan"
     },
     {
@@ -57503,7 +57503,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 6,
+      "videoAttempts": 7,
       "videoError": "AnimationPlan"
     },
     {
@@ -91954,7 +91954,7 @@
       },
       "status": "ready",
       "discovered": true,
-      "videoAttempts": 7,
+      "videoAttempts": 8,
       "videoError": "AnimationPlan"
     },
     {
@@ -99039,7 +99039,7 @@
       },
       "status": "ready",
       "discovered": true,
-      "videoAttempts": 7,
+      "videoAttempts": 8,
       "videoError": "AnimationPlan"
     },
     {
@@ -105461,7 +105461,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 5,
+      "videoAttempts": 6,
       "videoError": "AnimationPlan"
     },
     {
@@ -108394,7 +108394,237 @@
               "액션 전문가",
               "KV 캐시 연결"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section 3.1, Figure 2",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      200.0
+                    ],
+                    [
+                      850.0,
+                      800.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 추론 후 행동 생성 구조",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 26,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      200.0,
+                      350.0
+                    ],
+                    [
+                      450.0,
+                      650.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      325.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "VLM 추론",
+                  "start": 0.15,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      460.0,
+                      500.0
+                    ],
+                    [
+                      540.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      460.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "KV 캐시",
+                  "start": 0.35,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 16,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      550.0,
+                      350.0
+                    ],
+                    [
+                      800.0,
+                      650.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      675.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "행동 전문가",
+                  "start": 0.45,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      200.0,
+                      750.0
+                    ],
+                    [
+                      400.0,
+                      720.0
+                    ],
+                    [
+                      600.0,
+                      750.0
+                    ],
+                    [
+                      800.0,
+                      700.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "",
+                  "start": 0.6,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      820.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "예측 주행 궤적",
+                  "start": 0.65,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.05
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "두 가지 목적의 중요도 측정",
@@ -108406,7 +108636,223 @@
               "교차 엔트로피 중요도",
               "흐름 매칭 중요도"
             ],
-            "visualType": "perception"
+            "visualType": "perception",
+            "animation": {
+              "evidence": "Section 3.2, Equation 1",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      150.0
+                    ],
+                    [
+                      850.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      100.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 추론 및 행동 손실 기울기",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 26,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      300.0,
+                      400.0
+                    ],
+                    [
+                      450.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      375.0,
+                      475.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "L_CE",
+                  "start": 0.15,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      550.0,
+                      400.0
+                    ],
+                    [
+                      700.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      625.0,
+                      475.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "L_FM",
+                  "start": 0.25,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      375.0,
+                      560.0
+                    ],
+                    [
+                      375.0,
+                      680.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      625.0,
+                      560.0
+                    ],
+                    [
+                      625.0,
+                      680.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      375.0,
+                      720.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "I_CE (추론 중요도)",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      625.0,
+                      720.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "I_FM (행동 중요도)",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "두 목표를 모두 반영하는 MoOP",
@@ -108419,7 +108865,227 @@
               "중요도 비교",
               "불필요한 채널 제거"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section 5.1, Equation 7",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      150.0
+                    ],
+                    [
+                      850.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      100.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: MoOP 최대 순위 결합",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 26,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      250.0,
+                      300.0
+                    ],
+                    [
+                      450.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      350.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "rank_CE",
+                  "start": 0.25,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      550.0,
+                      300.0
+                    ],
+                    [
+                      750.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      650.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "rank_FM",
+                  "start": 0.25,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      350.0,
+                      510.0
+                    ],
+                    [
+                      500.0,
+                      600.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      650.0,
+                      510.0
+                    ],
+                    [
+                      500.0,
+                      600.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      400.0,
+                      620.0
+                    ],
+                    [
+                      600.0,
+                      720.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "",
+                  "start": 0.6,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      670.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "R = max(rank_CE, rank_FM)",
+                  "start": 0.65,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "성능 붕괴 없는 고효율 압축",
@@ -108432,7 +109098,194 @@
               "MoOP 안전 주행",
               "속도 및 메모리 개선"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section 6.2, Table 1",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      100.0
+                    ],
+                    [
+                      900.0,
+                      900.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "성능 유지 결과 비교",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 26,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      180.0,
+                      250.0
+                    ],
+                    [
+                      820.0,
+                      800.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      320.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "MoOP (Ours): 24.0% 압축",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      420.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "LingoQA 점수: 68.8%",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      520.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "Test500 minADE: 0.950 m",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      620.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "추론 및 주행 능력 동시 보존",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "research",
+              "camera": [],
+              "spatial": {
+                "kind": "pointcloud",
+                "points": [
+                  [
+                    0.1,
+                    0.1,
+                    0
+                  ],
+                  [
+                    0.2,
+                    0.3,
+                    0
+                  ],
+                  [
+                    -0.1,
+                    0.2,
+                    0
+                  ]
+                ],
+                "target": [
+                  [
+                    0.1,
+                    0.1,
+                    0
+                  ],
+                  [
+                    0.2,
+                    0.3,
+                    0
+                  ],
+                  [
+                    -0.1,
+                    0.2,
+                    0
+                  ]
+                ],
+                "links": [],
+                "groups": [
+                  0,
+                  0,
+                  0
+                ],
+                "label": "latent_space"
+              }
+            },
+            "visualPreference": "animation",
+            "visualKind": "spatial"
           }
         ],
         "limitations": "알패마요 1.5 및 2 모델을 중심으로 검증되었으며, 별도의 사후 미세 조정 없이 적용되어 극단적인 압축률에서는 미세한 성능 편차가 발생할 수 있습니다.",
@@ -108600,7 +109453,57 @@
             "height": 0.2907411979906487,
             "label": "Table 18"
           }
-        ]
+        ],
+        "animationVersion": 3,
+        "animationBasis": "PDF",
+        "editorialEdits": [
+          {
+            "scene": 0,
+            "at": 0.0,
+            "seconds": 3.0,
+            "start": 0.0,
+            "url": "https://cvlab-kaist.github.io/MoOP/static/videos/moop_pipeline.mp4",
+            "label": "  Animation of MoOP: Alpamayo 1.5 reasons then acts; importance is measured for the reasoning and the action objectives; a unit is kept if either objective needs it; the rest is re"
+          },
+          {
+            "scene": 1,
+            "at": 0.2,
+            "seconds": 3.0,
+            "start": 4.292,
+            "url": "https://cvlab-kaist.github.io/MoOP/static/videos/moop_pipeline.mp4",
+            "label": "  Animation of MoOP: Alpamayo 1.5 reasons then acts; importance is measured for the reasoning and the action objectives; a unit is kept if either objective needs it; the rest is re"
+          }
+        ],
+        "productionMode": "research",
+        "editorialVersion": 2,
+        "renderStats": {
+          "blender": 1,
+          "fallback": 0
+        },
+        "sceneStarts": [
+          0,
+          6.125,
+          12.2917,
+          19.0417
+        ],
+        "movieDuration": 27.0,
+        "researchTimeline": [
+          {
+            "start": 0.0,
+            "end": 3.0,
+            "sourceStart": 0.0,
+            "url": "https://cvlab-kaist.github.io/MoOP/static/videos/moop_pipeline.mp4",
+            "label": "  Animation of MoOP: Alpamayo 1.5 reasons then acts; importance is measured for the reasoning and the action objectives; a unit is kept if either objective needs it; the rest is re"
+          },
+          {
+            "start": 7.358,
+            "end": 10.358,
+            "sourceStart": 4.292,
+            "url": "https://cvlab-kaist.github.io/MoOP/static/videos/moop_pipeline.mp4",
+            "label": "  Animation of MoOP: Alpamayo 1.5 reasons then acts; importance is measured for the reasoning and the action objectives; a unit is kept if either objective needs it; the rest is re"
+          }
+        ],
+        "videoPath": "videos/2611.31240-v11.mp4"
       },
       "status": "ready",
       "mediaClips": [
@@ -108614,8 +109517,7 @@
       ],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 2,
-      "videoError": "AnimationPlan"
+      "videoAttempts": 2
     },
     {
       "id": "2611.20797",
@@ -118107,7 +119009,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 2,
+      "videoAttempts": 3,
       "videoError": "AnimationPlan"
     },
     {
@@ -123321,7 +124223,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 7,
+      "videoAttempts": 8,
       "videoError": "AnimationPlan"
     },
     {
@@ -123486,7 +124388,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 2,
+      "videoAttempts": 3,
       "videoError": "AnimationPlan"
     },
     {
@@ -131305,7 +132207,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 5,
+      "videoAttempts": 6,
       "videoError": "AnimationPlan"
     },
     {
