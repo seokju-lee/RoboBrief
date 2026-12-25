@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T09:07:23.620156+00:00",
+  "updatedAt": "2026-12-25T19:55:08.729407+00:00",
   "papers": [
     {
       "id": "2612.41454",
@@ -35994,7 +35994,153 @@
               "contact ambiguity",
               "robot environment interaction"
             ],
-            "visualType": "perception"
+            "visualType": "perception",
+            "animation": {
+              "evidence": "Section 1, page 2",
+              "objects": [
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      100.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 접촉이 많은 작업의 시각적 한계",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      200.0,
+                      250.0
+                    ],
+                    [
+                      450.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "시각적 모호함 (스레딩/잼밍)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "line",
+                  "points": [
+                    [
+                      325.0,
+                      450.0
+                    ],
+                    [
+                      325.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      500.0,
+                      350.0
+                    ],
+                    [
+                      600.0,
+                      350.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      650.0,
+                      250.0
+                    ],
+                    [
+                      900.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "힘(Force) 신호의 필요성",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      620.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "시각만으로는 접촉 상태 구분이 불가능",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 16,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.05
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "비디오와 토크를 함께 예측하는 ForceWorld",
@@ -36007,7 +36153,175 @@
               "joint video force co-denoising",
               "pretrained diffusion transformer"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section 3, page 3",
+              "objects": [
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      80.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "ForceWorld: 비디오와 토크의 동시 예측",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      200.0
+                    ],
+                    [
+                      450.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "Wan VAE 비디오 라텐트",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 16,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      480.0
+                    ],
+                    [
+                      450.0,
+                      680.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "외부 토크 프록시 (모터 전류)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 16,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      480.0,
+                      300.0
+                    ],
+                    [
+                      620.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      480.0,
+                      580.0
+                    ],
+                    [
+                      620.0,
+                      480.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      650.0,
+                      320.0
+                    ],
+                    [
+                      900.0,
+                      560.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "공유 DiT (Shared Attention)",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "센서 없이 전류 추정으로 정밀 제어",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "접촉 구간을 강조하는 학습과 구조",
@@ -36020,7 +36334,187 @@
               "action modulation path",
               "phase aware contact emphasis"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section 3.2, 3.3, page 4-5",
+              "objects": [
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      70.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "TARE, AMP, PACE 모듈 구조",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      200.0
+                    ],
+                    [
+                      320.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "TARE (시간적 특징)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 16,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      390.0,
+                      200.0
+                    ],
+                    [
+                      610.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "AMP (행동 직접 연결)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 16,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      680.0,
+                      200.0
+                    ],
+                    [
+                      900.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "PACE (고하중 접촉 가중)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 16,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "line",
+                  "points": [
+                    [
+                      210.0,
+                      520.0
+                    ],
+                    [
+                      790.0,
+                      520.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 2,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      210.0,
+                      650.0
+                    ],
+                    [
+                      350.0,
+                      650.0
+                    ],
+                    [
+                      500.0,
+                      550.0
+                    ],
+                    [
+                      650.0,
+                      580.0
+                    ],
+                    [
+                      790.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      780.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "예측 오차 대폭 감소 및 접촉 구간 정밀 예측",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.05
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "실제와 일치하는 정책 평가 성과",
@@ -36033,7 +36527,135 @@
               "imagined success rates",
               "pearson correlation"
             ],
-            "visualType": "contact"
+            "visualType": "contact",
+            "animation": {
+              "evidence": "Section 4.5, page 8-9",
+              "objects": [
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      60.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "실제와 완벽히 일치하는 성공률",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "dash",
+                  "kind": "line",
+                  "points": [
+                    [
+                      200.0,
+                      800.0
+                    ],
+                    [
+                      850.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 2,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      350.0,
+                      620.0
+                    ],
+                    [
+                      380.0,
+                      590.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "Unlock",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 14,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      500.0,
+                      450.0
+                    ],
+                    [
+                      530.0,
+                      420.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "Peel cucumber",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 14,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      720.0,
+                      250.0
+                    ],
+                    [
+                      750.0,
+                      220.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "Wipe board",
+                  "start": 0.6,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 14,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "research",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "research",
+            "visualKind": "diagram"
           }
         ],
         "limitations": "현재 단일 양팔 로봇 플랫폼의 조작 과제에 한정되어 있으며, 향후 다양한 로봇 플랫폼과 촉각 신호 결합으로 확장할 필요가 있습니다.",
@@ -36121,7 +36743,57 @@
             "height": 0.5794908157502762,
             "label": "Figure 8"
           }
-        ]
+        ],
+        "animationVersion": 3,
+        "animationBasis": "PDF",
+        "editorialEdits": [
+          {
+            "scene": 0,
+            "at": 0.3,
+            "seconds": 4.0,
+            "start": 10.65,
+            "url": "https://forceworldsimulator.github.io/assets/policy/blackboard-success-from5-real.mp4",
+            "label": "  Real blackboard wiping, successful example, first five seconds removed Real"
+          },
+          {
+            "scene": 3,
+            "at": 0.2,
+            "seconds": 4.0,
+            "start": 13.6,
+            "url": "https://forceworldsimulator.github.io/assets/policy/unlock-success-real.mp4",
+            "label": "  Real unlocking, successful example, full sequence Real"
+          }
+        ],
+        "productionMode": "research",
+        "editorialVersion": 2,
+        "renderStats": {
+          "blender": 0,
+          "fallback": 0
+        },
+        "sceneStarts": [
+          0,
+          10.0,
+          21.4583,
+          32.4583
+        ],
+        "movieDuration": 40.375,
+        "researchTimeline": [
+          {
+            "start": 3.0,
+            "end": 7.0,
+            "sourceStart": 10.65,
+            "url": "https://forceworldsimulator.github.io/assets/policy/blackboard-success-from5-real.mp4",
+            "label": "  Real blackboard wiping, successful example, first five seconds removed Real"
+          },
+          {
+            "start": 34.042,
+            "end": 38.042,
+            "sourceStart": 13.6,
+            "url": "https://forceworldsimulator.github.io/assets/policy/unlock-success-real.mp4",
+            "label": "  Real unlocking, successful example, full sequence Real"
+          }
+        ],
+        "videoPath": "videos/2612.30334-v11.mp4"
       },
       "status": "ready",
       "mediaClips": [
@@ -36261,8 +36933,7 @@
       ],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 9,
-      "videoError": "AnimationPlan"
+      "videoAttempts": 9
     },
     {
       "id": "2612.30328",
@@ -45368,7 +46039,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 8,
+      "videoAttempts": 9,
       "videoError": "AnimationPlan"
     },
     {
@@ -47226,7 +47897,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 8,
+      "videoAttempts": 9,
       "videoError": "AnimationPlan"
     },
     {
@@ -59180,7 +59851,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 8,
+      "videoAttempts": 9,
       "videoError": "AnimationPlan"
     },
     {
@@ -93520,7 +94191,169 @@
               "주행 경로 이탈",
               "오차 누적"
             ],
-            "visualType": "locomotion"
+            "visualType": "locomotion",
+            "animation": {
+              "evidence": "Section 1, page 1",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      50.0,
+                      50.0
+                    ],
+                    [
+                      950.0,
+                      950.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      100.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 행동 복제 오차 누적",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 25,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "line",
+                  "points": [
+                    [
+                      150.0,
+                      500.0
+                    ],
+                    [
+                      850.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      200.0,
+                      500.0
+                    ],
+                    [
+                      400.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      400.0,
+                      400.0
+                    ],
+                    [
+                      600.0,
+                      600.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      600.0,
+                      600.0
+                    ],
+                    [
+                      800.0,
+                      750.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.6,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "누적된 오차로 인한 이탈",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "AlpaGym 인프라",
@@ -93532,7 +94365,205 @@
               "시뮬레이션 연동",
               "병렬 분산 처리"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section 4.1, page 4",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      50.0,
+                      50.0
+                    ],
+                    [
+                      950.0,
+                      950.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      100.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "AlpaGym 비동기 폐루프 인프라",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 25,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      300.0
+                    ],
+                    [
+                      400.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      275.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "시뮬레이션 (AlpaSim)",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      600.0,
+                      300.0
+                    ],
+                    [
+                      850.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      725.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "정책 추론 및 학습",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      400.0,
+                      400.0
+                    ],
+                    [
+                      600.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      600.0,
+                      450.0
+                    ],
+                    [
+                      400.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "",
+                  "start": 0.7,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      750.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "고속 병렬 처리 파이프라인",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "R-CSD 방법론",
@@ -93544,7 +94575,177 @@
               "계획 검증",
               "궤적 보정"
             ],
-            "visualType": "contact"
+            "visualType": "contact",
+            "animation": {
+              "evidence": "Section 4.3, page 5",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      50.0,
+                      50.0
+                    ],
+                    [
+                      950.0,
+                      950.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      100.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "R-CSD: 보상 기반 궤적 검증 및 수정",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 25,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      200.0,
+                      700.0
+                    ],
+                    [
+                      400.0,
+                      600.0
+                    ],
+                    [
+                      600.0,
+                      400.0
+                    ],
+                    [
+                      800.0,
+                      300.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      400.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "정책 샘플링 궤적",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "dash",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      200.0,
+                      700.0
+                    ],
+                    [
+                      450.0,
+                      650.0
+                    ],
+                    [
+                      700.0,
+                      600.0
+                    ],
+                    [
+                      800.0,
+                      300.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      550.0,
+                      620.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "수정된 타겟 (검증 및 교정)",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "장면 기하학 및 규칙에 따른 최적화 수정",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "실험 성과",
@@ -93556,7 +94757,150 @@
               "시뮬레이션 평가",
               "성능 비교"
             ],
-            "visualType": "perception"
+            "visualType": "perception",
+            "animation": {
+              "evidence": "Table 1, page 7",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      50.0,
+                      50.0
+                    ],
+                    [
+                      950.0,
+                      950.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      100.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "AlpaSim 평가 결과 요약",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 25,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      200.0,
+                      250.0
+                    ],
+                    [
+                      800.0,
+                      750.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      320.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "Alpamayo 2 Edge (A2E) R-CSD 성능",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      440.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "사고당 주행 거리 2.6배 향상",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      540.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "정지선 성공률 6배 대폭 향상",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      640.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "BC 계산 예산의 3% 미만 소모",
+                  "start": 0.6,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "research",
+              "camera": []
+            },
+            "visualPreference": "research",
+            "visualKind": "diagram"
           }
         ],
         "limitations": "본 연구는 시뮬레이션 환경에서만 평가되었으며 향후 실제 현실과의 간극을 해소하고 다중 턴 폐루프 학습으로 확장해야 합니다.",
@@ -93623,16 +94967,26 @@
         ],
         "sceneStarts": [
           0,
-          8.5833,
+          8.5417,
           17.2083,
           25.75
         ],
-        "videoPath": "videos/2612.29249-v6.mp4"
+        "videoPath": "videos/2612.29249-v11.mp4",
+        "animationVersion": 3,
+        "animationBasis": "PDF",
+        "editorialEdits": [],
+        "editorialVersion": 2,
+        "productionMode": "animation",
+        "renderStats": {
+          "blender": 0,
+          "fallback": 0
+        },
+        "movieDuration": 35.3333,
+        "researchTimeline": []
       },
       "status": "ready",
       "discovered": true,
-      "videoAttempts": 9,
-      "videoError": "AnimationPlan"
+      "videoAttempts": 9
     },
     {
       "id": "2612.29206",
@@ -100716,7 +102070,7 @@
       },
       "status": "ready",
       "discovered": true,
-      "videoAttempts": 9,
+      "videoAttempts": 10,
       "videoError": "AnimationPlan"
     },
     {
@@ -106997,7 +108351,201 @@
               "다단계 지연",
               "성능 급감"
             ],
-            "visualType": "locomotion"
+            "visualType": "locomotion",
+            "animation": {
+              "evidence": "Section 1, page 1",
+              "objects": [
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      300.0
+                    ],
+                    [
+                      400.0,
+                      700.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      250.0,
+                      260.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "시뮬레이터",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "dash",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      600.0,
+                      300.0
+                    ],
+                    [
+                      900.0,
+                      700.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      750.0,
+                      260.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "실제 지연 발생",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      420.0,
+                      500.0
+                    ],
+                    [
+                      580.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      460.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "지연  cliff",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      620.0,
+                      650.0
+                    ],
+                    [
+                      680.0,
+                      550.0
+                    ],
+                    [
+                      740.0,
+                      680.0
+                    ],
+                    [
+                      800.0,
+                      400.0
+                    ],
+                    [
+                      860.0,
+                      670.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 지연에 따른 성능 붕괴 현상",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "기존 필터 방식의 한계",
@@ -107010,7 +108558,209 @@
               "폐루프 필터",
               "오차 누적"
             ],
-            "visualType": "perception"
+            "visualType": "perception",
+            "animation": {
+              "evidence": "Section 2, page 3",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      250.0
+                    ],
+                    [
+                      450.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      300.0,
+                      210.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "폐루프 필터 (K_psi)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      550.0,
+                      250.0
+                    ],
+                    [
+                      850.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      700.0,
+                      210.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "오차 누적 및 역효과",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      470.0,
+                      400.0
+                    ],
+                    [
+                      530.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      180.0,
+                      500.0
+                    ],
+                    [
+                      250.0,
+                      350.0
+                    ],
+                    [
+                      320.0,
+                      480.0
+                    ],
+                    [
+                      390.0,
+                      300.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      580.0,
+                      500.0
+                    ],
+                    [
+                      650.0,
+                      280.0
+                    ],
+                    [
+                      720.0,
+                      520.0
+                    ],
+                    [
+                      790.0,
+                      220.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 복잡한 폐루프 필터의 모델 오차 증폭",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "오픈룹 스미스 예측의 효율성",
@@ -107023,7 +108773,167 @@
               "오픈룹 롤아웃",
               "안정적 제어"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section 5.1, page 5",
+              "objects": [
+                {
+                  "effect": "solid",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      350.0,
+                      350.0
+                    ],
+                    [
+                      650.0,
+                      650.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      310.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "오픈룹 스미스 예측",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      200.0,
+                      500.0
+                    ],
+                    [
+                      330.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      260.0,
+                      460.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "새 관측값 갱신",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      670.0,
+                      500.0
+                    ],
+                    [
+                      800.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      730.0,
+                      460.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "강인한 정책 제어",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 매 스텝 재조정하는 오픈룹 예측 구조",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "추가 지연 없는 고속 연산",
@@ -107036,7 +108946,171 @@
               "연산 속도 향상",
               "실시간 제어"
             ],
-            "visualType": "contact"
+            "visualType": "contact",
+            "animation": {
+              "evidence": "Section 5.4, page 9",
+              "objects": [
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      250.0
+                    ],
+                    [
+                      450.0,
+                      600.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      275.0,
+                      210.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "고속 추론 (0.50-0.55 ms)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      550.0,
+                      250.0
+                    ],
+                    [
+                      900.0,
+                      600.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      725.0,
+                      210.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "통계적 유의성 없음 (p >= 0.052)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "line",
+                  "points": [
+                    [
+                      200.0,
+                      450.0
+                    ],
+                    [
+                      350.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "line",
+                  "points": [
+                    [
+                      650.0,
+                      450.0
+                    ],
+                    [
+                      800.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 필터 제거에 따른 지연 감소 및 실용성",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           }
         ],
         "limitations": "본 연구는 시뮬레이션 환경 기반의 검증에 국한되어 있으며, 실제 하드웨어 구동 환경에서의 물리적 제어 지연이나 미지의 동역학 변화는 추가적인 검증이 필요합니다.",
@@ -107132,14 +109206,31 @@
             "height": 0.24007477423157356,
             "label": "Figure 11"
           }
-        ]
+        ],
+        "animationVersion": 3,
+        "animationBasis": "PDF",
+        "editorialEdits": [],
+        "editorialVersion": 2,
+        "productionMode": "animation",
+        "renderStats": {
+          "blender": 0,
+          "fallback": 0
+        },
+        "sceneStarts": [
+          0,
+          11.2083,
+          21.7917,
+          32.375
+        ],
+        "movieDuration": 44.5417,
+        "researchTimeline": [],
+        "videoPath": "videos/2612.25689-v11.mp4"
       },
       "status": "ready",
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 7,
-      "videoError": "AnimationPlan"
+      "videoAttempts": 7
     },
     {
       "id": "2612.25045",
@@ -107950,7 +110041,165 @@
               "불완전한 과거 궤적",
               "분리된 예측 모델의 한계"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section I, page 1",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      50.0,
+                      50.0
+                    ],
+                    [
+                      950.0,
+                      950.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      100.0,
+                      500.0
+                    ],
+                    [
+                      300.0,
+                      480.0
+                    ],
+                    [
+                      500.0,
+                      300.0
+                    ],
+                    [
+                      700.0,
+                      350.0
+                    ],
+                    [
+                      900.0,
+                      200.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": true
+                },
+                {
+                  "effect": "glow",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      480.0,
+                      280.0
+                    ],
+                    [
+                      520.0,
+                      320.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 0.8,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      500.0,
+                      300.0
+                    ],
+                    [
+                      600.0,
+                      250.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "과거 센서 결손 및 미래 불확실성 결합",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "메모리 기반 궤적 검색과 정렬",
@@ -107962,7 +110211,169 @@
               "마스크 인식 키",
               "밴드형 평활 정렬"
             ],
-            "visualType": "perception"
+            "visualType": "perception",
+            "animation": {
+              "evidence": "Section III-B, page 4",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      50.0,
+                      50.0
+                    ],
+                    [
+                      950.0,
+                      950.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      150.0,
+                      600.0
+                    ],
+                    [
+                      350.0,
+                      550.0
+                    ],
+                    [
+                      550.0,
+                      500.0
+                    ],
+                    [
+                      750.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      150.0,
+                      600.0
+                    ],
+                    [
+                      320.0,
+                      500.0
+                    ],
+                    [
+                      520.0,
+                      420.0
+                    ],
+                    [
+                      750.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": true
+                },
+                {
+                  "effect": "dash",
+                  "kind": "line",
+                  "points": [
+                    [
+                      320.0,
+                      500.0
+                    ],
+                    [
+                      350.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "Trajectory Memory Retrieval (TMR) 및 최소자승법 정렬",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "조건부 흐름 매칭을 통한 적응",
@@ -107974,7 +110385,161 @@
               "변분 모드 어댑터",
               "관측 보존형 흐름 통합"
             ],
-            "visualType": "contact"
+            "visualType": "contact",
+            "animation": {
+              "evidence": "Section III-C, page 5",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      50.0,
+                      50.0
+                    ],
+                    [
+                      950.0,
+                      950.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      200.0,
+                      500.0
+                    ],
+                    [
+                      400.0,
+                      400.0
+                    ],
+                    [
+                      600.0,
+                      300.0
+                    ],
+                    [
+                      800.0,
+                      350.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      400.0,
+                      400.0
+                    ],
+                    [
+                      450.0,
+                      350.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      600.0,
+                      300.0
+                    ],
+                    [
+                      650.0,
+                      320.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "Conditional Flow Adaptation (CFA) 및 변분 어댑터",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "압도적인 성능과 실시간 추론",
@@ -107986,7 +110551,209 @@
               "minADE 30.1퍼센트 감소",
               "885Hz 실시간 연산"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section IV-B, page 8",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      50.0,
+                      50.0
+                    ],
+                    [
+                      950.0,
+                      950.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      200.0
+                    ],
+                    [
+                      850.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      500.0
+                    ],
+                    [
+                      850.0,
+                      700.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      300.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "minADE -30.1% (Argoverse 2, 50% 결손)",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      600.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "실시간 추론 속도 1.13 ms (885 Hz)",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "오차 대폭 감소 및 고속 연산 달성",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "research",
+              "camera": [],
+              "spatial": {
+                "kind": "pointcloud",
+                "points": [
+                  [
+                    0.1,
+                    0.2,
+                    0.0
+                  ],
+                  [
+                    0.3,
+                    0.4,
+                    0.0
+                  ],
+                  [
+                    0.5,
+                    0.6,
+                    0.0
+                  ],
+                  [
+                    0.7,
+                    0.8,
+                    0.0
+                  ]
+                ],
+                "target": [
+                  [
+                    0.1,
+                    0.2,
+                    0.0
+                  ],
+                  [
+                    0.3,
+                    0.4,
+                    0.0
+                  ],
+                  [
+                    0.5,
+                    0.6,
+                    0.0
+                  ],
+                  [
+                    0.7,
+                    0.8,
+                    0.0
+                  ]
+                ],
+                "links": [],
+                "groups": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "label": "잠재 궤적 분포"
+              }
+            },
+            "visualPreference": "animation",
+            "visualKind": "spatial"
           }
         ],
         "limitations": "복잡한 도심 환경에서 다양한 교통 참여자들의 돌발 상호작용이나 실시간 스트리밍 데이터 갱신에 따른 추가적인 연산 최적화는 향후 과제로 남겨져 있습니다.",
@@ -108010,14 +110777,31 @@
             "height": 0.23656101419468117,
             "label": "Figure 2"
           }
-        ]
+        ],
+        "animationVersion": 3,
+        "animationBasis": "PDF",
+        "editorialEdits": [],
+        "editorialVersion": 2,
+        "productionMode": "animation",
+        "renderStats": {
+          "blender": 1,
+          "fallback": 0
+        },
+        "sceneStarts": [
+          0,
+          14.3333,
+          29.3333,
+          39.9583
+        ],
+        "movieDuration": 54.5833,
+        "researchTimeline": [],
+        "videoPath": "videos/2612.20403-v11.mp4"
       },
       "status": "ready",
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 1,
-      "videoError": "AnimationPlan"
+      "videoAttempts": 1
     },
     {
       "id": "2612.18668",
@@ -108264,7 +111048,7 @@
       ],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 1,
+      "videoAttempts": 2,
       "videoError": "AnimationPlan"
     },
     {
@@ -114648,7 +117432,147 @@
               "보행자 추측항법",
               "오차 누적"
             ],
-            "visualType": "locomotion"
+            "visualType": "locomotion",
+            "animation": {
+              "evidence": "Section I",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      150.0
+                    ],
+                    [
+                      900.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      200.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "보행자 추측항법 누적 오차",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 25,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      200.0,
+                      700.0
+                    ],
+                    [
+                      350.0,
+                      600.0
+                    ],
+                    [
+                      450.0,
+                      650.0
+                    ],
+                    [
+                      600.0,
+                      450.0
+                    ],
+                    [
+                      750.0,
+                      500.0
+                    ],
+                    [
+                      850.0,
+                      300.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": true
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      200.0,
+                      700.0
+                    ],
+                    [
+                      200.0,
+                      600.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      900.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "개념도: 방향 오차 및 거리 누적",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.05
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "계층적 문맥 인식 구조",
@@ -114661,7 +117585,227 @@
               "계층적 의미론적 디코딩",
               "확률 출력"
             ],
-            "visualType": "perception"
+            "visualType": "perception",
+            "animation": {
+              "evidence": "Section III",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      150.0
+                    ],
+                    [
+                      900.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      180.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "3단계 계층적 문맥 인식 구조",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 25,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      200.0,
+                      300.0
+                    ],
+                    [
+                      800.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      350.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "1단계: 환경 인식 (실내/실외)",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      200.0,
+                      450.0
+                    ],
+                    [
+                      800.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "2단계: 장소 인식 (복도/계단/엘리베이터)",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      200.0,
+                      600.0
+                    ],
+                    [
+                      800.0,
+                      700.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      650.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "3단계: 활동 인식 (휴대 모드/통화/보행)",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      500.0,
+                      400.0
+                    ],
+                    [
+                      500.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      500.0,
+                      550.0
+                    ],
+                    [
+                      500.0,
+                      600.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "구조적 단서와 행동 보정",
@@ -114674,7 +117818,187 @@
               "행동 문맥 세그먼트",
               "궤적 보정 인터페이스"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section IV",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      150.0
+                    ],
+                    [
+                      900.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      180.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "장소 및 활동 기반 궤적 보정",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 25,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      300.0
+                    ],
+                    [
+                      450.0,
+                      750.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      300.0,
+                      350.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "장소 정보: 복도 방향 및 층간 보정",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      550.0,
+                      300.0
+                    ],
+                    [
+                      850.0,
+                      750.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 3,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      700.0,
+                      350.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "활동 정보: 휴대 모드별 오차 보상",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "line",
+                  "points": [
+                    [
+                      200.0,
+                      500.0
+                    ],
+                    [
+                      400.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "line",
+                  "points": [
+                    [
+                      600.0,
+                      500.0
+                    ],
+                    [
+                      800.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "정량적 성능 평가 결과",
@@ -114687,7 +118011,204 @@
               "LiDAR-SLAM 기준",
               "오차 감소 확인"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Table VIII",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      100.0
+                    ],
+                    [
+                      900.0,
+                      900.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "실험 결과: 기존 방식 대비 위치 오차 감소",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 25,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "개념도: 정확도 향상 및 궤적 안정성 비교",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      200.0,
+                      700.0
+                    ],
+                    [
+                      350.0,
+                      550.0
+                    ],
+                    [
+                      500.0,
+                      400.0
+                    ],
+                    [
+                      650.0,
+                      300.0
+                    ],
+                    [
+                      800.0,
+                      250.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 5,
+                  "fill": false,
+                  "reveal": true
+                }
+              ],
+              "preference": "research",
+              "camera": [],
+              "scene3d": {
+                "objects": [
+                  {
+                    "kind": "box",
+                    "color": "cyan",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      1.5,
+                      1.5,
+                      0.2
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "joints": [
+                      0.0,
+                      -20.0,
+                      45.0
+                    ],
+                    "points": [],
+                    "motion": []
+                  },
+                  {
+                    "kind": "path",
+                    "color": "white",
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "size": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "joints": [
+                      0.0,
+                      -20.0,
+                      45.0
+                    ],
+                    "points": [
+                      [
+                        -1.0,
+                        -1.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.5
+                      ],
+                      [
+                        1.0,
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "motion": []
+                  }
+                ],
+                "camera": {
+                  "azimuth": 25.0,
+                  "elevation": 30.0,
+                  "orbit": 0.0
+                }
+              },
+              "metric": {
+                "title": "Overall Quantitative Comparison",
+                "source": "Table VIII, Page 10",
+                "quote": "On Route A, the scene-constrained PDR branch reduces ATE from 9.441 to 2.699 m, RTE@10m from 12.298 to 3.765 m, and APEmedian from 7.974 to 1.524 m relative to conventional PDR.",
+                "items": [
+                  {
+                    "label": "Route A ATE",
+                    "value": "2.699 m"
+                  },
+                  {
+                    "label": "Route A RTE@10m",
+                    "value": "3.765 m"
+                  },
+                  {
+                    "label": "Route A APEmedian",
+                    "value": "1.524 m"
+                  }
+                ]
+              }
+            },
+            "visualPreference": "animation",
+            "visualKind": "metric"
           }
         ],
         "limitations": "제안된 방식은 복도 방향이나 랜드마크 위치 같은 사전 맵 정보에 의존하므로, 불완전한 지도에서는 보정 성능이 떨어질 수 있으며 다양한 건물과 장치 환경에서의 추가 검증이 필요합니다.",
@@ -114751,14 +118272,31 @@
             "height": 0.2989085226347952,
             "label": "Figure 8"
           }
-        ]
+        ],
+        "animationVersion": 3,
+        "animationBasis": "PDF",
+        "editorialEdits": [],
+        "editorialVersion": 2,
+        "productionMode": "animation",
+        "renderStats": {
+          "blender": 0,
+          "fallback": 0
+        },
+        "sceneStarts": [
+          0,
+          9.5,
+          19.6667,
+          30.0
+        ],
+        "movieDuration": 38.4583,
+        "researchTimeline": [],
+        "videoPath": "videos/2610.39691-v11.mp4"
       },
       "status": "ready",
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 1,
-      "videoError": "AnimationPlan"
+      "videoAttempts": 1
     },
     {
       "id": "2610.10408",
@@ -124906,7 +128444,184 @@
               "장애 전파 경로",
               "신호 혼란"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section I, page 1",
+              "objects": [
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      350.0
+                    ],
+                    [
+                      320.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "모니터링",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      390.0,
+                      350.0
+                    ],
+                    [
+                      610.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "분석 및 제어",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      680.0,
+                      350.0
+                    ],
+                    [
+                      900.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "API 및 동작",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      325.0,
+                      450.0
+                    ],
+                    [
+                      385.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      615.0,
+                      450.0
+                    ],
+                    [
+                      675.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "dash",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      680.0,
+                      500.0
+                    ],
+                    [
+                      320.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      680.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "연쇄 장애 전파 (Co-Drift)",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      180.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "자율주행 네트워크 결함 전파 구조",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 26,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": []
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "사전 예측과 원인 규명을 동시에",
@@ -124919,7 +128634,188 @@
               "혼합 전문가 구조",
               "위험도 평가"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section III-B, page 5",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      120.0,
+                      220.0
+                    ],
+                    [
+                      880.0,
+                      780.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "MILD 아키텍처",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      180.0,
+                      320.0
+                    ],
+                    [
+                      380.0,
+                      480.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "공유 인코더",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      440.0,
+                      300.0
+                    ],
+                    [
+                      640.0,
+                      420.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "혼합 전문가 (MoE)",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      440.0,
+                      460.0
+                    ],
+                    [
+                      640.0,
+                      580.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "교사 모델",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      700.0,
+                      320.0
+                    ],
+                    [
+                      840.0,
+                      480.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "근본 원인 분리",
+                  "start": 0.6,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      385.0,
+                      400.0
+                    ],
+                    [
+                      435.0,
+                      360.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      645.0,
+                      360.0
+                    ],
+                    [
+                      695.0,
+                      400.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "",
+                  "start": 0.6,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "사전 장애 예측 및 원인 규명 프레임워크",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": []
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "다양한 환경에서의 검증된 성능",
@@ -124932,7 +128828,136 @@
               "성능 비교",
               "정확도 검증"
             ],
-            "visualType": "perception"
+            "visualType": "perception",
+            "animation": {
+              "evidence": "Section V, page 13",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      180.0
+                    ],
+                    [
+                      900.0,
+                      820.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "실험 결과 요약",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      250.0
+                    ],
+                    [
+                      480.0,
+                      480.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "장애 사전 감지율",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      520.0,
+                      250.0
+                    ],
+                    [
+                      850.0,
+                      480.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "근본 원인 정확도",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      315.0,
+                      365.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "71% ~ 99% 사전 감지",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      685.0,
+                      365.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "67% ~ 90% 원인 식별",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      600.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "개념도: 기존 기법 대비 우수한 탐지 성능",
+                  "start": 0.6,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "research",
+              "camera": []
+            },
+            "visualPreference": "research",
+            "visualKind": "diagram"
           }
         ],
         "limitations": "이 연구는 사후 전문가 주석에 의존하며 장애 윈도우당 단일 근본 원인만 가정하므로 복잡하고 동적인 다중 장애 상황에는 추가적인 연구가 필요합니다.",
@@ -124980,14 +129005,30 @@
             "height": 0.15222837467386266,
             "label": "Figure 5"
           }
-        ]
+        ],
+        "animationVersion": 3,
+        "animationBasis": "PDF",
+        "editorialEdits": [],
+        "editorialVersion": 2,
+        "productionMode": "animation",
+        "renderStats": {
+          "blender": 0,
+          "fallback": 0
+        },
+        "sceneStarts": [
+          0,
+          9.5833,
+          20.2917
+        ],
+        "movieDuration": 29.5,
+        "researchTimeline": [],
+        "videoPath": "videos/2607.25989-v11.mp4"
       },
       "status": "ready",
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 1,
-      "videoError": "AnimationPlan"
+      "videoAttempts": 1
     },
     {
       "id": "2607.05482",
@@ -132836,7 +136877,183 @@
               "도로 병목 구간",
               "차량 혼잡 상태"
             ],
-            "visualType": "locomotion"
+            "visualType": "locomotion",
+            "animation": {
+              "evidence": "Section I, page 1",
+              "objects": [
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      450.0
+                    ],
+                    [
+                      900.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      450.0,
+                      420.0
+                    ],
+                    [
+                      550.0,
+                      580.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": true
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      360.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "병목 구간 혼잡도",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      150.0,
+                      500.0
+                    ],
+                    [
+                      430.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [
+                    {
+                      "t": 0.0,
+                      "dx": 0.0,
+                      "dy": 0.0,
+                      "scale": 1.0,
+                      "rotation": 0.0
+                    },
+                    {
+                      "t": 1.0,
+                      "dx": 20.0,
+                      "dy": 0.0,
+                      "scale": 1.0,
+                      "rotation": 0.0
+                    }
+                  ],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      850.0,
+                      500.0
+                    ],
+                    [
+                      570.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [
+                    {
+                      "t": 0.0,
+                      "dx": 0.0,
+                      "dy": 0.0,
+                      "scale": 1.0,
+                      "rotation": 0.0
+                    },
+                    {
+                      "t": 1.0,
+                      "dx": -20.0,
+                      "dy": 0.0,
+                      "scale": 1.0,
+                      "rotation": 0.0
+                    }
+                  ],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      640.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "개념도",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.05
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "이중 상호작용 인지 전략",
@@ -132848,7 +137065,154 @@
               "자율주행차 협력",
               "인간 차량 관찰"
             ],
-            "visualType": "perception"
+            "visualType": "perception",
+            "animation": {
+              "evidence": "Section III, page 3",
+              "objects": [
+                {
+                  "effect": "glass",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      300.0,
+                      450.0
+                    ],
+                    [
+                      450.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      550.0,
+                      450.0
+                    ],
+                    [
+                      700.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      375.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "CAV-CAV 협력",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      625.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "CAV-HDV 관찰",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "dash",
+                  "kind": "line",
+                  "points": [
+                    [
+                      450.0,
+                      500.0
+                    ],
+                    [
+                      550.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      250.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "D-IADM 상호작용 분리 인지",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 26,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      650.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "개념도",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": []
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "전역 교통 흐름 최적화",
@@ -132860,7 +137224,151 @@
               "그래프 주의 메커니즘",
               "가치 함수 추정"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section IV, page 7",
+              "objects": [
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      350.0,
+                      300.0
+                    ],
+                    [
+                      650.0,
+                      700.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      220.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "C-IEC 전역 비평 네트워크",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 26,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      450.0,
+                      450.0
+                    ],
+                    [
+                      550.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [
+                    {
+                      "t": 0.0,
+                      "dx": 0.0,
+                      "dy": 0.0,
+                      "scale": 1.0,
+                      "rotation": 0.0
+                    },
+                    {
+                      "t": 1.0,
+                      "dx": 0.0,
+                      "dy": 0.0,
+                      "scale": 1.2,
+                      "rotation": 15.0
+                    }
+                  ],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      500.0,
+                      550.0
+                    ],
+                    [
+                      500.0,
+                      630.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": true
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      660.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "전역 교통 역학 및 의사결정 유도",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      750.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "개념도",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": []
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "안전성 강화 및 성능 입증",
@@ -132872,7 +137380,108 @@
               "안전 행동 정제",
               "주행 효율 비교"
             ],
-            "visualType": "contact"
+            "visualType": "contact",
+            "animation": {
+              "evidence": "Section V, page 11",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      200.0
+                    ],
+                    [
+                      850.0,
+                      800.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "PSAR 행동 정제 및 제로샷 성능",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 26,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      200.0,
+                      700.0
+                    ],
+                    [
+                      350.0,
+                      500.0
+                    ],
+                    [
+                      500.0,
+                      450.0
+                    ],
+                    [
+                      650.0,
+                      350.0
+                    ],
+                    [
+                      800.0,
+                      300.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": true
+                },
+                {
+                  "effect": "solid",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      850.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "개념도",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": false,
+                  "reveal": false
+                }
+              ],
+              "preference": "research",
+              "camera": []
+            },
+            "visualPreference": "research",
+            "visualKind": "diagram"
           }
         ],
         "limitations": "본 전략은 시뮬레이션 환경을 기반으로 검증되었으며, 실제 도로 상의 더욱 복잡하고 예측 불가능한 운전자 행동에 대해서는 추가적인 대규모 실증 연구가 필요합니다.",
@@ -132912,14 +137521,31 @@
             "height": 0.06448610864504419,
             "label": "Figure 5"
           }
-        ]
+        ],
+        "animationVersion": 3,
+        "animationBasis": "PDF",
+        "editorialEdits": [],
+        "editorialVersion": 2,
+        "productionMode": "animation",
+        "renderStats": {
+          "blender": 0,
+          "fallback": 0
+        },
+        "sceneStarts": [
+          0,
+          7.7917,
+          16.625,
+          24.0833
+        ],
+        "movieDuration": 32.1667,
+        "researchTimeline": [],
+        "videoPath": "videos/2603.03848-v11.mp4"
       },
       "status": "ready",
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 1,
-      "videoError": "AnimationPlan"
+      "videoAttempts": 1
     },
     {
       "id": "2602.13267",
@@ -137676,7 +142302,237 @@
               "autoregressive generation",
               "diffusion head decoupling"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section 1, page 1",
+              "objects": [
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      200.0
+                    ],
+                    [
+                      400.0,
+                      800.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      250.0,
+                      230.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "순차적 생성 (오차 누적)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      150.0,
+                      320.0
+                    ],
+                    [
+                      350.0,
+                      320.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.1,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": true
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      150.0,
+                      420.0
+                    ],
+                    [
+                      350.0,
+                      420.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": true
+                },
+                {
+                  "effect": "solid",
+                  "kind": "arrow",
+                  "points": [
+                    [
+                      150.0,
+                      520.0
+                    ],
+                    [
+                      350.0,
+                      520.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": true
+                },
+                {
+                  "effect": "outline",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      600.0,
+                      200.0
+                    ],
+                    [
+                      900.0,
+                      800.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      750.0,
+                      230.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "분리된 확산 헤드 (언어 손실)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glow",
+                  "kind": "ellipse",
+                  "points": [
+                    [
+                      700.0,
+                      400.0
+                    ],
+                    [
+                      800.0,
+                      500.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "line",
+                  "points": [
+                    [
+                      750.0,
+                      500.0
+                    ],
+                    [
+                      750.0,
+                      650.0
+                    ]
+                  ],
+                  "color": "red",
+                  "label": "",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 6,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      900.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 기존 VLA 아키텍처의 구조적 한계",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "이산 확산 VLA의 구조",
@@ -137689,7 +142545,255 @@
               "unified transformer backbone",
               "iterative demasking"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Figure 2, page 3",
+              "objects": [
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      250.0
+                    ],
+                    [
+                      850.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      300.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "단일 트랜스포머 백본 (VLM + 이산 확산)",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 26,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      200.0,
+                      380.0
+                    ],
+                    [
+                      350.0,
+                      480.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      425.0,
+                      380.0
+                    ],
+                    [
+                      575.0,
+                      480.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      650.0,
+                      380.0
+                    ],
+                    [
+                      800.0,
+                      480.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      275.0,
+                      430.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "비전",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      430.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "언어",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      725.0,
+                      430.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "액션 청크",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 18,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "dash",
+                  "kind": "polyline",
+                  "points": [
+                    [
+                      275.0,
+                      550.0
+                    ],
+                    [
+                      275.0,
+                      680.0
+                    ],
+                    [
+                      725.0,
+                      680.0
+                    ],
+                    [
+                      725.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": false,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      720.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "이산 확산을 통한 병렬 디코딩",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      900.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 단일 백본 내 통합 아키텍처",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "적응형 디코딩과 재마스킹",
@@ -137702,7 +142806,167 @@
               "adaptive token selection",
               "secondary re-masking"
             ],
-            "visualType": "flow"
+            "visualType": "flow",
+            "animation": {
+              "evidence": "Section 3.5, page 5",
+              "objects": [
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      150.0
+                    ],
+                    [
+                      900.0,
+                      300.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      225.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "t = 0 (전체 마스크 [MASK])",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      380.0
+                    ],
+                    [
+                      900.0,
+                      530.0
+                    ]
+                  ],
+                  "color": "blue",
+                  "label": "",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      455.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "신뢰도 기반 적응형 디코딩 (고신뢰 토큰 우선 복원)",
+                  "start": 0.3,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      100.0,
+                      610.0
+                    ],
+                    [
+                      900.0,
+                      760.0
+                    ]
+                  ],
+                  "color": "green",
+                  "label": "",
+                  "start": 0.6,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      685.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "보조 재마스킹 (불안정 예측 교정)",
+                  "start": 0.6,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      900.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 적응형 디코딩 및 재마스킹 메커니즘",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "animation",
+              "camera": [
+                {
+                  "t": 0.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                },
+                {
+                  "t": 1.0,
+                  "x": 0.0,
+                  "y": 0.0,
+                  "zoom": 1.0
+                }
+              ]
+            },
+            "visualPreference": "animation",
+            "visualKind": "diagram"
           },
           {
             "heading": "시뮬레이션 및 로봇 성능",
@@ -137715,7 +142979,212 @@
               "simplerenv task execution",
               "real robot cobot magic"
             ],
-            "visualType": "contact"
+            "visualType": "contact",
+            "animation": {
+              "evidence": "Table 1 and Table 9, page 6 and 8",
+              "objects": [
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      100.0
+                    ],
+                    [
+                      850.0,
+                      450.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      150.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "LIBERO 벤치마크 평가 결과",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      230.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "평균 성공률: 96.4%",
+                  "start": 0.2,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 28,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      320.0
+                    ]
+                  ],
+                  "color": "cyan",
+                  "label": "OOD 언어 성능 저하: 0.8% (최상위 유지)",
+                  "start": 0.4,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 22,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "solid",
+                  "kind": "rect",
+                  "points": [
+                    [
+                      150.0,
+                      500.0
+                    ],
+                    [
+                      850.0,
+                      800.0
+                    ]
+                  ],
+                  "color": "muted",
+                  "label": "",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 4,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      550.0
+                    ]
+                  ],
+                  "color": "gold",
+                  "label": "실제 로봇 (AgileX Cobot Magic) 평가",
+                  "start": 0.5,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 24,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      650.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "Click the Bell 성공률: 66.7%",
+                  "start": 0.7,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 26,
+                  "fill": true,
+                  "reveal": false
+                },
+                {
+                  "effect": "glass",
+                  "kind": "text",
+                  "points": [
+                    [
+                      500.0,
+                      910.0
+                    ]
+                  ],
+                  "color": "white",
+                  "label": "개념도: 시뮬레이션 및 실물 로봇 정량 평가 결과 요약",
+                  "start": 0.0,
+                  "end": 1.0,
+                  "motion": [],
+                  "size": 20,
+                  "fill": true,
+                  "reveal": false
+                }
+              ],
+              "preference": "research",
+              "camera": [],
+              "spatial": {
+                "kind": "pointcloud",
+                "points": [
+                  [
+                    -0.5,
+                    0.5,
+                    0.0
+                  ],
+                  [
+                    0.5,
+                    0.5,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    -0.5,
+                    0.0
+                  ]
+                ],
+                "target": [
+                  [
+                    -0.5,
+                    0.5,
+                    0.0
+                  ],
+                  [
+                    0.5,
+                    0.5,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    -0.5,
+                    0.0
+                  ]
+                ],
+                "links": [],
+                "groups": [
+                  0,
+                  0,
+                  0
+                ],
+                "label": "정량 성능 분포"
+              }
+            },
+            "visualPreference": "animation",
+            "visualKind": "spatial"
           }
         ],
         "limitations": "다중 단계 반복 디코딩으로 인해 단일 패스 방식보다 추론 속도가 다소 느리며, 가변 길이 액션 토큰화 방식과는 호환되지 않는 한계가 있습니다.",
@@ -137851,14 +143320,31 @@
             "height": 0.1110640246458728,
             "label": "Table 13"
           }
-        ]
+        ],
+        "animationVersion": 3,
+        "animationBasis": "PDF",
+        "editorialEdits": [],
+        "editorialVersion": 2,
+        "productionMode": "animation",
+        "renderStats": {
+          "blender": 1,
+          "fallback": 0
+        },
+        "sceneStarts": [
+          0,
+          9.8333,
+          20.3333,
+          29.4583
+        ],
+        "movieDuration": 37.875,
+        "researchTimeline": [],
+        "videoPath": "videos/2508.20072-v11.mp4"
       },
       "status": "ready",
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 7,
-      "videoError": "AnimationPlan"
+      "videoAttempts": 7
     },
     {
       "id": "2505.13064",
