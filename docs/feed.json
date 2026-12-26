@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T01:19:32.688396+00:00",
+  "updatedAt": "2026-12-26T08:45:15.882935+00:00",
   "papers": [
     {
       "id": "2612.41454",
@@ -46039,7 +46039,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 10,
+      "videoAttempts": 11,
       "videoError": "AnimationPlan"
     },
     {
@@ -47897,7 +47897,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 10,
+      "videoAttempts": 11,
       "videoError": "AnimationPlan"
     },
     {
@@ -59851,7 +59851,7 @@
       "mediaClips": [],
       "mediaDiscoveryVersion": 2,
       "discovered": true,
-      "videoAttempts": 10,
+      "videoAttempts": 11,
       "videoError": "AnimationPlan"
     },
     {
